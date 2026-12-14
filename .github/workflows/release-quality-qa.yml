@@ -22,6 +22,7 @@ jobs:
       DJANGO_SETTINGS_MODULE: config.settings.test
       DJANGO_SECRET_KEY: release-quality-only-secret
       DJANGO_TEST_DATABASE_NAME: /tmp/ibtikar-release-quality.sqlite3
+      ENABLE_LAVENDER_FRONTEND: "1"
       RELEASE_QA_OUTPUT: artifacts/release-qa
 
     steps:
