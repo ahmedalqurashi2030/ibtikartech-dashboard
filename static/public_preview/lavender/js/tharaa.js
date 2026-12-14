@@ -30,7 +30,7 @@
       preview();
     }
   });
-  const galleryCards = $(".component-card"),
+  const galleryCards = $$(".component-card"),
     groupButtons = $$("[data-kind-filter]"),
     moreButton = $("#gallery-more"),
     dialog = $(".component-dialog");

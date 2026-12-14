@@ -61,8 +61,10 @@ def test_service_family_pilot_renders_one_structural_contract(
     assert f"<title>{expected_title}</title>" in html
     assert html.count('id="main-content"') == 1
     assert html.count('id="decision-center"') == 1
-    assert html.count("commerce-service-detail.css") == 1
-    assert html.count("commerce-service-detail.js") == 1
+    assert html.count("/lavender/css/pages/service-detail.css") == 1
+    assert html.count("/lavender/js/service-detail.js") == 1
+    assert 'data-frontend="lavender"' in html
+    assert "commerce-service-detail.css" not in html
+    assert "commerce-service-detail.js" not in html
     assert 'aria-label="مسار التنقل"' in html
     assert 'aria-label="دليل قرار الخدمة"' in html
-
