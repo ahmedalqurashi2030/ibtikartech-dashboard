@@ -22,6 +22,15 @@ LAVENDER_PAGES = frozenset(
         "about",
         "contact",
         "request",
+        "knowledge",
+        "portfolio",
+        "article-product-page",
+        "article-store-launch",
+        "article-store-redesign",
+        "article-ecommerce-cost-saudi",
+        "article-website-cost-saudi",
+        "article-automation-first",
+        "404",
     }
 )
 

@@ -7,7 +7,7 @@
   <title>{% block title %}ابتكار تك{% endblock %}</title>
   <meta name="description" content="{{ meta_description }}">
   <link rel="canonical" href="{{ site_config.seo.canonical_url }}">
-  {% if page_key == 'request' %}<meta name="robots" content="noindex, follow">{% endif %}
+  {% if page_key == 'request' or page_key == '404' %}<meta name="robots" content="noindex, follow">{% endif %}
   <meta property="og:site_name" content="{{ site_config.brand.name }}">
   <meta property="og:description" content="{{ meta_description }}">
   <meta property="og:url" content="{{ site_config.seo.canonical_url }}">
@@ -37,6 +37,7 @@
     <link rel="stylesheet" href="{% static 'public_preview/lavender/css/interior.css' %}">
   {% endif %}
   {% block styles %}{% endblock %}
+  {% block head_extra %}{% endblock %}
 </head>
 <body data-page="{{ page_key }}" data-hero-fade="{% block hero_fade %}0{% endblock %}">
   <a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>
