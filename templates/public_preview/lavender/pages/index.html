@@ -3,6 +3,11 @@
 
 {% block title %}ابتكار تك | حلول رقمية للتجارة والأعمال في السعودية{% endblock %}
 {% block hero_fade %}0{% endblock %}
+{% block preload %}
+<link rel="preload" as="image" fetchpriority="high"
+      imagesrcset="{% static 'public_preview/lavender/visuals/home-loop-440.webp' %} 440w, {% static 'public_preview/lavender/visuals/home-loop-880.webp' %} 880w"
+      imagesizes="(max-width: 700px) calc(100vw - 40px), 45vw">
+{% endblock %}
 {% block styles %}
 <link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/index.css' %}">
 <link rel="stylesheet" href="{% static 'public_preview/lavender/css/service-visuals.css' %}">
@@ -48,11 +53,11 @@
               <circle cx="70" cy="39" r="2.5"></circle>
               <circle cx="383" cy="246" r="2.5"></circle>
             </g>
-            <image
-              height="320"
-              href="{% static 'public_preview/lavender/visuals/home-loop.svg' %}"
-              width="440"
-            /></svg></div></div
+</svg>
+          <img class="hero-loop" alt="" width="440" height="320" fetchpriority="high"
+               src="{% static 'public_preview/lavender/visuals/home-loop-880.webp' %}" srcset="{% static 'public_preview/lavender/visuals/home-loop-440.webp' %} 440w, {% static 'public_preview/lavender/visuals/home-loop-880.webp' %} 880w"
+               sizes="(max-width: 700px) calc(100vw - 40px), 45vw">
+        </div></div
       ><div class="hero-foot"
         ><span dir="ltr">الإبداع يلتقي بالتقنية</span
         ><a href="#cap">اكتشف المنظومة ↓</a></div

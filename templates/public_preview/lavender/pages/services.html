@@ -3,6 +3,12 @@
 
 {% block title %}الحلول والخدمات | اختر نقطة البداية مع ابتكار تك{% endblock %}
 {% block hero_fade %}45{% endblock %}
+{% block preload %}
+<link rel="preload" as="image" fetchpriority="high"
+      imagesrcset="{% static 'public_preview/lavender/visuals/hero-services-680.webp' %}  680w,
+              {% static 'public_preview/lavender/visuals/hero-services.webp' %}     1100w"
+      imagesizes="(max-width: 720px) 350px, 540px">
+{% endblock %}
 {% block styles %}
 <link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/services.css' %}">
 <link rel="stylesheet" href="{% static 'public_preview/lavender/css/service-visuals.css' %}">

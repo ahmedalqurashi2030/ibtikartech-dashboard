@@ -59,17 +59,14 @@ h1 span {
   position: relative;
   min-width: 0;
   background: radial-gradient(ellipse, #8b68ed16, transparent 65%);
-  animation: hero-reveal 0.65s cubic-bezier(0.2, 0.75, 0.2, 1) both;
 }
-@keyframes hero-reveal {
-  from {
-    opacity: 0.45;
-    transform: translateY(10px) scale(0.975);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.hero-loop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: translateY(var(--drift, 0px));
 }
 .hero-art svg {
   width: 100%;
@@ -485,7 +482,7 @@ h3 {
     animation: none !important;
     transition: none !important;
   }
-  .hero-art svg {
+  .hero-art :is(svg, .hero-loop) {
     transform: none;
   }
 }
@@ -664,7 +661,7 @@ h3 {
   position: relative;
   z-index: 1;
 }
-.hero-art svg {
+.hero-art :is(svg, .hero-loop) {
   opacity: 0.91;
 }
 @media (max-width: 700px) {
@@ -694,7 +691,7 @@ h3 {
     width: 75vw;
     opacity: 0.12;
   }
-  .hero-art svg {
+  .hero-art :is(svg, .hero-loop) {
     opacity: 0.95;
   }
 }

@@ -3,6 +3,12 @@
 
 {% block title %}تصميم وتطوير المواقع والمنصات | ابتكار تك{% endblock %}
 {% block hero_fade %}8{% endblock %}
+{% block preload %}
+<link rel="preload" as="image" fetchpriority="high"
+      imagesrcset="{% static 'public_preview/lavender/visuals/hero-websites-680.webp' %}  680w,
+              {% static 'public_preview/lavender/visuals/hero-websites.webp' %}     1100w"
+      imagesizes="(max-width: 720px) 350px, 540px">
+{% endblock %}
 {% block styles %}
 <link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/websites.css' %}">
 <link rel="stylesheet" href="{% static 'public_preview/lavender/css/service-visuals.css' %}">

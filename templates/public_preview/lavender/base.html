@@ -31,6 +31,7 @@
   {% include "public_preview/components/site_structured_data.html" %}
   {% include "public_preview/components/breadcrumb_structured_data.html" %}
   <link rel="preload" href="{% static 'public_preview/lavender/fonts/plex-bold.woff2' %}" as="font" type="font/woff2" crossorigin>
+  {% block preload %}{% endblock %}
   <link rel="stylesheet" href="{% static 'public_preview/lavender/css/global.css' %}">
   {% if page_key != 'index' %}
     <link rel="stylesheet" href="{% static 'public_preview/lavender/css/interior.css' %}">
