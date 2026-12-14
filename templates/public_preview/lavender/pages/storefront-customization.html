@@ -1,0 +1,285 @@
+{% extends "public_preview/lavender/base.html" %}
+{% load static %}
+{% block title %}تخصيص واجهة متجر سلة وزد | ابتكار تك{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/service-detail.css' %}">{% endblock %}
+{% block preload %}<link rel="preload" as="image" href="{% static 'public_preview/lavender/visuals/card-storefront-customization.webp' %}" fetchpriority="high">{% endblock %}
+{% block body %}
+<main id="main-content" class="lavender-service-detail">
+<div class="service-breadcrumb-bar"><div class="wrap"><nav class="service-detail-breadcrumb" aria-label="مسار التنقل"><a href="{% url 'public_preview:home' %}">الرئيسية</a><span aria-hidden="true">/</span><a href="{% url 'services:index' %}">الحلول والخدمات</a><span aria-hidden="true">/</span><a href="{% url 'public_preview:ecommerce' %}">المتاجر الإلكترونية</a><span aria-hidden="true">/</span><b aria-current="page">تخصيص واجهة المتجر</b></nav></div></div>
+<section class="service-commerce-hero">
+  <div class="wrap">
+    <div class="service-commerce-hero__card" data-service-commerce-hero>
+      <div class="service-gallery" aria-label="معرض توضيحي للخدمة">
+        <div class="service-gallery__stage">
+          <img class="service-gallery__main" data-service-gallery-main src="{% static 'public_preview/lavender/visuals/card-storefront-customization.webp' %}" alt="تخصيص واجهة متجر بهوية واضحة وتجربة جوال وصفحة منتج متناسقة" width="522" height="201" fetchpriority="high">
+          <span class="service-gallery__label">معاينات توضيحية — وليست مشروع عميل</span>
+        </div>
+        <div class="service-gallery__thumbs" aria-label="زوايا الخدمة"><button type="button" class="is-active" aria-label="عرض الصورة الرئيسية" data-service-gallery-src="{% static 'public_preview/lavender/visuals/card-storefront-customization.webp' %}" data-service-gallery-alt="تخصيص واجهة المتجر"><img src="{% static 'public_preview/lavender/visuals/card-storefront-customization.webp' %}" alt="" width="522" height="201" loading="lazy" decoding="async"></button>
+          <button class="is-active" type="button" data-service-gallery-src="/static/public_preview/assets/images/services/ecommerce/storefront-customization.svg" data-service-gallery-alt="لوحة تخصيص واجهة متجر بجانب المعاينة" aria-label="عرض تخصيص الواجهة"><img src="/static/public_preview/assets/images/services/ecommerce/storefront-customization.svg" alt="" width="160" height="100" loading="lazy" decoding="async"></button>
+          <button type="button" data-service-gallery-src="/static/public_preview/assets/images/services/ecommerce/store-redesign.svg" data-service-gallery-alt="مقارنة توضيحية بين واجهة متجر قبل وبعد التطوير" aria-label="عرض قبل وبعد"><img src="/static/public_preview/assets/images/services/ecommerce/store-redesign.svg" alt="" width="160" height="100" loading="lazy" decoding="async"></button>
+          <button type="button" data-service-gallery-src="/static/public_preview/assets/images/showcase/ecommerce-experience-source.png" data-service-gallery-alt="تصور لتجربة متجر إلكتروني متكاملة" aria-label="عرض تجربة المتجر"><img src="/static/public_preview/assets/images/showcase/ecommerce-experience-source.png" alt="" width="160" height="100" loading="lazy" decoding="async"></button>
+          <button type="button" data-service-gallery-src="/static/public_preview/assets/images/services/ecommerce/product-experience.svg" data-service-gallery-alt="تصور لتناسق صفحة المنتج مع واجهة المتجر" aria-label="عرض تناسق صفحة المنتج"><img src="/static/public_preview/assets/images/services/ecommerce/product-experience.svg" alt="" width="160" height="100" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+
+      <div class="service-commerce-copy">
+        <span class="service-detail-badge">STOREFRONT</span>
+        <h1>تخصيص واجهة المتجر. <span>لتعكس علامتك دون إعادة بناء ما يعمل.</span></h1>
+        <p>نخصص الثيم والصفحة الرئيسية والأقسام والبطاقات والبنرات والإيقاع البصري بما يناسب هوية المتجر ورحلة العميل، مع مراجعة الجوال وحدود المنصة قبل اعتماد أي تعديل.</p>
+        <div class="service-platform-chips"><span>Salla</span><span>Zid</span><span>Shopify</span><span>WooCommerce</span><span>RTL + Mobile</span></div>
+
+        <div class="service-purchase-box" aria-label="معلومات قرار الخدمة">
+          <div><small>طريقة التسعير</small><strong>عرض مخصص بعد تقييم المتجر والثيم</strong></div>
+          <div><small>نقطة البداية</small><strong>فحص وتشخيص أولي لحالة الواجهة</strong></div>
+        </div>
+
+        <ul class="service-assurance">
+          <li>نطاق مكتوب ومعتمد قبل التنفيذ</li>
+          <li>مراجعة Desktop وTablet وMobile</li>
+          <li>لا نعد بوظيفة لا تدعمها المنصة أو الثيم</li>
+        </ul>
+        <div class="service-commerce-actions">
+          <a class="btn primary" href="{% url 'public_preview:request' %}?service=storefront-customization&source=service-hero" data-analytics="quote_request" data-analytics-label="storefront customization hero">ابدأ تقييم واجهة متجرك</a>
+          <a class="service-text-link" href="#decision-center">افهم تفاصيل الخدمة ←</a>
+        </div>
+      </div>
+    </div>
+    <div class="service-quick-info" aria-label="معلومات الخدمة السريعة"><span><strong>نوع الخدمة</strong><small>تخصيص واجهة قائمة</small></span><span><strong>مناسب لـ</strong><small>متجر يعمل ويحتاج هوية أوضح</small></span><span><strong>المنصات</strong><small>سلة · زد · Shopify · WooCommerce</small></span><span><strong>البداية</strong><small>فحص الثيم والواجهة</small></span><span><strong>التنفيذ</strong><small>حسب حدود المنصة والثيم</small></span><span><strong>التسعير</strong><small>عرض مخصص بعد التقييم</small></span></div>
+  </div>
+</section>
+<nav class="service-decision-nav" id="decision-center" aria-label="دليل قرار الخدمة" hidden><div class="wrap service-decision-tabs" data-service-decision-tabs><button type="button" data-service-decision-tab="problems" class="is-active">المشكلات</button><button type="button" data-service-decision-tab="fit">هل تناسبك؟</button><button type="button" data-service-decision-tab="scope">نطاق التنفيذ</button><button type="button" data-service-decision-tab="deliverables">المخرجات</button><button type="button" data-service-decision-tab="exclusions">غير المشمول</button></div></nav>
+<section class="service-detail-section service-decision-panel" data-service-decision-panel="problems">
+  <div class="wrap">
+    <div class="service-detail-heading">
+      <span>قبل أن نغيّر الشكل</span>
+      <h2>هل واجهة متجرك تعاني من هذه العلامات؟</h2>
+      <p>التخصيص الجيد يبدأ بتشخيص ما يجعل الواجهة تبدو عامة أو مشتتة، لا بمجرد تغيير الألوان.</p>
+    </div>
+    <div class="service-problem-grid">
+      <article class="service-problem-card">
+        <div class="service-problem-card__body">
+          <h3>المتجر يبدو كقالب جاهز</h3>
+          <p>الثيم يعمل، لكن لا توجد بصمة واضحة تجعل العميل يتذكر العلامة أو يميزها عن متاجر تستخدم البنية نفسها.</p>
+        </div>
+      </article>
+      <article class="service-problem-card">
+        <div class="service-problem-card__body">
+          <h3>الهوية غير مطبقة على الواجهة</h3>
+          <p>الألوان والخطوط والبنرات والأقسام لا تعمل كنظام واحد، مما يضعف الثقة.</p>
+        </div>
+      </article>
+      <article class="service-problem-card">
+        <div class="service-problem-card__body">
+          <h3>الـHero جميل لكن بلا قرار</h3>
+          <p>الصورة تأخذ المساحة دون رسالة واضحة تدفع المستخدم للتفاعل والشراء.</p>
+        </div>
+      </article>
+      <article class="service-problem-card">
+        <div class="service-problem-card__body">
+          <h3>الأقسام تبدو مكدسة</h3>
+          <p>المسافات والأحجام لا تصنع هرمية بصرية مريحة، مما يصعب قراءة المحتوى والتصفح.</p>
+        </div>
+      </article>
+      <article class="service-problem-card">
+        <div class="service-problem-card__body">
+          <h3>بطاقات المنتجات خارج الهوية</h3>
+          <p>الصورة والسعر والعنوان لا تبدو جزءًا متسقًا من تجربة العلامة التجارية.</p>
+        </div>
+      </article>
+      <article class="service-problem-card">
+        <div class="service-problem-card__body">
+          <h3>الجوال نسخة مضغوطة</h3>
+          <p>تحتاج الأقسام سلوكًا مبسطًا على الشاشة الصغيرة لضمان تجربة الشراء بسهولة.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="service-detail-section service-decision-panel" data-service-decision-panel="fit">
+  <div class="wrap">
+    <div class="service-detail-heading">
+      <span>اختيار المسار الصحيح</span>
+      <h2>هل تخصيص الواجهة هو الخدمة المناسبة لك؟</h2>
+    </div>
+    <div class="service-fit-grid">
+      <article class="service-fit-card service-fit-card--good">
+        <h3>تناسبك عندما</h3>
+        <ul>
+          <li>لديك متجر قائم ويعمل.</li>
+          <li>لديك هوية يمكن البناء عليها.</li>
+          <li>تريد تطوير الواجهة دون إعادة بناء شاملة.</li>
+          <li>يمكنك توفير المحتوى والصلاحيات.</li>
+        </ul>
+      </article>
+      <article class="service-fit-card">
+        <h3>قد تحتاج مسارًا آخر عندما</h3>
+        <ul>
+          <li>لا يوجد متجر بعد — <a href="{% url 'public_preview:ecommerce' %}#service-launch">بدء الإطلاق</a>.</li>
+          <li>البنية مشتتة بالكامل — <a href="{% url 'public_preview:ecommerce' %}#service-redesign">إعادة التصميم</a>.</li>
+          <li>الهوية غير جاهزة — <a href="{% url 'public_preview:brand-content' %}">تجهيز الهوية</a>.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="service-detail-section service-detail-section--soft service-decision-panel" data-service-decision-panel="scope">
+  <div class="wrap">
+    <div class="service-detail-heading">
+      <span>نطاق قابل للاعتماد</span>
+      <h2>ماذا يمكن أن ننفذ داخل هذه الخدمة؟</h2>
+    </div>
+    <div class="service-scope-grid">
+      <article><b>01</b><h3>فحص الواجهة الحالية</h3><p>الثيم والهرمية وسلوك الجوال.</p></article>
+      <article><b>02</b><h3>الاتجاه البصري</h3><p>الألوان والخطوط والمسافات.</p></article>
+      <article><b>03</b><h3>الصفحة الرئيسية</h3><p>Hero والأقسام والمنتجات.</p></article>
+      <article><b>04</b><h3>التطوير</h3><p>إعداد الثيم وCSS المخصص للإضافات.</p></article>
+      <article><b>05</b><h3>معالجة الجوال</h3><p>تبسيط عرض المحتوى وسلاسة التصفح.</p></article>
+      <article><b>06</b><h3>الاختبار</h3><p>Tablet و Mobile وروابط رئيسية.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="service-detail-section service-decision-panel" data-service-decision-panel="deliverables">
+  <div class="wrap">
+    <div class="service-detail-heading">
+      <span>مخرجات</span>
+      <h2>ماذا تستلم في نهاية المسار؟</h2>
+    </div>
+    <ul class="service-deliverable-grid">
+      <li>تقرير فحص للواجهة</li>
+      <li>اتجاه بصري معتمد</li>
+      <li>تخصيص الأقسام</li>
+      <li>معالجة الجوال</li>
+      <li>تنفيذ CSS مخصص (ضمن النطاق)</li>
+      <li>اختبار نهائي</li>
+    </ul>
+  </div>
+</section>
+
+<section class="service-detail-section service-detail-section--soft service-decision-panel" data-service-decision-panel="exclusions">
+  <div class="wrap">
+    <div class="service-detail-heading">
+      <span>حدود الخدمة</span>
+      <h2>ما لا يدخل تلقائيًا ضمن النطاق.</h2>
+    </div>
+    <ul class="service-exclusion-list">
+      <li>بناء هوية كاملة من الصفر</li>
+      <li>كتابة المحتوى أو التصوير</li>
+      <li>شراء التطبيقات والاشتراكات</li>
+      <li>وظائف غير مدعومة برمجيًا</li>
+    </ul>
+  </div>
+</section>
+
+<section class="service-detail-section" id="visual-explanation">
+  <div class="wrap">
+    <div class="service-detail-heading">
+      <span>STOREFRONT ANATOMY</span>
+      <h2 id="storefront-anatomy-title">نخصص الواجهة كمنظومة تفاعلية.</h2>
+      <p>اكتشف النقاط التي نعالجها لتحسين تجربة المستخدم البصرية.</p>
+    </div>
+    <div class="service-anatomy-layout" role="group" aria-labelledby="storefront-anatomy-title">
+      <img src="/static/public_preview/assets/images/services/ecommerce/storefront-customization.svg" alt="تصور لواجهة متجر يوضح مواضع تحسين التنقل وبطاقات المنتجات" width="800" height="500" loading="lazy" decoding="async">
+      <button class="service-hotspot" type="button" style="top:10%; left:20%;" aria-expanded="false" aria-controls="storefront-hotspot-header"><span class="sr-only">الهيدر</span></button>
+      <div class="service-hotspot-info" id="storefront-hotspot-header" style="top:14%; left:22%;" hidden>تخصيص الهيدر وسهولة الوصول.</div>
+
+      <button class="service-hotspot" type="button" style="top:35%; left:60%;" aria-expanded="false" aria-controls="storefront-hotspot-cards"><span class="sr-only">البطاقات</span></button>
+      <div class="service-hotspot-info" id="storefront-hotspot-cards" style="top:39%; left:62%;" hidden>توحيد هرمية وأسلوب بطاقات المنتجات.</div>
+    </div>
+  </div>
+</section>
+
+<section class="service-detail-section service-detail-section--soft" id="process">
+  <div class="wrap">
+    <div class="service-detail-heading">
+      <span>رحلة التنفيذ</span>
+      <h2>من فحص الثيم إلى واجهة قابلة للاعتماد.</h2>
+    </div>
+    <div class="timeline">
+      <article><h3>فحص وتحديد أولويات</h3><p>نراجع الثيم والجوال والأقسام ونحدد ما يحتاج تدخلًا فعليًا.</p></article>
+      <article><h3>اتجاه بصري</h3><p>نعتمد الهرمية والألوان والخطوط والأصول التي ستبنى عليها الواجهة.</p></article>
+      <article><h3>تخصيص وتنفيذ</h3><p>نطبق الأقسام والتعديلات المتفق عليها ضمن إمكانات المنصة والثيم.</p></article>
+      <article><h3>QA وتسليم</h3><p>نراجع الشاشات والروابط والحالات الداخلة في النطاق ثم نوثق التسليم.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="service-detail-section" id="requirements">
+  <div class="wrap">
+    <div class="service-detail-heading">
+      <span>قبل بدء التخصيص</span>
+      <h2>ما الذي نحتاجه لتقييم الواجهة بدقة؟</h2>
+      <p>اكتمال هذه العناصر يقلل الرجوع ويجعل النطاق والمدة أكثر واقعية.</p>
+    </div>
+    <ul class="service-requirements">
+      <li>رابط المتجر والمنصة واسم الثيم</li>
+      <li>الهوية والشعار والخطوط المعتمدة</li>
+      <li>الصور والمحتوى المتاح</li>
+      <li>الأقسام والصفحات ذات الأولوية</li>
+      <li>التطبيقات وCSS المخصص الحالي</li>
+      <li>أمثلة للمشكلات على الجوال</li>
+      <li>أهداف الواجهة وحدود التغيير</li>
+      <li>شخص مخول بالمراجعة والاعتماد</li>
+    </ul>
+  </div>
+</section>
+
+<section class="service-detail-section service-detail-section--soft" id="faq">
+  <div class="wrap">
+    <div class="service-detail-heading">
+      <span>الأسئلة الشائعة</span>
+      <h2>نوضّح كل مسار قبل التنفيذ.</h2>
+    </div>
+    <div class="service-faq">
+      <details class="service-faq-item" id="faq-storefront-theme">
+        <summary class="service-faq-summary">هل يشمل ذلك تغيير القالب (الثيم) بالكامل؟</summary>
+        <p>نحن نعمل على تخصيص الثيم الحالي أو تركيب وتخصيص ثيم جديد حسب النطاق المتفق عليه، التكلفة لا تشمل سعر شراء ثيم مدفوع ما لم يُذكر في العرض.</p>
+      </details>
+      <details class="service-faq-item" id="faq-storefront-banners">
+        <summary class="service-faq-summary">هل ستصممون لي البنرات الإعلانية؟</summary>
+        <p>عدد البنرات والأصول ومسؤولية تجهيزها تثبت في العرض. لا نفترض إنتاج حملات دورية أو عددًا غير محدود ضمن خدمة تخصيص الواجهة.</p>
+      </details>
+      <details class="service-faq-item" id="faq-storefront-mobile">
+        <summary class="service-faq-summary">ماذا عن توافق الجوال؟</summary>
+        <p>تشمل المراجعة الشاشة الصغيرة والتباعد وأحجام عناصر اللمس والحالات الأساسية، ثم نختبر النطاق المعتمد على المقاسات المتفق عليها قبل التسليم.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="service-detail-section">
+  <div class="wrap">
+    <div class="service-detail-heading">
+      <span>خدمات بديلة ومكملة</span>
+      <h2>استكشف المسارات المتعلقة بتحديث المتجر.</h2>
+    </div>
+    <nav class="related-nav" aria-label="خدمات مرتبطة">
+      <a href="{% url 'services:store-redesign' %}">إعادة التصميم الشامل</a>
+      <a href="{% url 'services:product-page-optimization' %}">تحسين صفحة المنتج</a>
+      <a href="{% url 'services:ecommerce-support' %}">الدعم التقني</a>
+    </nav>
+  </div>
+</section>
+
+<section class="service-detail-section service-detail-section--soft">
+  <div class="wrap">
+    <div class="page-cta">
+      <div>
+        <span class="service-detail-badge">CUSTOMIZATION</span>
+        <h2>واجهة أوضح تساعد العميل على فهم منتجاتك.</h2>
+        <p>شارِكنا رابط المتجر والاحتياج لتحديد أولويات التخصيص الفعالة مع الخبراء.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn white" href="{% url 'public_preview:request' %}?service=storefront-customization&source=service-final" data-analytics="quote_request" data-analytics-label="storefront customization final">طلب مراجعة الواجهة</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="service-sticky-cta" aria-hidden="true" inert>
+  <a class="btn primary" href="{% url 'public_preview:request' %}?service=storefront-customization&source=service-sticky" data-analytics="quote_request" data-analytics-label="storefront customization sticky">ابدأ تقييم الواجهة</a>
+</div>
+</main>
+{% endblock %}
+{% block extras %}<script type="module" src="{% static 'public_preview/lavender/js/service-detail.js' %}"></script>{% endblock %}

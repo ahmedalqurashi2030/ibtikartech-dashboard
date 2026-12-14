@@ -38,6 +38,9 @@
   {% endif %}
   {% block styles %}{% endblock %}
   {% block head_extra %}{% endblock %}
+  {% if page_key == 'contact' or page_key == 'request' %}
+    <noscript><style>.quote-form [data-step-panel][hidden]{display:block!important}.quote-form :is([data-step-next],[data-step-prev],.form-stepper){display:none}</style></noscript>
+  {% endif %}
 </head>
 <body data-page="{{ page_key }}" data-hero-fade="{% block hero_fade %}0{% endblock %}">
   <a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>
