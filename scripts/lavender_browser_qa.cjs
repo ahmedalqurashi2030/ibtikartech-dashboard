@@ -30,6 +30,10 @@ const routes = [
     assert.equal(await page.locator('link[rel=canonical]').count(), 1, route);
    }
    await page.goto(base + '/');
+   assert.equal(await page.locator('#cap img[data-src]').count(), 4);
+   await page.locator('#cap [data-tab="web"]').click();
+   assert.equal(await page.locator('#cap [data-art="web"]').getAttribute('data-src'), null);
+   await page.waitForFunction(() => document.querySelector('#cap [data-art="web"]').currentSrc.includes('hero-websites'));
    await page.locator('.menu-toggle').click();
    await page.locator('#site-menu[open]').waitFor();
    await page.keyboard.press('Escape');
@@ -55,10 +59,13 @@ const routes = [
    await thumb.click();
    await page.waitForFunction(src => document.querySelector('[data-service-gallery-main]').getAttribute('src') === src, await thumb.getAttribute('data-service-gallery-src'));
    await page.goto(base + '/tharaa/');
+   await page.waitForFunction(expected => document.querySelector('#tharaa-device img').currentSrc.includes(expected), width <= 700 ? 'tharaa-mobile-640.webp' : 'tharaa-desktop-');
    await page.locator('[data-device="mobile"]').click();
    assert.equal(await page.locator('#tharaa-device').getAttribute('data-device-view'), 'mobile');
+   await page.waitForFunction(() => document.querySelector('#tharaa-device img').currentSrc.includes('tharaa-mobile-640.webp'));
    await page.locator('[data-device="desktop"]').click();
    assert.equal(await page.locator('#tharaa-device').getAttribute('data-device-view'), 'desktop');
+   await page.waitForFunction(() => document.querySelector('#tharaa-device img').currentSrc.includes('tharaa-desktop-'));
    await page.goto(base + '/request/?service=store-launch');
    assert.equal(await page.locator('#quote-service').inputValue(), 'store-launch');
    await page.locator('#quote-name').fill('اختبار محلي');

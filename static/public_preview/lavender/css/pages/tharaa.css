@@ -1163,3 +1163,12 @@
 .preview-device [hidden] {
   display: none;
 }
+
+/* Match the initial responsive picture before JavaScript runs. */
+@media (max-width: 700px) {
+  .preview-device[data-device-view="auto"] {
+    width: min(100%, 230px);
+    border: 3px solid #1f1f25;
+    border-radius: 26px;
+  }
+}

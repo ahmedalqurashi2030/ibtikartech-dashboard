@@ -10,7 +10,7 @@ from apps.public_preview.manifest import PAGE_URL_NAMES, REQUIRED_PAGES
 def test_lavender_registry_and_templates_cover_public_manifest(settings):
     directory = Path(settings.BASE_DIR) / "templates/public_preview/lavender/pages"
     expected = {Path(page).stem for page in REQUIRED_PAGES} | {"request"}
-    assert LAVENDER_PAGES == expected
+    assert expected == LAVENDER_PAGES
     assert {file.stem for file in directory.glob("*.html")} == expected
     for page in directory.glob("*.html"):
         source = page.read_text(encoding="utf-8")

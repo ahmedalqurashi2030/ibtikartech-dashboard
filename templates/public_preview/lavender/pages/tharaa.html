@@ -66,30 +66,20 @@
             ><div
               aria-label="معاينة صفحة المتجر، قابلة للتمرير"
               class="preview-device"
-              data-device-view="desktop"
+              data-device-view="auto"
               id="tharaa-device"
               role="region"
               tabindex="0"
-              ><picture data-screen="desktop"
-                ><img
-                  alt="لقطة متجر ثراء التجريبي على الكمبيوتر"
-                  fetchpriority="auto"
-                  loading="lazy"
-                  height="889"
-                  sizes="(max-width: 720px) 85vw, 550px"
+              ><picture class="responsive-preview">
+                <source data-mobile-source media="(max-width: 700px)"
+                  srcset="{% static 'public_preview/lavender/images/tharaa-mobile-640.webp' %}"
+                  width="390" height="844">
+                <img alt="معاينة متجر ثراء التجريبي"
+                  fetchpriority="high" loading="eager" decoding="async"
+                  height="889" width="1280" sizes="550px"
                   src="{% static 'public_preview/lavender/images/tharaa-desktop-1280.webp' %}"
-                  srcset="
-                    {% static 'public_preview/lavender/images/tharaa-desktop-640.webp' %}   640w,
-                    {% static 'public_preview/lavender/images/tharaa-desktop-1280.webp' %} 1280w
-                  "
-                  width="1280" /></picture
-              ><picture data-screen="mobile" hidden=""
-                ><img
-                  alt="لقطة متجر ثراء التجريبي على الهاتف"
-                  height="844"
-                  loading="lazy"
-                  src="{% static 'public_preview/lavender/images/tharaa-mobile-640.webp' %}"
-                  width="390" /></picture></div></div
+                  srcset="{% static 'public_preview/lavender/images/tharaa-desktop-640.webp' %} 640w, {% static 'public_preview/lavender/images/tharaa-desktop-1280.webp' %} 1280w">
+              </picture></div></div
           ><div aria-label="استكشف ثراء" class="preview-foot"
             ><a
               class="btn preview-demo"
