@@ -52,7 +52,7 @@
     {% block body %}{% endblock %}
     {% include "public_preview/lavender/components/footer.html" %}
   </div>
-  {% include "public_preview/components/runtime.html" with lavender_shell=True %}
+  {% include "public_preview/components/runtime.html" %}
   <script src="{% static 'public_preview/shared/js/analytics.js' %}" defer></script>
   <script type="module" src="{% static 'public_preview/lavender/js/site.js' %}"></script>
   {% block extras %}{% endblock %}

@@ -20,3 +20,8 @@ Review service and article CMS ownership (PR #88) separately. Policy content req
 
 ## Functional asset isolation
 The active public contact/request pages now use Lavender's dedicated inquiry module, preserving the existing Django endpoint, CSRF form data, validation, duplicate-submission protection and success reference without legacy mock local storage or visual code. The active analytics module, favicon and reused service illustrations are under public_preview/shared. Assets copied by existing Git blob SHA retain byte identity; legacy locations remain temporarily for rollback and legacy-only tests. The legacy code is not loaded by the active pages. Final deletion still requires a passing release gate and removal of the old contracts.
+
+## Final cutover candidate
+This stacked branch removes the 26 retired page templates, former base/families, visual-only components, legacy CSS/JS directories and legacy-only transformation/test contracts. The active 27 public pages are unconditional, and the old environment flag cannot restore the previous presentation. The original code remains in Git history for rollback. Non-presentation content assets are retained pending a separate reference audit; no CRM, admin, portal or content models are deleted.
+
+Old cinematic and source-structure QA is replaced with active shell ownership, asset resolution, named URL/redirect, accessibility, visual and browser interaction checks. The prior #91 branch retains the old regression suite and must be validated before this stacked removal is merged. No production deployment until the active branch is green, reviewed and the parent PR reconciled.

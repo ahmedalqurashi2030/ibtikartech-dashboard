@@ -1,6 +1,5 @@
 from xml.sax.saxutils import escape
 
-from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render
 from django.views.decorators.cache import cache_control
@@ -33,11 +32,7 @@ def page_not_found(request, exception=None):
     """Render the public 404 design while preserving the real HTTP 404 status."""
     return render(
         request,
-        (
-            "public_preview/lavender/pages/404.html"
-            if settings.ENABLE_LAVENDER_FRONTEND
-            else "public_preview/pages/404.html"
-        ),
+        "public_preview/lavender/pages/404.html",
         {
             "page_key": "404",
             "meta_description": public_meta_description("404"),

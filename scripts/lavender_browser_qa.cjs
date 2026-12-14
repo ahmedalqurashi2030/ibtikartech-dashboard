@@ -1,0 +1,82 @@
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright-core');
+const base = process.env.BASE_URL || 'http://127.0.0.1:8000';
+const routes = [
+ '/', '/services/', '/ecommerce/', '/websites/', '/brand-content/', '/growth/',
+ '/custom-systems/', '/tharaa/', '/portfolio/', '/knowledge/', '/about/', '/contact/',
+ '/request/', '/knowledge/store-launch/', '/knowledge/product-page/',
+ '/knowledge/store-redesign/', '/knowledge/ecommerce-cost-saudi/',
+ '/knowledge/website-cost-saudi/', '/knowledge/automation-first/',
+ '/services/store-launch/', '/services/storefront-customization/',
+ '/services/store-redesign/', '/services/product-page-optimization/',
+ '/services/ecommerce-growth/', '/services/ecommerce-support/', '/services/seo/', '/404/'
+];
+(async () => {
+ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] });
+ try {
+  for (const width of [1440, 390]) {
+   const page = await browser.newPage({ viewport: { width, height: 900 } });
+   const errors = [];
+   page.on('pageerror', error => errors.push(error.message));
+   page.on('response', response => {
+    if (response.url().startsWith(base + '/static/') && response.status() >= 400) errors.push(response.url());
+   });
+   for (const route of routes) {
+    const response = await page.goto(base + route, {waitUntil: 'load'});
+    assert.equal(response.status(), route === '/404/' ? 404 : 200, route);
+    assert.equal(await page.locator('body').getAttribute('data-frontend'), 'lavender', route);
+    assert.equal(await page.locator('main#main-content').count(), 1, route);
+    assert.equal(await page.locator('html').getAttribute('dir'), 'rtl', route);
+    assert.equal(await page.locator('link[rel=canonical]').count(), 1, route);
+   }
+   await page.goto(base + '/');
+   await page.locator('.menu-toggle').click();
+   await page.locator('#site-menu[open]').waitFor();
+   await page.keyboard.press('Escape');
+   await page.locator('#site-menu[open]').waitFor({state:'hidden'});
+   assert.equal(await page.locator('.menu-toggle').evaluate(el => el === document.activeElement), true);
+   await page.goto(base + '/services/');
+   assert.equal(await page.locator('[data-spot]').count(), 18);
+   await page.locator('[data-spot]').first().click();
+   await page.locator('#service-spotlight[open]').waitFor();
+   assert.match(await page.locator('#spot-cta').getAttribute('href'), /\/request\/\?service=/);
+   await page.locator('.spot-close').click();
+   await page.locator('#service-spotlight[open]').waitFor({state:'hidden'});
+   await page.goto(base + '/knowledge/');
+   const before = await page.locator('[data-article-card]:visible').count();
+   await page.locator('[data-article-filter="commerce"]').click();
+   assert.ok(await page.locator('[data-article-card]:visible').count() < before);
+   await page.goto(base + '/services/product-page-optimization/');
+   await page.locator('[data-service-decision-tab="scope"]').click();
+   await page.locator('[data-service-decision-panel="scope"]').waitFor();
+   await page.locator('[data-service-scope-toggle]').click();
+   assert.equal(await page.locator('[data-service-scope-extra]:visible').count(), 2);
+   const thumb = page.locator('[data-service-gallery-src]').last();
+   await thumb.click();
+   await page.waitForFunction(src => document.querySelector('[data-service-gallery-main]').getAttribute('src') === src, await thumb.getAttribute('data-service-gallery-src'));
+   await page.goto(base + '/tharaa/');
+   await page.locator('[data-device="mobile"]').click();
+   assert.equal(await page.locator('#tharaa-device').getAttribute('data-device-view'), 'mobile');
+   await page.locator('[data-device="desktop"]').click();
+   assert.equal(await page.locator('#tharaa-device').getAttribute('data-device-view'), 'desktop');
+   await page.goto(base + '/request/?service=store-launch');
+   assert.equal(await page.locator('#quote-service').inputValue(), 'store-launch');
+   await page.locator('#quote-name').fill('اختبار محلي');
+   await page.locator('#quote-phone').fill('0501234567');
+   await page.locator('#quote-panel-1 [data-step-next]').click();
+   await page.locator('#quote-goal').selectOption({label:'إطلاق متجر'});
+   await page.locator('#quote-stage').selectOption({label:'فكرة جديدة'});
+   await page.locator('#quote-panel-2 [data-step-next]').click();
+   await page.locator('#quote-details').fill('اختبار واجهة محلي في بيئة CI، ليس طلب عميل.');
+   const response = page.waitForResponse(r => r.url() === base + '/contact/' && r.request().method() === 'POST');
+   await page.locator('#quote-form button[type=submit]').click();
+   const submitted = await response;
+   assert.equal(submitted.status(), 201);
+   assert.match((await submitted.json()).reference, /^IBT-/);
+   await page.locator('.form-message.is-success').waitFor();
+   assert.deepEqual(errors, []);
+   await page.close();
+  }
+  console.log('Verified 27 active routes at both viewport widths and key interactions.');
+ } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

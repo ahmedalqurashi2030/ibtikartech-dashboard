@@ -69,36 +69,13 @@ def test_contact_post_rejects_invalid_and_honeypot_submissions(client):
     assert Inquiry.objects.count() == 0
 
 
-def test_home_service_first_cinematic_order_and_tharaa_direct_purchase(settings):
-    home = (settings.BASE_DIR / "templates/public_preview/pages/index.html").read_text(
-        encoding="utf-8"
-    )
-    tharaa = (settings.BASE_DIR / "templates/public_preview/pages/tharaa.html").read_text(
-        encoding="utf-8"
-    )
-
-    assert home.index('id="services"') < home.index('class="cinematic-story')
-    assert "بعد اختيار نقطة البداية" in home
-    assert "hero-capabilities" not in home
-    assert "hero__trust" not in home
-    assert "hero-ecosystem" in home
-    assert home.count('class="service-scene-copy"') == 5
-    assert "https://salla.com/themes/1609470678" in tharaa
-    assert "299 ر.س" in tharaa
-
-def test_unique_conversion_pages_keep_explicit_quote_measurement(settings):
-    pages = {
-        "index.html": 6,
-        "services.html": 2,
-        "tharaa.html": 2,
-    }
-    pages_dir = settings.BASE_DIR / "templates/public_preview/pages"
-    for page_name, expected in pages.items():
-        source = (pages_dir / page_name).read_text(encoding="utf-8")
-        assert source.count('data-analytics="quote_request"') == expected
-        assert source.count("data-analytics-label=") >= expected
-
-    contact = (pages_dir.parent / "components/inquiry_form.html").read_text(encoding="utf-8")
-    assert 'data-analytics="inquiry_submitted"' not in contact
-    assert contact.count('data-success-event="inquiry_submitted"') == 1
-
+def test_live_conversion_template_keeps_explicit_endpoint_and_measurement(settings):
+    root = settings.BASE_DIR / "templates/public_preview"
+    form = (root / "components/inquiry_form.html").read_text(encoding="utf-8")
+    assert 'data-success-event="inquiry_submitted"' in form
+    assert 'data-analytics="inquiry_submitted"' not in form
+    assert "{% csrf_token %}" in form
+    assert "data-submit-endpoint" in form
+    for name in ("contact", "request"):
+        page = (root / f"lavender/pages/{name}.html").read_text(encoding="utf-8")
+        assert "public_preview/lavender/js/inquiry.js" in page

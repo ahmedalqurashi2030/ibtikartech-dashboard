@@ -1,4 +1,4 @@
-<form class="quote-form{% if not lavender_inquiry %} platform-card reveal{% endif %}" id="quote-form" method="post" action="{% url 'public_preview:contact' %}" data-submit-endpoint="{% url 'public_preview:contact' %}" data-form-steps data-ibt-form data-success-event="inquiry_submitted" aria-describedby="quote-form-privacy quote-form-state" novalidate>
+<form class="quote-form" id="quote-form" method="post" action="{% url 'public_preview:contact' %}" data-submit-endpoint="{% url 'public_preview:contact' %}" data-form-steps data-ibt-form data-success-event="inquiry_submitted" aria-describedby="quote-form-privacy quote-form-state" novalidate>
   {% csrf_token %}
   {% if page_key != 'request' %}
   <input type="hidden" name="service" value="{{ inquiry_initial.service|default:'' }}">
@@ -66,11 +66,10 @@
 <option{% if inquiry_initial.goal == 'ظهور وقياس ونمو' %} selected{% endif %}>ظهور وقياس ونمو</option>
 <option{% if inquiry_initial.goal == 'نظام أو أتمتة' %} selected{% endif %}>نظام أو أتمتة</option>
 <option{% if inquiry_initial.goal == 'ثيم ثراء' %} selected{% endif %}>ثيم ثراء</option>
-  {% if lavender_inquiry %}
     <option{% if inquiry_initial.goal == 'دعم ثراء' %} selected{% endif %}>دعم ثراء</option>
     <option{% if inquiry_initial.goal == 'شراكات وتعاون' %} selected{% endif %}>شراكات وتعاون</option>
     <option{% if inquiry_initial.goal == 'استفسار عام' %} selected{% endif %}>استفسار عام</option>
-  {% endif %}</select>
+</select>
 </div>
 <div class="field">
 <label for="quote-stage">مرحلة المشروع</label>

@@ -141,6 +141,3 @@ ENABLE_EXTERNAL_TRACKING = os.getenv(
     "ENABLE_EXTERNAL_TRACKING",
     "false",
 ).strip().lower() in {"1", "true", "yes", "on"}
-
-# Enable the Lavender templates in a review environment.
-ENABLE_LAVENDER_FRONTEND = os.getenv("ENABLE_LAVENDER_FRONTEND", "").lower() in {"1", "true"}
