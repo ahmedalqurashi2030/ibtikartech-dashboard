@@ -294,7 +294,7 @@
 .filters button span {
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
-  color: #766394;
+  color: #665181;
 }
 .filters button[aria-pressed="true"] {
   background: #eae3fa;

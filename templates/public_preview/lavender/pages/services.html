@@ -224,24 +224,20 @@
       ><div class="catalog-layout"
         ><aside class="filter-side"
           ><h3>مجالات الخدمات</h3
-          ><div aria-label="تصفية حسب المجال" class="filters" role="group"
-            ><button aria-pressed="true" data-filter="all" type="button"
-              >جميع المجالات <span>10</span></button
-            ><button aria-pressed="false" data-filter="commerce" type="button"
-              >التجارة الإلكترونية<span>5</span></button
-            ><button aria-pressed="false" data-filter="web" type="button"
-              >المواقع والمنصات<span>1</span></button
-            ><button aria-pressed="false" data-filter="design" type="button"
-              >التصميم والهوية<span>1</span></button
-            ><button aria-pressed="false" data-filter="growth" type="button"
-              >التسويق والنمو<span>2</span></button
-            ><button aria-pressed="false" data-filter="systems" type="button"
-              >الأنظمة والأتمتة<span>1</span></button
-            ></div
-          ></aside
+          ><div aria-label="تصفية حسب المجال" class="filters" role="group">
+            <button aria-pressed="true" data-filter="all" type="button">
+              جميع المجالات <span>{{ lavender_services|length }}</span>
+            </button>
+            {% for group in lavender_groups %}
+              <button aria-pressed="false" data-filter="{{ group.domain }}" type="button">
+                {{ group.title }} <span>{{ group.services|length }}</span>
+              </button>
+            {% endfor %}
+          </div>
+          </aside
         ><div class="catalog-main"
           ><div class="resultbar"
-            ><span id="resultcount" role="status">10 نتائج</span
+            ><span id="resultcount" role="status">{{ lavender_services|length }} نتائج</span
             ><button hidden="" id="clear" type="button"
               >إزالة التصفية ×</button
             ></div
