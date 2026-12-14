@@ -34,6 +34,10 @@ def test_all_public_routes_use_only_active_lavender_shell(client, settings, name
     assert 'class="ibt-shell-footer"' not in html
     assert "public_preview/assets/css/" not in html
     assert "public_preview/foundation/" not in html
+    assert "public_preview/assets/js/app.js" not in html
+    assert "public_preview/assets/js/modules/analytics.js" not in html
+    if name in {"public_preview:contact", "public_preview:request"}:
+        assert "/lavender/js/inquiry.js" in html
 
 
 @pytest.mark.django_db
@@ -43,3 +47,15 @@ def test_unknown_service_uses_lavender_404(client, settings):
     assert response.status_code == 404
     assert b'data-frontend="lavender"' in response.content
     assert b'content="noindex, follow"' in response.content
+
+
+def test_lavender_inquiry_runtime_has_no_mock_storage(settings):
+    source = (
+        Path(settings.BASE_DIR) / "static/public_preview/lavender/js/inquiry.js"
+    ).read_text(encoding="utf-8")
+    assert "localStorage" not in source
+    assert "data-mock-form" not in source
+    assert "new FormData(form)" in source
+    assert "credentials: 'same-origin'" in source
+    assert "ibtikar:focus-field" in source
+    assert "if (submitting) return;" in source

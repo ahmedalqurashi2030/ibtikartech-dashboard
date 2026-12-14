@@ -714,3 +714,8 @@
     gap: 4px;
   }
 }
+
+/* Do not delay the LCP image with an entrance opacity animation. */
+body[data-page="ecommerce"] .hero-visual {
+  animation: none;
+}

@@ -26,7 +26,7 @@
     {% image site_config.brand.favicon width-64 as favicon_image %}
     <link rel="icon" href="{{ favicon_image.url }}" sizes="64x64">
   {% else %}
-    <link rel="icon" href="{% static 'public_preview/assets/images/ibtikar-favicon.svg' %}" type="image/svg+xml">
+    <link rel="icon" href="{% static 'public_preview/shared/images/ibtikar-favicon.svg' %}" type="image/svg+xml">
   {% endif %}
   {% include "public_preview/components/site_structured_data.html" %}
   {% include "public_preview/components/breadcrumb_structured_data.html" %}
@@ -53,7 +53,7 @@
     {% include "public_preview/lavender/components/footer.html" %}
   </div>
   {% include "public_preview/components/runtime.html" with lavender_shell=True %}
-  <script src="{% static 'public_preview/assets/js/modules/analytics.js' %}" defer></script>
+  <script src="{% static 'public_preview/shared/js/analytics.js' %}" defer></script>
   <script type="module" src="{% static 'public_preview/lavender/js/site.js' %}"></script>
   {% block extras %}{% endblock %}
 </body>

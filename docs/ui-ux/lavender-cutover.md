@@ -17,3 +17,6 @@ The following are shared functional dependencies, not an instruction to retain t
 
 ## Remaining
 Review service and article CMS ownership (PR #88) separately. Policy content requires approved actual business terms. Final legacy deletion requires a passing active gate and an explicit migration of legacy-only test/deploy contracts. The production runner status and deployed revision must be verified.
+
+## Functional asset isolation
+The active public contact/request pages now use Lavender's dedicated inquiry module, preserving the existing Django endpoint, CSRF form data, validation, duplicate-submission protection and success reference without legacy mock local storage or visual code. The active analytics module, favicon and reused service illustrations are under public_preview/shared. Assets copied by existing Git blob SHA retain byte identity; legacy locations remain temporarily for rollback and legacy-only tests. The legacy code is not loaded by the active pages. Final deletion still requires a passing release gate and removal of the old contracts.
