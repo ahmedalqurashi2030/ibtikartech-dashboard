@@ -1,0 +1,602 @@
+{% extends "public_preview/lavender/base.html" %}
+{% load static %}
+
+{% block title %}التجارة الإلكترونية | ابتكار تك{% endblock %}
+{% block hero_fade %}45{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/ecommerce.css' %}">
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/service-visuals.css' %}">
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/spotlight.css' %}">
+{% endblock %}
+
+{% block body %}
+<main id="main-content"
+  ><section class="services-hero" id="top"
+    ><div class="wrap"
+      ><nav aria-label="مسار الصفحة" class="crumb"
+        ><a href="{% url 'public_preview:home' %}">الرئيسية</a
+        ><span aria-hidden="true">/</span
+        ><a href="{% url 'services:index' %}">الحلول والخدمات</a
+        ><span aria-hidden="true">/</span
+        ><span aria-current="page">التجارة الإلكترونية</span></nav
+      ><div class="hero-grid"
+        ><div class="hero-copy"
+          ><div class="eyebrow">التجارة الإلكترونية</div
+          ><h1>متجر يعكس قيمتك.<span>وتجربة تسهّل الشراء.</span></h1
+          ><p
+            >نصمم ونطوّر متاجر إلكترونية تبرز منتجاتك، وتساعد عملاءك على الوصول
+            إلى ما يبحثون عنه، من أول زيارة إلى إتمام الطلب.</p
+          ><div class="actions"
+            ><a class="btn white" href="#stage">اختر مسار متجرك ←</a
+            ><a
+              class="btn ghost"
+              data-analytics="quote_request"
+              data-analytics-label="ناقش احتياجك"
+              href="{% url 'public_preview:request' %}?category=ecommerce"
+              >ناقش احتياجك</a
+            ></div
+          ></div
+        ><div class="hero-visual"
+          ><img
+            alt="واجهة متجر إلكتروني وتجربة الشراء"
+            class="service-hero-image"
+            decoding="async"
+            fetchpriority="high"
+            height="825"
+            loading="eager"
+            sizes="(max-width: 720px) 350px, 540px"
+            src="{% static 'public_preview/lavender/visuals/hero-ecommerce.webp' %}"
+            srcset="
+              {% static 'public_preview/lavender/visuals/hero-ecommerce-680.webp' %}  680w,
+              {% static 'public_preview/lavender/visuals/hero-ecommerce.webp' %}     1100w
+            "
+            width="1100"
+          /><p class="hero-image-note">تصور بصري للخدمة</p></div
+        ></div
+      ></div
+    ></section
+  ><section class="section stage" id="stage"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">ابدأ من حيث أنت</div
+          ><h2>أين وصل متجرك؟</h2></div
+        ><p class="intro"
+          >اختر ما يناسبك الآن، وسنرتّب الخدمات ذات الصلة.</p
+        ></div
+      ><div aria-label="مرحلة المتجر" class="stage-line" role="group"
+        ><button aria-pressed="true" class="stage-choice" data-stage-pick="new"
+          ><span class="stage-num">01</span><b>متجر جديد</b
+          ><small>أريد بداية مدروسة</small></button
+        ><button
+          aria-pressed="false"
+          class="stage-choice"
+          data-stage-pick="existing"
+          ><span class="stage-num">02</span><b>متجر قائم</b
+          ><small>أريد تطوير الواجهة</small></button
+        ><button
+          aria-pressed="false"
+          class="stage-choice"
+          data-stage-pick="improve"
+          ><span class="stage-num">03</span><b>تحسين محدد</b
+          ><small>أريد معالجة نقاط معينة</small></button
+        ></div
+      ><div class="stage-summary"
+        ><p aria-live="polite" id="stage-summary"
+          >ابدأ بتحديد هوية متجرك وتنظيم المنتجات ومسار التسوق.</p
+        ><a class="text-action" href="#catalog" id="stage-link"
+          >عرض الخدمات المناسبة ←</a
+        ></div
+      ></div
+    ></section
+  ><section class="section journey" id="journey"
+    ><div class="wrap journey-panel"
+      ><div class="journey-content"
+        ><div class="eyebrow">تجربة التسوق</div
+        ><h2>كل خطوة<br />تستحق العناية.</h2
+        ><p class="intro">استكشف ما نراعيه في رحلة العميل داخل المتجر.</p
+        ><div aria-label="مراحل رحلة الشراء" class="journey-steps" role="group"
+          ><button aria-pressed="true" data-journey="discover"
+            ><span>01</span><b>اكتشاف المنتجات</b
+            ><span aria-hidden="true">←</span></button
+          ><button aria-pressed="false" data-journey="product"
+            ><span>02</span><b>صفحة المنتج</b
+            ><span aria-hidden="true">←</span></button
+          ><button aria-pressed="false" data-journey="cart"
+            ><span>03</span><b>سلة التسوق</b
+            ><span aria-hidden="true">←</span></button
+          ><button aria-pressed="false" data-journey="checkout"
+            ><span>04</span><b>إتمام الطلب</b
+            ><span aria-hidden="true">←</span></button
+          ></div
+        ></div
+      ><div class="journey-stage"
+        ><svg aria-hidden="true" class="journey-art" viewBox="0 0 240 170">
+          <defs>
+            <linearGradient id="journeyGrad" x1="0" x2="1" y1="0" y2="1">
+              <stop stop-color="#B49CF9"></stop>
+              <stop offset="1" stop-color="#5734C2"></stop>
+            </linearGradient>
+          </defs>
+          <ellipse
+            cx="120"
+            cy="144"
+            fill="#6A499F"
+            opacity=".09"
+            rx="90"
+            ry="10"
+          ></ellipse>
+          <g class="scene active" data-scene="discover">
+            <rect
+              fill="#fff"
+              height="89"
+              rx="10"
+              stroke="#B5A2E3"
+              width="142"
+              x="49"
+              y="40"
+            ></rect>
+            <rect
+              fill="#DCD0F5"
+              height="16"
+              rx="9"
+              width="142"
+              x="49"
+              y="40"
+            ></rect>
+            <circle cx="60" cy="48" fill="#7757CB" r="2"></circle>
+            <rect
+              fill="url(#journeyGrad)"
+              height="28"
+              rx="5"
+              width="124"
+              x="58"
+              y="63"
+            ></rect>
+            <g fill="#E5DCF8">
+              <rect height="22" rx="4" width="39" x="58" y="98"></rect>
+              <rect height="22" rx="4" width="39" x="102" y="98"></rect>
+              <rect height="22" rx="4" width="36" x="146" y="98"></rect>
+            </g>
+            <rect
+              fill="#423278"
+              height="68"
+              rx="7"
+              width="40"
+              x="169"
+              y="73"
+            ></rect>
+            <rect
+              fill="#fff"
+              height="58"
+              rx="5"
+              width="32"
+              x="173"
+              y="78"
+            ></rect>
+            <rect
+              fill="#CEBDF4"
+              height="21"
+              rx="3"
+              width="24"
+              x="177"
+              y="85"
+            ></rect>
+            <rect
+              fill="#5734C2"
+              height="9"
+              rx="3"
+              width="24"
+              x="177"
+              y="111"
+            ></rect>
+            <circle cx="44" cy="104" fill="url(#journeyGrad)" r="19"></circle>
+            <path
+              d="M35 104h18m-9-9v18"
+              stroke="#fff"
+              stroke-linecap="round"
+              stroke-width="3"
+            ></path>
+          </g>
+          <g class="scene" data-scene="product">
+            <rect
+              fill="white"
+              height="106"
+              rx="10"
+              stroke="#C4B4E9"
+              width="126"
+              x="57"
+              y="34"
+            ></rect>
+            <rect
+              fill="#E7DFF6"
+              height="71"
+              rx="6"
+              width="56"
+              x="65"
+              y="43"
+            ></rect>
+            <use height="61" href="#bottle" width="36" x="75" y="48"></use>
+            <rect
+              fill="#A98DDC"
+              height="7"
+              rx="3"
+              width="43"
+              x="129"
+              y="48"
+            ></rect>
+            <rect
+              fill="#D4C8EC"
+              height="5"
+              rx="2"
+              width="33"
+              x="129"
+              y="61"
+            ></rect>
+            <rect
+              fill="#5734C2"
+              height="7"
+              rx="3"
+              width="28"
+              x="129"
+              y="75"
+            ></rect>
+            <rect
+              fill="url(#journeyGrad)"
+              height="16"
+              rx="4"
+              width="43"
+              x="129"
+              y="92"
+            ></rect>
+            <rect
+              fill="#E6DEF7"
+              height="8"
+              rx="3"
+              width="107"
+              x="65"
+              y="121"
+            ></rect>
+            <circle
+              cx="180"
+              cy="108"
+              fill="#C8B4F5"
+              fill-opacity=".75"
+              r="23"
+              stroke="#8264D3"
+              stroke-width="3"
+            ></circle>
+            <path
+              d="m196 124 14 14"
+              stroke="#8264D3"
+              stroke-linecap="round"
+              stroke-width="6"
+            ></path>
+          </g>
+          <g class="scene" data-scene="cart">
+            <rect
+              fill="#fff"
+              height="114"
+              rx="10"
+              stroke="#B9A7E6"
+              width="152"
+              x="44"
+              y="31"
+            ></rect>
+            <g fill="#E8E0F8">
+              <rect height="29" rx="5" width="30" x="55" y="44"></rect>
+              <rect height="29" rx="5" width="30" x="55" y="79"></rect>
+            </g>
+            <use height="27" href="#bottle" width="18" x="61" y="45"></use>
+            <use height="27" href="#bottle" width="18" x="61" y="80"></use>
+            <g stroke="#C3B3E6" stroke-linecap="round" stroke-width="5">
+              <path d="M94 51h54m-54 13h28m-28 22h54m-54 13h28"></path>
+            </g>
+            <g fill="#5734C2">
+              <rect height="12" rx="3" width="23" x="161" y="51"></rect>
+              <rect height="12" rx="3" width="23" x="161" y="86"></rect>
+              <rect height="17" rx="4" width="130" x="55" y="117"></rect>
+            </g>
+            <text
+              fill="#fff"
+              font-size="8"
+              text-anchor="middle"
+              x="120"
+              y="129"
+            >
+              إتمام الطلب
+            </text>
+          </g>
+          <g class="scene" data-scene="checkout">
+            <rect
+              fill="#fff"
+              height="116"
+              rx="10"
+              stroke="#B9A7E6"
+              width="142"
+              x="49"
+              y="29"
+            ></rect>
+            <rect
+              fill="#EEE8FA"
+              height="16"
+              rx="4"
+              width="118"
+              x="61"
+              y="41"
+            ></rect>
+            <rect
+              fill="#EEE8FA"
+              height="16"
+              rx="4"
+              width="118"
+              x="61"
+              y="64"
+            ></rect>
+            <rect
+              fill="#EEE8FA"
+              height="16"
+              rx="4"
+              width="118"
+              x="61"
+              y="87"
+            ></rect>
+            <rect
+              fill="url(#journeyGrad)"
+              height="21"
+              rx="5"
+              width="118"
+              x="61"
+              y="112"
+            ></rect>
+            <circle cx="179" cy="122" fill="#5734C2" r="26"></circle>
+            <path
+              d="m167 122 8 8 15-16"
+              fill="none"
+              stroke="white"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="4"
+            ></path>
+          </g></svg
+        ><div aria-live="polite" class="journey-caption"
+          ><h3 id="journey-title">العثور على المنتج بسهولة.</h3
+          ><p id="journey-desc"
+            >تصنيفات واضحة وبطاقات منتجات مفهومة، تساعد العميل على استكشاف
+            الخيارات دون تعقيد.</p
+          ><span class="visual-note"
+            >رسوم توضيحية، وليست واجهات متجر متصل بالدفع.</span
+          ></div
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="catalog"
+    ><div class="wrap"
+      ><div class="section-head service-header"
+        ><div
+          ><div class="eyebrow">خدمات المتاجر</div><h2>حلول لكل مرحلة.</h2></div
+        ><div
+          aria-label="التنقل بين الخدمات"
+          class="carousel-controls"
+          role="group"
+          ><button aria-label="الخدمة السابقة" disabled="" id="prev">→</button
+          ><button aria-label="الخدمة التالية" id="next">←</button></div
+        ></div
+      ><div
+        aria-label="بطاقات الخدمات، قابلة للتمرير الأفقي"
+        class="service-rail"
+        id="service-rail"
+        tabindex="0"
+        >{% include "public_preview/lavender/components/service_cards.html" %}</div
+      ><div class="rail-meta"
+        ><span id="rail-count" role="status">6 خدمات</span
+        ><div aria-hidden="true" class="rail-dots"></div
+        ><button
+          class="text-action"
+          hidden=""
+          id="all-services"
+          style="border: 0; background: transparent; padding: 0"
+          type="button"
+          >عرض جميع الخدمات</button
+        ></div
+      ></div
+    ></section
+  ><section class="section platform-section" id="platform"
+    ><div class="wrap platform-grid"
+      ><div class="platform-copy"
+        ><div class="eyebrow">منصة سلة</div><h2>خبرة في واجهات المتاجر.</h2
+        ><p class="intro"
+          >نختار أسلوب التطوير والتخصيص وفق الثيم وباقة المتجر والإمكانات التي
+          تدعمها المنصة، ونوضح لك ما يمكن تنفيذه قبل البدء.</p
+        ><a
+          class="text-action"
+          data-analytics="tharaa_marketplace_click"
+          href="https://salla.com/themes/1609470678"
+          >ثراء في متجر ثيمات سلة ↗</a
+        ></div
+      ><article class="tharaa-panel"
+        ><div
+          ><small>منتج من ابتكار تك</small><h3>ثراء.</h3
+          ><p>ثيم لمتاجر سلة، يركز على جمال العرض وتجربة التسوق.</p
+          ><a class="text-action" href="{% url 'public_preview:tharaa' %}"
+            >اكتشف ثراء ↗</a
+          ></div
+        ><svg aria-hidden="true" viewBox="0 0 240 170">
+          <ellipse
+            cx="120"
+            cy="140"
+            fill="#8A7052"
+            opacity=".14"
+            rx="88"
+            ry="10"
+          ></ellipse>
+          <rect
+            fill="#554638"
+            height="108"
+            rx="9"
+            width="178"
+            x="25"
+            y="30"
+          ></rect>
+          <rect
+            fill="#FFFDF8"
+            height="100"
+            rx="6"
+            width="170"
+            x="29"
+            y="34"
+          ></rect>
+          <text
+            fill="#624D36"
+            font-size="9"
+            font-weight="700"
+            text-anchor="end"
+            x="191"
+            y="46"
+          >
+            ثراء.
+          </text>
+          <rect
+            fill="#D9C5AA"
+            height="44"
+            rx="3"
+            width="160"
+            x="34"
+            y="52"
+          ></rect>
+          <use height="38" href="#bottle" width="29" x="50" y="55"></use>
+          <path
+            d="M142 66h41m-28 8h28"
+            stroke="#765A3B"
+            stroke-linecap="round"
+            stroke-width="3"
+          ></path>
+          <g fill="#F0E7D9">
+            <rect height="26" rx="3" width="36" x="34" y="102"></rect>
+            <rect height="26" rx="3" width="36" x="74" y="102"></rect>
+            <rect height="26" rx="3" width="36" x="114" y="102"></rect>
+            <rect height="26" rx="3" width="40" x="154" y="102"></rect>
+          </g>
+          <rect
+            fill="#554638"
+            height="81"
+            rx="9"
+            width="48"
+            x="175"
+            y="75"
+          ></rect>
+          <rect
+            fill="#FFFDF8"
+            height="73"
+            rx="6"
+            width="40"
+            x="179"
+            y="79"
+          ></rect>
+          <rect
+            fill="#D9C5AA"
+            height="32"
+            rx="3"
+            width="32"
+            x="183"
+            y="89"
+          ></rect>
+          <use height="26" href="#bottle" width="18" x="190" y="92"></use>
+          <rect
+            fill="#F0E7D9"
+            height="19"
+            rx="2"
+            width="14"
+            x="183"
+            y="125"
+          ></rect>
+          <rect
+            fill="#F0E7D9"
+            height="19"
+            rx="2"
+            width="14"
+            x="201"
+            y="125"
+          ></rect></svg></article></div></section
+  ><section class="section" id="scope"
+    ><div class="wrap scope-grid"
+      ><div
+        ><div class="eyebrow">نطاق العمل</div><h2>وضوح قبل التنفيذ.</h2
+        ><p class="intro"
+          >نحدد معك ما يحتاجه المتجر، ثم نتفق على المخرجات وفق الخدمة
+          المختارة.</p
+        ><ul class="scope-list"
+          ><li>فهم النشاط والجمهور وأولويات تجربة الشراء.</li
+          ><li>تحديد الواجهات والمكونات المطلوب تنفيذها.</li
+          ><li>مراجعة التجاوب والوظائف المشمولة في النطاق.</li></ul
+        ></div
+      ><div class="scope-note"
+        ><h3>ما يُحدد بحسب الطلب</h3
+        ><p
+          >تصميم البنرات، كتابة المحتوى، إدخال المنتجات، إعداد الشحن والدفع، أو
+          التكاملات الخاصة؛ ليست مشمولة تلقائيًا في كل خدمة.</p
+        ><p
+          >السعر والمدة والصلاحيات المطلوبة تُحدد بعد مراجعة الاحتياج وإمكانات
+          المنصة.</p
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="faq"
+    ><div class="wrap faq-grid"
+      ><div
+        ><div class="eyebrow">قبل أن تبدأ</div><h2>أسئلة تهم التاجر.</h2
+        ><p class="intro"
+          >إجابات مختصرة تساعدك في اختيار الخدمة المناسبة.</p
+        ></div
+      ><div class="faq-list"
+        ><details
+          ><summary>هل يمكن تطوير متجري دون تغيير الثيم؟</summary
+          ><p
+            >يعتمد ذلك على الثيم الحالي وباقة المتجر ونطاق التعديل. نراجع
+            الإمكانات أولًا ونوضح الخيار المناسب.</p
+          ></details
+        ><details
+          ><summary>هل أحتاج إلى متجر جديد إذا كانت واجهتي ضعيفة؟</summary
+          ><p
+            >ليس بالضرورة؛ قد يكون التخصيص أو إعادة ترتيب الواجهة كافيًا. نحدد
+            ذلك بعد مراجعة الوضع الحالي.</p
+          ></details
+        ><details
+          ><summary>هل تشمل الخدمة جميع المنتجات والبنرات؟</summary
+          ><p
+            >تُحدد هذه المخرجات في نطاق الخدمة قبل التنفيذ، بحسب احتياج المتجر
+            والمحتوى المتوفر.</p
+          ></details
+        ><details
+          ><summary>هل يمكن ضمان زيادة المبيعات؟</summary
+          ><p
+            >لا يمكن ضمان نتيجة مبيعات محددة. نركز على تحسين التجربة ووضوح العرض
+            والقياس وفق نطاق العمل، مع مراعاة عوامل النشاط والتسويق.</p
+          ></details
+        ></div
+      ></div
+    ></section
+  ><section class="final"
+    ><div class="wrap"
+      ><div class="cta"
+        ><div
+          ><h2>لنصنع تجربة تليق بمتجرك.</h2
+          ><p>أخبرنا عن نشاطك ومرحلة متجرك، لنحدد الخطوة المناسبة.</p></div
+        ><a
+          class="btn white"
+          data-analytics="quote_request"
+          data-analytics-label="اطلب خدمة ←"
+          href="{% url 'public_preview:request' %}?category=ecommerce"
+          >اطلب خدمة ←</a
+        ></div
+      ></div
+    ></section
+  ></main
+>
+{% endblock %}
+
+{% block extras %}
+{% include "public_preview/lavender/components/spotlight.html" %}
+<script type="module" src="{% static 'public_preview/lavender/js/ecommerce.js' %}"></script>
+<script type="module" src="{% static 'public_preview/lavender/js/spotlight.js' %}"></script>
+{% endblock %}

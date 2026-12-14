@@ -1,0 +1,28 @@
+{% load static %}
+<div class="atmosphere" aria-hidden="true">
+  <img class="wave" alt=""
+       src="{% static 'public_preview/lavender/visuals/img-804fd62dd456bd47.webp' %}"
+       srcset="{% static 'public_preview/lavender/visuals/img-804fd62dd456bd47-960.webp' %} 960w, {% static 'public_preview/lavender/visuals/img-804fd62dd456bd47.webp' %} 1400w"
+       sizes="(max-width: 720px) 75vw, 900px" width="1400" height="600" fetchpriority="high">
+  {% if page_key == "index" %}<div class="hero-haze"></div>{% endif %}
+  <img class="fold" alt="" src="{% static 'public_preview/lavender/visuals/img-6395ca5fd0e65037.webp' %}"
+       width="650" height="624" loading="lazy" decoding="async">
+  {% if page_key == "index" %}
+    <svg class="ribbons" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ribbonfill" x1="0" x2="1" y1="0" y2="0">
+          <stop stop-color="#9C87DF" stop-opacity=".03"/>
+          <stop offset=".38" stop-color="#fff" stop-opacity=".48"/>
+          <stop offset=".78" stop-color="#B7A2EF" stop-opacity=".16"/>
+          <stop offset="1" stop-color="#B9A9EA" stop-opacity=".025"/>
+        </linearGradient>
+        <linearGradient id="ribbonedge" x1="0" x2="1" y1="0" y2="0">
+          <stop stop-color="#BDA7F6" stop-opacity=".02"/>
+          <stop offset=".48" stop-color="#fff" stop-opacity=".76"/>
+          <stop offset="1" stop-color="#A89BCF" stop-opacity=".12"/>
+        </linearGradient>
+      </defs>
+      <g id="ribbon-paths"></g>
+    </svg>
+  {% endif %}
+</div>

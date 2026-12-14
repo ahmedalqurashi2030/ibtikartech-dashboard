@@ -1,0 +1,893 @@
+{% extends "public_preview/lavender/base.html" %}
+{% load static %}
+
+{% block title %}ثيم ثراء لمتاجر سلة | معاينة وسعر ومزايا الثيم{% endblock %}
+{% block hero_fade %}35{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/tharaa.css' %}">
+{% endblock %}
+
+{% block body %}
+<main id="main-content"
+  ><section class="services-hero" id="top"
+    ><div class="wrap"
+      ><nav aria-label="مسار الصفحة" class="crumb"
+        ><a href="{% url 'public_preview:home' %}">الرئيسية</a
+        ><span aria-hidden="true">/</span><span>ثراء</span></nav
+      ><div class="th-hero-grid"
+        ><div class="hero-copy"
+          ><div class="th-label"
+            ><span aria-hidden="true" class="th-mini-mark">ث</span
+            ><span>ثراء <small>ثيم لمتاجر سلة · من ابتكار تك</small></span></div
+          ><h1>ثيم يبرز منتجاتك<br /><span>ويقرّب العميل من الشراء.</span></h1
+          ><p
+            >صُمم ثراء ليمنح متجرك واجهة أجمل، وتنظيمًا أوضح، وتجربة شراء أكثر
+            سلاسة على الجوال والكمبيوتر، مع مكونات مرنة تساعدك على بناء صفحة
+            رئيسية تخدم نوع نشاطك.</p
+          ><div class="actions"
+            ><a
+              class="btn th-buy"
+              data-analytics="tharaa_marketplace_click"
+              href="https://salla.com/themes/1609470678"
+              >شراء ثراء من سلة <span aria-hidden="true">↗</span></a
+            ></div
+          ><a class="hero-explore" href="#features">شاهد مميزات ثراء ↓</a></div
+        ><div class="preview-shell" id="preview"
+          ><div class="preview-toolbar"
+            ><div
+              aria-label="جهاز المعاينة"
+              class="device-controls"
+              role="group"
+              ><button
+                aria-controls="tharaa-device"
+                aria-label="الكمبيوتر"
+                aria-pressed="true"
+                data-device="desktop"
+                title="الكمبيوتر"
+                type="button"
+                ><svg aria-hidden="true" viewBox="0 0 24 24">
+                  <rect height="13" rx="2" width="18" x="3" y="4"></rect>
+                  <path d="M12 17v4M8 21h8"></path></svg></button
+              ><button
+                aria-controls="tharaa-device"
+                aria-label="الهاتف"
+                aria-pressed="false"
+                data-device="mobile"
+                title="الهاتف"
+                type="button"
+                ><svg aria-hidden="true" viewBox="0 0 24 24">
+                  <rect height="20" rx="3" width="10" x="7" y="2"></rect>
+                  <path d="M10 5h4m-3 14h2"></path></svg></button></div></div
+          ><div class="preview-canvas"
+            ><div
+              aria-label="معاينة صفحة المتجر، قابلة للتمرير"
+              class="preview-device"
+              data-device-view="desktop"
+              id="tharaa-device"
+              role="region"
+              tabindex="0"
+              ><picture data-screen="desktop"
+                ><img
+                  alt="لقطة متجر ثراء التجريبي على الكمبيوتر"
+                  fetchpriority="high"
+                  height="889"
+                  sizes="(max-width: 720px) 85vw, 550px"
+                  src="{% static 'public_preview/lavender/images/tharaa-desktop-1280.webp' %}"
+                  srcset="
+                    {% static 'public_preview/lavender/images/tharaa-desktop-640.webp' %}   640w,
+                    {% static 'public_preview/lavender/images/tharaa-desktop-1280.webp' %} 1280w
+                  "
+                  width="1280" /></picture
+              ><picture data-screen="mobile" hidden=""
+                ><img
+                  alt="لقطة متجر ثراء التجريبي على الهاتف"
+                  height="844"
+                  loading="lazy"
+                  src="{% static 'public_preview/lavender/images/tharaa-mobile-640.webp' %}"
+                  width="390" /></picture></div></div
+          ><div aria-label="استكشف ثراء" class="preview-foot"
+            ><a
+              class="btn preview-demo"
+              data-analytics="demo_click"
+              href="https://demostore.salla.sa/intend/1767904576"
+              >معاينة الثيم <span aria-hidden="true">↗</span></a
+            ><a
+              aria-label="جرّب الثيم عبر صفحة ثراء في سلة"
+              class="btn preview-try"
+              data-analytics="tharaa_marketplace_click"
+              href="https://salla.com/themes/1609470678"
+              >جرّب الثيم <span aria-hidden="true">↗</span></a
+            ></div
+          ></div
+        ></div
+      ></div
+    ></section
+  ><section class="section th-journey" id="journey"
+    ><div class="wrap"
+      ><div class="journey-head"
+        ><div
+          ><div class="eyebrow">رحلة الشراء داخل المتجر</div
+          ><h2>هكذا يخدم ثراء قرار الشراء.</h2></div
+        ><p class="intro"
+          >تبدأ التجربة من الصفحة الرئيسية وتمتد إلى التصنيف وصفحة المنتج.
+          استكشف بقية رحلة التسوق في المتجر التجريبي.</p
+        ></div
+      ><div class="journey-rail"
+        ><a aria-label="الانطباع الأول — معاينة الرئيسية" href="#preview"
+          ><span aria-hidden="true" class="journey-art ja-home"
+            ><i></i><i></i><i></i><i></i></span
+          ><span class="journey-info"
+            ><span class="journey-num">01</span><b>الانطباع الأول</b
+            ><small>رسالة واضحة وبنرات تعكس هويتك.</small></span
+          ><span aria-hidden="true">↗</span></a
+        ><a
+          aria-label="اكتشاف المنتجات — فتح المتجر التجريبي"
+          data-analytics="demo_click"
+          href="https://demostore.salla.sa/intend/1767904576"
+          ><span aria-hidden="true" class="journey-art ja-category"
+            ><i></i><i></i><i></i><i></i></span
+          ><span class="journey-info"
+            ><span class="journey-num">02</span><b>اكتشاف المنتجات</b
+            ><small>تصنيفات وعرض منظم للمنتجات.</small></span
+          ><span aria-hidden="true">↗</span></a
+        ><a
+          aria-label="قرار الشراء — فتح المتجر التجريبي"
+          data-analytics="demo_click"
+          href="https://demostore.salla.sa/intend/1767904576"
+          ><span aria-hidden="true" class="journey-art ja-product"
+            ><i></i><i></i><i></i><i></i></span
+          ><span class="journey-info"
+            ><span class="journey-num">03</span><b>قرار الشراء</b
+            ><small>صور ومعلومات وخيارات واضحة.</small></span
+          ><span aria-hidden="true">↗</span></a
+        ></div
+      ><div class="archive-strip"
+        ><div
+          ><b>مرجع بصري من المشروع</b
+          ><small
+            >11 أكتوبر 2026 · في مستودع المشروع، وقد يتطلب فتحها تسجيل الدخول
+            إلى GitHub.</small
+          ></div
+        ><div class="archive-links"
+          ><a
+            href="{% static 'public_preview/lavender/images/tharaa-desktop-1280.webp' %}"
+            rel="noopener noreferrer"
+            target="_blank"
+            >الكمبيوتر ↗</a
+          ><a
+            href="{% static 'public_preview/lavender/images/tharaa-mobile-640.webp' %}"
+            rel="noopener noreferrer"
+            target="_blank"
+            >الهاتف ↗</a
+          ><a
+            href="{% static 'public_preview/lavender/images/tharaa-product-640.webp' %}"
+            rel="noopener noreferrer"
+            target="_blank"
+            >معرض المنتج ↗</a
+          ></div
+        ></div
+      ></div
+    ></section
+  ><section class="section th-features" id="features"
+    ><div class="wrap"
+      ><div class="th-section-head showcase-heading"
+        ><div
+          ><div class="eyebrow">مميزات ثراء</div
+          ><h2>متجر أجمل. <span>وتجربة شراء أوضح.</span></h2></div
+        ><p class="intro"
+          >تفاصيل متكاملة تمنح منتجاتك مساحة للظهور، وتساعد عميلك على التصفح
+          والاختيار.</p
+        ></div
+      ><div class="feature-mosaic"
+        ><article class="feature-tile wide"
+          ><div class="feature-copy"
+            ><span aria-hidden="true" class="feature-index">01</span
+            ><h3>هوية تعكس علامتك</h3
+            ><p
+              >ألوان وخلفيات ومظهر فاتح وداكن؛ اختيارات تجعل المتجر أقرب إلى
+              هويتك.</p
+            ></div
+          ><img
+            alt=""
+            decoding="async"
+            height="360"
+            loading="lazy"
+            src="{% static 'public_preview/lavender/visuals/img-adcedec80a98d35c.svg' %}"
+            width="640" /></article
+        ><article class="feature-tile"
+          ><div class="feature-copy"
+            ><span aria-hidden="true" class="feature-index">02</span
+            ><h3>اكتشاف أسهل</h3
+            ><p>تصنيفات بأشكال متعددة وروابط سريعة توجّه العميل.</p></div
+          ><img
+            alt=""
+            decoding="async"
+            height="360"
+            loading="lazy"
+            src="{% static 'public_preview/lavender/visuals/img-60a8f5aae64902cc.svg' %}"
+            width="640" /></article
+        ><article class="feature-tile"
+          ><div class="feature-copy"
+            ><span aria-hidden="true" class="feature-index">03</span
+            ><h3>عرض يبرز المنتج</h3
+            ><p>اعرض مختاراتك وعروضك في تكوين واضح وجذاب.</p></div
+          ><img
+            alt=""
+            decoding="async"
+            height="360"
+            loading="lazy"
+            src="{% static 'public_preview/lavender/visuals/img-622439b765a30e8f.svg' %}"
+            width="640" /></article
+        ><article class="feature-tile"
+          ><div class="feature-copy"
+            ><span aria-hidden="true" class="feature-index">04</span
+            ><h3>بنرات وعروض مرنة</h3
+            ><p>مساحات متنوعة لتقديم مجموعاتك ورسائلك الترويجية.</p></div
+          ><img
+            alt=""
+            decoding="async"
+            height="360"
+            loading="lazy"
+            src="{% static 'public_preview/lavender/visuals/img-1448772aaa683130.svg' %}"
+            width="640" /></article
+        ><article class="feature-tile"
+          ><div class="feature-copy"
+            ><span aria-hidden="true" class="feature-index">05</span
+            ><h3>المعلومة تبني الثقة</h3
+            ><p>أبرز مزايا متجرك وآراء العملاء والأسئلة الشائعة.</p></div
+          ><img
+            alt=""
+            decoding="async"
+            height="360"
+            loading="lazy"
+            src="{% static 'public_preview/lavender/visuals/img-3ed4ade7ecea4523.svg' %}"
+            width="640" /></article
+        ><article class="feature-tile"
+          ><div class="feature-copy"
+            ><span aria-hidden="true" class="feature-index">06</span
+            ><h3>رئيسية بتكوينك الخاص</h3
+            ><p>رتّب مكونات الصفحة وفق احتياج نشاطك ومحتواك.</p></div
+          ><img
+            alt=""
+            decoding="async"
+            height="360"
+            loading="lazy"
+            src="{% static 'public_preview/lavender/visuals/img-46b5c933d0a68955.svg' %}"
+            width="640" /></article></div
+      ><p class="th-note"
+        >الرسوم أمثلة توضيحية للعرض، وليست لقطات موثقة من متجر ثراء التجريبي،
+        والتصورات في المعرض أمثلة توضيحية.</p
+      ></div
+    ></section
+  ><section class="section th-library" id="components"
+    ><div class="wrap"
+      ><div class="th-section-head showcase-heading"
+        ><div
+          ><div class="eyebrow">مكتبة ثراء</div
+          ><h2>مكونات الثيم. <span>واجهة تصنعها بطريقتك.</span></h2></div
+        ><p class="intro"
+          >استكشف أشكال الأقسام، واختر ما يخدم أسلوب بيعك. اضغط على أي بطاقة
+          لتكبير المعاينة.</p
+        ></div
+      ><div aria-label="تصفية المكونات" class="gallery-filter" role="group"
+        ><button aria-pressed="true" data-kind-filter="الكل" type="button"
+          >الكل</button
+        ><button aria-pressed="false" data-kind-filter="العروض" type="button"
+          >العروض</button
+        ><button aria-pressed="false" data-kind-filter="التصنيفات" type="button"
+          >التصنيفات</button
+        ><button aria-pressed="false" data-kind-filter="المنتجات" type="button"
+          >المنتجات</button
+        ><button
+          aria-pressed="false"
+          data-kind-filter="الثقة والمحتوى"
+          type="button"
+          >الثقة والمحتوى</button
+        ></div
+      ><div class="gallery-status" id="gallery-status" role="status"></div
+      ><div class="component-gallery"
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="العروض"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-a6e5b57c08a03b62.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>السلايدر الرئيسي</strong
+            ><span>ابدأ بأبرز مجموعة أو عرض في متجرك.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="العروض"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-ae7a1fbb8324725f.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>بنرات ثراء المتحركة</strong
+            ><span>اعرض الرسائل الترويجية بحركة تخدم المحتوى.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="العروض"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-4bbe106c4b8a39d0.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>البانر الثابت</strong
+            ><span>خصص مساحة واضحة لرسالة واحدة.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="العروض"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-d09d969818fa16a4.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>بانر بعرض كامل</strong
+            ><span>امنح مجموعتك مساحة بصرية واسعة.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="العروض"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-b23497de5d4adb49.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>بانران متجاوران</strong
+            ><span>وجّه الزوار إلى مجموعتين في صف واحد.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="العروض"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-f37081b53e4dead3.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>أربعة بنرات</strong
+            ><span>اجمع أربعة مداخل مرئية في تكوين واحد.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="العروض"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-44855e15e15cfc2f.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>إعلان ترويجي متحرك</strong
+            ><span>أبرز التنبيهات والعروض المهمة.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="التصنيفات"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-d3fd56f464faebdd.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>تصنيفات دائرية</strong
+            ><span>عرض دائري مناسب لاكتشاف الفئات.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="التصنيفات"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-bc33be441fed3249.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>تصنيفات مربعة</strong
+            ><span>نظم التصنيفات في بطاقات متوازنة.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="التصنيفات"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-7044564df475012a.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>تصنيفات مستطيلة</strong
+            ><span>مساحة أوسع للصور والعناوين.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="التصنيفات"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-38cbd03893c6df6a.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>روابط سريعة</strong
+            ><span>اختصر الطريق إلى أهم وجهات المتجر.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="التصنيفات"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-98728e5fbb941e09.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>معرض صور مربعة</strong
+            ><span>اجمع صور المجموعات في عرض بصري.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="المنتجات"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-859fe6f08a452978.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>سلايدر منتجات مع خلفية</strong
+            ><span>أبرز مختاراتك ضمن خلفية متناسقة.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="المنتجات"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-6ce7e732ed7aa7fc.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>عرض ترويجي مع منتجات</strong
+            ><span>اربط الرسالة الترويجية بالمنتجات المعنية.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="المنتجات"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-c0cca6a21cd1dfc8.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>عرض مميز مع منتجات</strong
+            ><span>خصص مساحة لتشكيلة أو مجموعة مختارة.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="المنتجات"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-f202ceece42e743f.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>ماركات ثابتة</strong
+            ><span>استعرض العلامات التي يوفرها متجرك.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="المنتجات"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-bdc761ff53602d3b.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>ماركات متحركة</strong
+            ><span>اعرض الماركات في شريط متحرك.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="الثقة والمحتوى"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-bffbc0e0c42e60fe.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>مميزات المتجر</strong
+            ><span>عرّف بمزايا متجرك الفعلية.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="الثقة والمحتوى"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-d9c46fa9a4e76b62.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>آراء العملاء</strong
+            ><span>خصص مساحة للتقييمات الفعلية.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="الثقة والمحتوى"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-0043e4e5d02fdbae.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>الأسئلة الشائعة</strong
+            ><span>أجب عن استفسارات العملاء المتكررة.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="الثقة والمحتوى"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-45b922e7e0fe13fd.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>مقارنة قبل وبعد</strong
+            ><span>وضح الفرق بصريًا حيث يناسب المنتج.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="الثقة والمحتوى"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-f81b9e635c1376ca.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>المدونة</strong
+            ><span>اعرض محتوى يساعد العميل على الاختيار.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="الثقة والمحتوى"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-9b60dd3a187f64a9.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>فيديو يوتيوب</strong
+            ><span>قدم شرحًا مرئيًا أو قصة للمنتج.</span></span
+          ></button
+        ><button
+          aria-haspopup="dialog"
+          class="component-card"
+          data-group="العروض"
+          type="button"
+          ><span class="component-image"
+            ><img
+              alt=""
+              decoding="async"
+              height="360"
+              loading="lazy"
+              src="{% static 'public_preview/lavender/visuals/img-70ac7d82dd1c5160.svg' %}"
+              width="640"
+            /><span aria-hidden="true" class="component-zoom">↗</span></span
+          ><span class="component-text"
+            ><strong>خلفية بارالاكس</strong
+            ><span>تصور لخلفية تضيف عمقًا للمشهد.</span></span
+          ></button
+        ></div
+      ><div class="gallery-bottom"
+        ><button class="btn primary" id="gallery-more" type="button"
+          >عرض جميع المكونات</button
+        ><a
+          class="th-link"
+          data-analytics="demo_click"
+          href="https://demostore.salla.sa/intend/1767904576"
+          >جرّب ثراء في المتجر ↗</a
+        ></div
+      ><p class="th-note"
+        >نماذج مصورة توضيحية مستندة إلى مكونات المشروع والأمثلة المعروضة؛ تحقق
+        من أسماء وإعدادات الأقسام في الإصدار المتاح على سلة.</p
+      ></div
+    ><dialog aria-labelledby="component-dialog-title" class="component-dialog"
+      ><div class="dialog-top"
+        ><span>معاينة المكوّن</span
+        ><button
+          aria-label="إغلاق المعاينة"
+          class="component-close"
+          type="button"
+          >×</button
+        ></div
+      ><img alt="" height="360" id="component-dialog-image" width="640" /><div
+        class="dialog-copy"
+        ><h3 id="component-dialog-title"></h3
+        ><p id="component-dialog-description"></p
+        ><p class="th-note">رسم توضيحي وليس لقطة من الثيم.</p
+        ><a
+          class="btn th-buy"
+          data-analytics="demo_click"
+          href="https://demostore.salla.sa/intend/1767904576"
+          >استكشف المتجر التجريبي ↗</a
+        ></div
+      ></dialog
+    ></section
+  ><section class="section th-fit" id="fit"
+    ><div class="wrap"
+      ><div class="fit-grid"
+        ><div
+          ><div class="eyebrow">قبل اختيار الثيم</div
+          ><h2>هل ثراء مناسب لمتجرك؟</h2
+          ><p class="intro"
+            >ابدأ من طبيعة نشاطك، وتحقق من هذه النقاط قبل شراء الثيم.</p
+          ></div
+        ><div class="fit-list"
+          ><div
+            ><b>متجرك على سلة</b
+            ><p>تحقق من توفر إعدادات العرض التي تحتاجها في باقتك.</p></div
+          ><div
+            ><b>منتجاتك تعتمد على جودة العرض</b
+            ><p>جرّب صورك وتصنيفاتك والعروض التي تريد إبرازها.</p></div
+          ><div
+            ><b>تحتاج تخصيصًا خارج الإعدادات</b
+            ><p>ناقش الوظائف الخاصة والتكاملات قبل الشراء.</p></div
+          ><div
+            ><b>تحقق من تجربة الهاتف</b
+            ><p
+              >افتح منتجًا قريبًا من طبيعة منتجاتك، وراجع وضوح خياراته وسهولة
+              الوصول إلى السلة قبل اتخاذ القرار.</p
+            ></div
+          ></div
+        ></div
+      ></div
+    ></section
+  ><section class="section th-purchase" id="purchase"
+    ><div class="wrap"
+      ><div class="th-section-head"
+        ><div
+          ><div class="eyebrow">الشراء والتجهيز</div
+          ><h2>ثيم لمتجرك. وتجهيز بحسب احتياجك.</h2></div
+        ></div
+      ><div class="purchase-grid"
+        ><article class="purchase-product"
+          ><small>ترخيص الثيم</small><h3>ثراء من سوق سلة</h3
+          ><p
+            >أكمل شراء الثيم من سوق سلة الرسمي. يظهر المبلغ النهائي شامل الضريبة
+            وشروط الترخيص والدعم عند الشراء.</p
+          ><a
+            class="btn th-buy"
+            data-analytics="tharaa_marketplace_click"
+            href="https://salla.com/themes/1609470678"
+            >شراء ثراء <span aria-hidden="true">↗</span></a
+          ></article
+        ><article class="purchase-service"
+          ><small>خدمة مستقلة</small><h3>تجهيز متجرك وتخصيصه</h3
+          ><p
+            >تنظيم المنتجات والتصنيفات، وتصميم البنرات أو التخصيصات يُحدد نطاقه
+            في عرض منفصل.</p
+          ><a
+            class="btn primary"
+            data-analytics="quote_request"
+            data-analytics-label="ناقش تجهيز متجرك ←"
+            href="{% url 'public_preview:request' %}"
+            >ناقش تجهيز متجرك ←</a
+          ></article
+        ></div
+      ></div
+    ></section
+  ><section class="section th-faq" id="faq"
+    ><div class="wrap faq-grid"
+      ><div
+        ><div class="eyebrow">قبل اتخاذ القرار</div><h2>أسئلة قد تهمك.</h2
+        ><p class="intro">إجابات مختصرة تساعدك على الاختيار بوضوح.</p></div
+      ><div class="faq-list"
+        ><details
+          ><summary>هل أستطيع تغيير الألوان والأقسام؟</summary
+          ><p
+            >تتيح إعدادات ثراء تخصيص المظهر وترتيب أقسام الصفحة الرئيسية من محرر
+            الثيم في سلة، ضمن الخيارات المتوفرة.</p
+          ></details
+        ><details
+          ><summary>هل يدعم المظهر الداكن؟</summary
+          ><p
+            >تتضمن إعداداته التصفح الليلي وخيار المظهر الداكن. راجع ملاءمة شعارك
+            وصورك وألوانك في الوضعين.</p
+          ></details
+        ><details
+          ><summary>هل شراء الثيم يشمل تجهيز المتجر؟</summary
+          ><p
+            >ترخيص الثيم مستقل عن تجهيز المتجر وتصميم البنرات وإدخال المنتجات
+            والتخصيص الخاص.</p
+          ></details
+        ><details
+          ><summary>هل المعاينة هنا متجر حقيقي؟</summary
+          ><p
+            >يعرض الإطار لقطات من متجر ثراء التجريبي على الهاتف والكمبيوتر. افتح
+            رابط الديمو لتجربة المتجر والتنقل فيه.</p
+          ></details
+        ><details
+          ><summary>كم سعر ثيم ثراء؟</summary
+          ><p
+            >تعرض صفحة ثراء الرسمية في سوق سلة السعر الحالي وشروط الترخيص والدعم
+            والتحديثات.</p
+          ></details
+        ><details
+          ><summary>هل يمكنني تجربة الثيم قبل اتخاذ القرار؟</summary
+          ><p
+            >افتح المتجر التجريبي وراجع عرض منتجات قريبة من طبيعة نشاطك على
+            الهاتف والكمبيوتر. راجع سوق سلة لمعرفة خيارات التجربة المتاحة
+            حاليًا.</p
+          ></details
+        ><details
+          ><summary>هل أحتاج إلى شراء خدمة تجهيز المتجر؟</summary
+          ><p
+            >إذا كان لديك المحتوى والصور والإعدادات اللازمة، يمكنك البدء من محرر
+            الثيم. أما تصميم البنرات أو إعادة تنظيم المتجر أو التخصيصات الخاصة
+            فتُناقش كخدمة مستقلة.</p
+          ></details
+        ></div
+      ></div
+    ></section
+  ><section class="final"
+    ><div class="wrap"
+      ><div class="cta"
+        ><div
+          ><h2>واجهة تليق بمتجرك. ابدأ مع ثراء.</h2
+          ><p>استكشف المتجر التجريبي، ثم اختر ثراء من سوق سلة.</p></div
+        ><a
+          class="btn white"
+          data-analytics="tharaa_marketplace_click"
+          href="https://salla.com/themes/1609470678"
+          >شراء ثراء من سلة ↗</a
+        ></div
+      ></div
+    ></section
+  ></main
+>
+{% endblock %}
+
+{% block extras %}
+<script type="module" src="{% static 'public_preview/lavender/js/tharaa.js' %}"></script>
+{% endblock %}

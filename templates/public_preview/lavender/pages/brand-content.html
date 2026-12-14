@@ -1,0 +1,755 @@
+{% extends "public_preview/lavender/base.html" %}
+{% load static %}
+
+{% block title %}تصميم الهوية البصرية والمحتوى | ابتكار تك{% endblock %}
+{% block hero_fade %}8{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/brand-content.css' %}">
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/service-visuals.css' %}">
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/spotlight.css' %}">
+{% endblock %}
+
+{% block body %}
+<main id="main-content"
+  ><section class="services-hero" id="top"
+    ><div class="wrap"
+      ><nav aria-label="مسار الصفحة" class="crumb"
+        ><a href="{% url 'public_preview:home' %}">الرئيسية</a
+        ><span aria-hidden="true">/</span
+        ><a href="{% url 'services:index' %}">الحلول والخدمات</a
+        ><span aria-hidden="true">/</span
+        ><span aria-current="page">التصميم والهوية</span></nav
+      ><div class="hero-grid"
+        ><div class="hero-copy"
+          ><div class="eyebrow">التصميم والهوية</div
+          ><h1>علامة تُعرَف.<span>وتفاصيل تُتذكّر.</span></h1
+          ><p
+            >نصمّم هويات بصرية ومحتوى يعكسان قيمة أعمالك، ويجعلان حضور علامتك
+            واضحًا ومتسقًا من أول لقاء إلى كل نقطة اتصال.</p
+          ><div class="actions"
+            ><a class="btn white" href="#studio">استكشف إمكانات الهوية ←</a
+            ><a
+              class="btn ghost"
+              data-analytics="quote_request"
+              data-analytics-label="ناقش احتياجك"
+              href="{% url 'public_preview:request' %}?category=brand-content"
+              >ناقش احتياجك</a
+            ></div
+          ></div
+        ><div class="hero-visual"
+          ><img
+            alt="تصميم الهوية البصرية وتطبيقاتها"
+            class="service-hero-image"
+            decoding="async"
+            fetchpriority="high"
+            height="825"
+            loading="eager"
+            sizes="(max-width: 720px) 350px, 540px"
+            src="{% static 'public_preview/lavender/visuals/hero-brand-content.webp' %}"
+            srcset="
+              {% static 'public_preview/lavender/visuals/hero-brand-content-680.webp' %}  680w,
+              {% static 'public_preview/lavender/visuals/hero-brand-content.webp' %}     1100w
+            "
+            width="1100"
+          /><p class="hero-image-note">تصور بصري للخدمة</p></div
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="value"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">ما وراء الجمال</div
+          ><h2>لماذا تحتاج هوية مدروسة؟</h2></div
+        ><p class="intro"
+          >الهوية ليست شعارًا فقط؛ بل لغة بصرية تساعد جمهورك على تمييزك وفهمك
+          والتعرف عليك عبر القنوات المختلفة.</p
+        ></div
+      ><div class="value-strip"
+        ><article class="value"
+          ><svg aria-hidden="true" viewBox="0 0 80 70">
+            <rect
+              fill="#E3D9F7"
+              height="48"
+              rx="11"
+              width="44"
+              x="7"
+              y="8"
+            ></rect>
+            <rect
+              fill="#5734C2"
+              height="48"
+              rx="11"
+              width="44"
+              x="26"
+              y="15"
+            ></rect>
+            <g style="color: #fff" transform="translate(48 36) scale(0.24)">
+              <path
+                d="M0 0C32-42 62-36 70-14C38-15 19-2 0 28C-19-2-38-15-70-14C-62-36-32-42 0 0Z"
+                fill="currentColor"
+              ></path>
+              <path
+                d="M0 12C19 30 39 35 50 31C36 59 13 54 0 37C-13 54-36 59-50 31C-39 35-19 30 0 12Z"
+                fill="currentColor"
+                opacity=".58"
+              ></path>
+            </g></svg
+          ><h3>تميّز يُرى</h3
+          ><p>شخصية بصرية تعكس ما يجعل علامتك مختلفة.</p></article
+        ><article class="value"
+          ><svg aria-hidden="true" viewBox="0 0 80 70">
+            <rect
+              fill="#E3D9F7"
+              height="51"
+              rx="10"
+              width="60"
+              x="10"
+              y="9"
+            ></rect>
+            <path
+              d="M24 33l10 10 22-23"
+              fill="none"
+              stroke="#5734C2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="6"
+            ></path></svg
+          ><h3>حضور يعزز الثقة</h3
+          ><p>عرض احترافي وواضح لقيمك ورسالتك دون تناقض بصري.</p></article
+        ><article class="value"
+          ><svg aria-hidden="true" viewBox="0 0 80 70">
+            <g fill="#E3D9F7" stroke="#B29AD9">
+              <rect height="23" rx="5" width="29" x="6" y="9"></rect>
+              <rect height="23" rx="5" width="29" x="45" y="9"></rect>
+              <rect height="23" rx="5" width="29" x="6" y="39"></rect>
+              <rect height="23" rx="5" width="29" x="45" y="39"></rect>
+            </g>
+            <g fill="#5734C2">
+              <circle cx="20" cy="20" r="5"></circle>
+              <circle cx="59" cy="20" r="5"></circle>
+              <circle cx="20" cy="50" r="5"></circle>
+              <circle cx="59" cy="50" r="5"></circle>
+            </g></svg
+          ><h3>اتساق في كل ظهور</h3
+          ><p
+            >نظام يسهل تطبيق الهوية على المتجر والموقع والمحتوى والمطبوعات.</p
+          ></article
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="studio"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">مختبر الهوية البصرية</div
+          ><h2>هوية واحدة. تجارب متعددة.</h2></div
+        ><p class="intro"
+          >جرّب تبديل التطبيقات لترى كيف تحافظ العلامة على شخصيتها مهما اختلفت
+          مساحة ظهورها.</p
+        ></div
+      ><div class="brand-lab"
+        ><div aria-label="تطبيقات الهوية" class="brand-options" role="group"
+          ><button aria-pressed="true" data-brand="identity"
+            ><span class="num">01</span
+            ><span
+              ><b>النظام البصري</b
+              ><small>الشعار والألوان والطباعة.</small></span
+            ><span aria-hidden="true" class="arr">←</span></button
+          ><button aria-pressed="false" data-brand="digital"
+            ><span class="num">02</span
+            ><span
+              ><b>الحضور الرقمي</b
+              ><small>المواقع والمتاجر والقنوات الرقمية.</small></span
+            ><span aria-hidden="true" class="arr">←</span></button
+          ><button aria-pressed="false" data-brand="print"
+            ><span class="num">03</span
+            ><span
+              ><b>التطبيقات المادية</b><small>التغليف والمطبوعات.</small></span
+            ><span aria-hidden="true" class="arr">←</span></button
+          ></div
+        ><div class="lab-stage"
+          ><div id="brand-art"
+            ><svg
+              aria-label="تصور توضيحي لهوية افتراضية وتطبيقاتها"
+              class="brand-board"
+              role="img"
+              viewBox="0 0 480 320"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <ellipse
+                cx="245"
+                cy="270"
+                fill="#6B569A"
+                opacity=".11"
+                rx="204"
+                ry="30"
+              ></ellipse>
+              <g class="active" data-art="identity">
+                <g transform="rotate(-7 155 150)">
+                  <rect
+                    fill="#272342"
+                    height="237"
+                    rx="14"
+                    stroke="#8C7CB6"
+                    width="216"
+                    x="46"
+                    y="31"
+                  ></rect>
+                  <g
+                    style="color: #d9cdae"
+                    transform="translate(154 112) scale(0.85)"
+                  >
+                    <path
+                      d="M0 0C32-42 62-36 70-14C38-15 19-2 0 28C-19-2-38-15-70-14C-62-36-32-42 0 0Z"
+                      fill="currentColor"
+                    ></path>
+                    <path
+                      d="M0 12C19 30 39 35 50 31C36 59 13 54 0 37C-13 54-36 59-50 31C-39 35-19 30 0 12Z"
+                      fill="currentColor"
+                      opacity=".58"
+                    ></path>
+                  </g>
+                  <text
+                    fill="#FFF9ED"
+                    font-size="38"
+                    font-weight="600"
+                    text-anchor="middle"
+                    x="154"
+                    y="194"
+                  >
+                    أثر.
+                  </text>
+                  <text
+                    fill="#D9CDAE"
+                    font-size="11"
+                    letter-spacing="4"
+                    text-anchor="middle"
+                    x="154"
+                    y="220"
+                  >
+                    ATHAR
+                  </text>
+                </g>
+                <g transform="rotate(5 358 153)">
+                  <rect
+                    fill="#FFF9ED"
+                    height="176"
+                    rx="12"
+                    stroke="#DCD0B9"
+                    width="176"
+                    x="274"
+                    y="57"
+                  ></rect>
+                  <g
+                    style="color: #514765"
+                    transform="translate(362 108) scale(0.53)"
+                  >
+                    <path
+                      d="M0 0C32-42 62-36 70-14C38-15 19-2 0 28C-19-2-38-15-70-14C-62-36-32-42 0 0Z"
+                      fill="currentColor"
+                    ></path>
+                    <path
+                      d="M0 12C19 30 39 35 50 31C36 59 13 54 0 37C-13 54-36 59-50 31C-39 35-19 30 0 12Z"
+                      fill="currentColor"
+                      opacity=".58"
+                    ></path>
+                  </g>
+                  <text
+                    fill="#514765"
+                    font-size="26"
+                    text-anchor="middle"
+                    x="362"
+                    y="159"
+                  >
+                    أثر.
+                  </text>
+                  <g>
+                    <rect
+                      fill="#272342"
+                      height="29"
+                      rx="5"
+                      width="37"
+                      x="293"
+                      y="179"
+                    ></rect>
+                    <rect
+                      fill="#9780B7"
+                      height="29"
+                      rx="5"
+                      width="37"
+                      x="335"
+                      y="179"
+                    ></rect>
+                    <rect
+                      fill="#D9CDAE"
+                      height="29"
+                      rx="5"
+                      width="37"
+                      x="377"
+                      y="179"
+                    ></rect>
+                  </g>
+                </g>
+                <g transform="rotate(-4 320 250)">
+                  <rect
+                    fill="#9780B7"
+                    height="72"
+                    rx="8"
+                    width="152"
+                    x="247"
+                    y="220"
+                  ></rect>
+                  <g
+                    style="color: #fff9ed"
+                    transform="translate(274 245) scale(0.19)"
+                  >
+                    <path
+                      d="M0 0C32-42 62-36 70-14C38-15 19-2 0 28C-19-2-38-15-70-14C-62-36-32-42 0 0Z"
+                      fill="currentColor"
+                    ></path>
+                    <path
+                      d="M0 12C19 30 39 35 50 31C36 59 13 54 0 37C-13 54-36 59-50 31C-39 35-19 30 0 12Z"
+                      fill="currentColor"
+                      opacity=".58"
+                    ></path>
+                  </g>
+                  <text
+                    fill="#fff"
+                    font-size="22"
+                    text-anchor="end"
+                    x="383"
+                    y="260"
+                  >
+                    أثر.
+                  </text>
+                </g>
+              </g>
+              <g class="" data-art="digital">
+                <rect
+                  fill="#272342"
+                  height="219"
+                  rx="14"
+                  width="343"
+                  x="26"
+                  y="48"
+                ></rect>
+                <rect
+                  fill="#FFF9ED"
+                  height="202"
+                  rx="7"
+                  width="329"
+                  x="33"
+                  y="56"
+                ></rect>
+                <rect
+                  fill="#E5DAC6"
+                  height="25"
+                  rx="5"
+                  width="329"
+                  x="33"
+                  y="56"
+                ></rect>
+                <circle cx="44" cy="68" fill="#9780B7" r="3"></circle>
+                <circle cx="53" cy="68" fill="#9780B7" r="3"></circle>
+                <text
+                  fill="#272342"
+                  font-size="17"
+                  font-weight="700"
+                  text-anchor="end"
+                  x="347"
+                  y="103"
+                >
+                  أثر.
+                </text>
+                <rect
+                  fill="#272342"
+                  height="98"
+                  rx="5"
+                  width="311"
+                  x="42"
+                  y="112"
+                ></rect>
+                <g
+                  style="color: #d9cdae"
+                  transform="translate(116 152) scale(0.61)"
+                >
+                  <path
+                    d="M0 0C32-42 62-36 70-14C38-15 19-2 0 28C-19-2-38-15-70-14C-62-36-32-42 0 0Z"
+                    fill="currentColor"
+                  ></path>
+                  <path
+                    d="M0 12C19 30 39 35 50 31C36 59 13 54 0 37C-13 54-36 59-50 31C-39 35-19 30 0 12Z"
+                    fill="currentColor"
+                    opacity=".58"
+                  ></path>
+                </g>
+                <text
+                  fill="#FFF9ED"
+                  font-size="19"
+                  font-weight="600"
+                  text-anchor="end"
+                  x="337"
+                  y="145"
+                >
+                  تفاصيل تصنع أثرًا.
+                </text>
+                <rect
+                  fill="#D9CDAE"
+                  height="16"
+                  rx="3"
+                  width="58"
+                  x="279"
+                  y="169"
+                ></rect>
+                <rect
+                  fill="#D9CDAE"
+                  height="31"
+                  rx="4"
+                  width="99"
+                  x="42"
+                  y="217"
+                ></rect>
+                <rect
+                  fill="#C7B7DD"
+                  height="31"
+                  rx="4"
+                  width="99"
+                  x="148"
+                  y="217"
+                ></rect>
+                <rect
+                  fill="#E5DAC6"
+                  height="31"
+                  rx="4"
+                  width="99"
+                  x="254"
+                  y="217"
+                ></rect>
+                <g>
+                  <rect
+                    fill="#272342"
+                    height="199"
+                    rx="21"
+                    width="108"
+                    x="338"
+                    y="91"
+                  ></rect>
+                  <rect
+                    fill="#FFF9ED"
+                    height="185"
+                    rx="15"
+                    width="96"
+                    x="344"
+                    y="98"
+                  ></rect>
+                  <rect
+                    fill="#272342"
+                    height="5"
+                    rx="3"
+                    width="36"
+                    x="374"
+                    y="104"
+                  ></rect>
+                  <text
+                    fill="#272342"
+                    font-size="17"
+                    text-anchor="middle"
+                    x="392"
+                    y="133"
+                  >
+                    أثر.
+                  </text>
+                  <rect
+                    fill="#9780B7"
+                    height="81"
+                    rx="5"
+                    width="80"
+                    x="352"
+                    y="142"
+                  ></rect>
+                  <g
+                    style="color: #fff9ed"
+                    transform="translate(392 173) scale(0.4)"
+                  >
+                    <path
+                      d="M0 0C32-42 62-36 70-14C38-15 19-2 0 28C-19-2-38-15-70-14C-62-36-32-42 0 0Z"
+                      fill="currentColor"
+                    ></path>
+                    <path
+                      d="M0 12C19 30 39 35 50 31C36 59 13 54 0 37C-13 54-36 59-50 31C-39 35-19 30 0 12Z"
+                      fill="currentColor"
+                      opacity=".58"
+                    ></path>
+                  </g>
+                  <rect
+                    fill="#D9CDAE"
+                    height="13"
+                    rx="3"
+                    width="80"
+                    x="352"
+                    y="231"
+                  ></rect>
+                  <rect
+                    fill="#272342"
+                    height="21"
+                    rx="4"
+                    width="80"
+                    x="352"
+                    y="251"
+                  ></rect>
+                </g>
+              </g>
+              <g class="" data-art="print">
+                <g transform="rotate(-9 146 161)">
+                  <rect
+                    fill="#D9CDAE"
+                    height="197"
+                    rx="11"
+                    stroke="#BAA98A"
+                    width="170"
+                    x="50"
+                    y="63"
+                  ></rect>
+                  <path
+                    d="M94 68V46Q94 25 135 25T176 46V68"
+                    fill="none"
+                    stroke="#65556F"
+                    stroke-width="6"
+                  ></path>
+                  <g
+                    style="color: #514765"
+                    transform="translate(135 137) scale(0.74)"
+                  >
+                    <path
+                      d="M0 0C32-42 62-36 70-14C38-15 19-2 0 28C-19-2-38-15-70-14C-62-36-32-42 0 0Z"
+                      fill="currentColor"
+                    ></path>
+                    <path
+                      d="M0 12C19 30 39 35 50 31C36 59 13 54 0 37C-13 54-36 59-50 31C-39 35-19 30 0 12Z"
+                      fill="currentColor"
+                      opacity=".58"
+                    ></path>
+                  </g>
+                  <text
+                    fill="#514765"
+                    font-size="31"
+                    text-anchor="middle"
+                    x="135"
+                    y="203"
+                  >
+                    أثر.
+                  </text>
+                </g>
+                <g transform="rotate(6 330 143)">
+                  <path
+                    d="M244 93 360 60 438 104 322 139Z"
+                    fill="#B9A6CE"
+                  ></path>
+                  <path d="M244 93 322 139V248L244 199Z" fill="#77628F"></path>
+                  <path d="M322 139 438 104V212L322 248Z" fill="#9780B7"></path>
+                  <g
+                    style="color: #fff9ed"
+                    transform="translate(378 167) scale(0.45)"
+                  >
+                    <path
+                      d="M0 0C32-42 62-36 70-14C38-15 19-2 0 28C-19-2-38-15-70-14C-62-36-32-42 0 0Z"
+                      fill="currentColor"
+                    ></path>
+                    <path
+                      d="M0 12C19 30 39 35 50 31C36 59 13 54 0 37C-13 54-36 59-50 31C-39 35-19 30 0 12Z"
+                      fill="currentColor"
+                      opacity=".58"
+                    ></path>
+                  </g>
+                  <text
+                    fill="#FFF9ED"
+                    font-size="19"
+                    text-anchor="middle"
+                    x="379"
+                    y="206"
+                  >
+                    أثر.
+                  </text>
+                </g>
+                <g transform="rotate(7 267 260)">
+                  <rect
+                    fill="#272342"
+                    height="73"
+                    rx="7"
+                    width="159"
+                    x="190"
+                    y="224"
+                  ></rect>
+                  <g
+                    style="color: #d9cdae"
+                    transform="translate(218 250) scale(0.23)"
+                  >
+                    <path
+                      d="M0 0C32-42 62-36 70-14C38-15 19-2 0 28C-19-2-38-15-70-14C-62-36-32-42 0 0Z"
+                      fill="currentColor"
+                    ></path>
+                    <path
+                      d="M0 12C19 30 39 35 50 31C36 59 13 54 0 37C-13 54-36 59-50 31C-39 35-19 30 0 12Z"
+                      fill="currentColor"
+                      opacity=".58"
+                    ></path>
+                  </g>
+                  <text
+                    fill="#FFF9ED"
+                    font-size="25"
+                    text-anchor="end"
+                    x="333"
+                    y="268"
+                  >
+                    أثر.
+                  </text>
+                </g>
+              </g>
+            </svg></div
+          ><div aria-live="polite" class="lab-caption"
+            ><div
+              ><h3 id="brand-title">أساس بصري متماسك.</h3
+              ><p id="brand-desc"
+                >عناصر متناسقة تمنح العلامة شخصية يمكن استخدامها بوضوح.</p
+              ></div
+            ><span class="concept-label"
+              >مثال افتراضي، ليس عملًا لعميل</span
+            ></div
+          ></div
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="solutions"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">اختر نطاقك</div
+          ><h2>تصميم يناسب مرحلة علامتك.</h2></div
+        ><p class="intro"
+          >سواء كنت تبدأ أو تطور علامة قائمة، نحدد ما تحتاجه قبل اختيار
+          المخرجات.</p
+        ></div
+      ><div class="services-grid"
+        >{% include "public_preview/lavender/components/service_cards.html" %}</div></div></section
+  ><section class="section" id="scope"
+    ><div class="wrap deliver-grid"
+      ><div
+        ><div class="eyebrow">وضوح قبل التنفيذ</div><h2>ما الذي تستلمه؟</h2
+        ><p class="intro"
+          >نحدد عناصر الهوية وتطبيقاتها وصيغ التسليم وفق احتياج العلامة، وليس
+          بعد بدء التصميم.</p
+        ><div class="scope-note"
+          >التسمية، وكتابة المحتوى، والتصوير، والطباعة، وتسجيل العلامة، وتراخيص
+          الخطوط الخارجية تُحدّد بحسب نطاق العمل؛ ليست مشمولة تلقائيًا.</div
+        ></div
+      ><ul class="deliver-list"
+        ><li
+          ><span aria-hidden="true">✓</span
+          ><div
+            ><b>اتجاه بصري معتمد</b
+            ><p>مفهوم مستند إلى الجمهور والرسالة وطبيعة النشاط.</p></div
+          ></li
+        ><li
+          ><span aria-hidden="true">✓</span
+          ><div
+            ><b>عناصر الهوية المتفق عليها</b
+            ><p>الشعار والألوان والخطوط والعناصر المساندة وفق النطاق.</p></div
+          ></li
+        ><li
+          ><span aria-hidden="true">✓</span
+          ><div
+            ><b>تطبيقات بصرية مختارة</b
+            ><p>ملفات ملائمة للقنوات الرقمية أو المطبوعات المحددة.</p></div
+          ></li
+        ><li
+          ><span aria-hidden="true">✓</span
+          ><div
+            ><b>ملفات وتسليم منظم</b
+            ><p
+              >صيغ الاستخدام وإرشادات التطبيق وحقوق الأصول حسب الاتفاق.</p
+            ></div
+          ></li
+        ></ul
+      ></div
+    ></section
+  ><section class="section" id="process"
+    ><div class="wrap"
+      ><div class="eyebrow">منهجية التصميم</div><h2>من المعنى إلى الشكل.</h2
+      ><div class="process-list"
+        ><div
+          ><small>01</small><h3>فهم العلامة</h3
+          ><p>الجمهور، الرسالة، والسياق التنافسي.</p></div
+        ><div
+          ><small>02</small><h3>الاتجاه الإبداعي</h3
+          ><p>اختيار المفهوم واللغة البصرية.</p></div
+        ><div
+          ><small>03</small><h3>بناء النظام</h3
+          ><p>تصميم العناصر وتجربة تطبيقاتها.</p></div
+        ><div
+          ><small>04</small><h3>الاعتماد والتسليم</h3
+          ><p>مراجعة الاتساق والملفات وفق النطاق.</p></div
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="faq"
+    ><div class="wrap faq-grid"
+      ><div
+        ><div class="eyebrow">قبل طلب الخدمة</div
+        ><h2>أسئلة تهم علامتك.</h2></div
+      ><div class="faq-list"
+        ><details
+          ><summary>هل الشعار وحده يكفي؟</summary
+          ><p
+            >قد يكفي لاحتياج محدود، لكن الهوية المتكاملة تساعد في الحفاظ على
+            الاتساق عبر نقاط الاتصال المختلفة.</p
+          ></details
+        ><details
+          ><summary>هل يمكن تطوير شعاري الحالي؟</summary
+          ><p
+            >نراجع عناصره وقابلية استخدامه ونحدد ما يستحق الحفاظ عليه أو تطويره
+            قبل الاتفاق على النطاق.</p
+          ></details
+        ><details
+          ><summary>هل تشمل الخدمة تصميم جميع المطبوعات؟</summary
+          ><p
+            >نحدد التطبيقات المطلوبة قبل التنفيذ، ويمكن إضافة تطبيقات أخرى وفق
+            عرض مستقل.</p
+          ></details
+        ><details
+          ><summary>كيف تحدد التكلفة والمدة؟</summary
+          ><p
+            >بحسب نطاق الهوية وعدد التطبيقات والمخرجات والمراجعات المتفق
+            عليها.</p
+          ></details
+        ></div
+      ></div
+    ></section
+  ><section class="final"
+    ><div class="wrap"
+      ><div class="cta"
+        ><div
+          ><div class="eyebrow">ابدأ من هوية تعبّر عنك</div
+          ><h2>اجعل علامتك تُرى كما تستحق.</h2
+          ><p
+            >حدّثنا عن نشاطك وما تريد أن تعبّر عنه، لنحدد نطاق التصميم
+            المناسب.</p
+          ></div
+        ><a
+          class="btn white"
+          data-analytics="quote_request"
+          data-analytics-label="اطلب خدمة التصميم ←"
+          href="{% url 'public_preview:request' %}?category=brand-content"
+          >اطلب خدمة التصميم ←</a
+        ></div
+      ></div
+    ></section
+  ></main
+>
+{% endblock %}
+
+{% block extras %}
+{% include "public_preview/lavender/components/spotlight.html" %}
+<script type="module" src="{% static 'public_preview/lavender/js/brand-content.js' %}"></script>
+<script type="module" src="{% static 'public_preview/lavender/js/spotlight.js' %}"></script>
+{% endblock %}

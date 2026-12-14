@@ -1,0 +1,125 @@
+/* Visual library: shared image presentation for service heroes, cards and Spotlight. */
+.hero-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  width: 100%;
+  max-width: 540px;
+  margin: auto;
+  gap: 8px;
+  direction: ltr;
+  animation: reveal 0.6s ease-out both;
+}
+.hero-visual .service-hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+  border-radius: 24px;
+  filter: none;
+  mask-image:
+    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(to bottom, transparent, #000 11%, #000 87%, transparent);
+  mask-composite: intersect;
+}
+.hero-visual .hero-image-note {
+  font-size: 0.75rem;
+  color: #e9e1fa;
+  line-height: 1.5;
+  text-align: center;
+  direction: rtl;
+  margin: 0;
+  position: static;
+}
+.domain-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  aspect-ratio: 4/3;
+  background: #eeebf8;
+}
+.domain-art .service-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.spot-card .card-art,
+.spot-card .service-art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4/3;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #eeebf8;
+}
+.spot-card .service-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+.service-row .row-thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 64px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #eeebf8;
+}
+.service-row .row-thumb .service-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.spot-visual .service-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  object-fit: contain;
+  border-radius: 20px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .domain:hover .service-image,
+  .spot-card:hover .service-image {
+    transform: scale(1.025);
+  }
+}
+@media (max-width: 720px) {
+  .hero-visual {
+    max-width: 350px;
+  }
+  .hero-visual .service-hero-image {
+    border-radius: 18px;
+  }
+  .service-row .row-thumb {
+    width: 72px;
+    height: 58px;
+  }
+  .spot-visual .service-image {
+    max-height: 200px;
+    border-radius: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual {
+    animation: none;
+  }
+  .service-image {
+    transition: none !important;
+  }
+}

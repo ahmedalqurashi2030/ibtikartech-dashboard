@@ -1,0 +1,284 @@
+{% extends "public_preview/lavender/base.html" %}
+{% load static %}
+
+{% block title %}الأنظمة والأتمتة | ابتكار تك{% endblock %}
+{% block hero_fade %}8{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/custom-systems.css' %}">
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/service-visuals.css' %}">
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/spotlight.css' %}">
+{% endblock %}
+
+{% block body %}
+<main id="main-content"
+  ><section class="services-hero" id="top"
+    ><div class="wrap"
+      ><nav aria-label="مسار الصفحة" class="crumb"
+        ><a href="{% url 'public_preview:home' %}">الرئيسية</a
+        ><span aria-hidden="true">/</span
+        ><a href="{% url 'services:index' %}">الحلول والخدمات</a
+        ><span aria-hidden="true">/</span
+        ><span aria-current="page">الأنظمة والأتمتة</span></nav
+      ><div class="hero-grid"
+        ><div class="hero-copy"
+          ><div class="eyebrow">الأنظمة والأتمتة</div
+          ><h1>أعمالك أكثر ترابطًا.<span>ووقتك لما يصنع الفرق.</span></h1
+          ><p
+            >نربط أدواتك ونبني حلولًا رقمية تقلل تكرار العمل اليدوي، وتساعد
+            فريقك على إدارة العمليات بوضوح وكفاءة.</p
+          ><div class="actions"
+            ><a class="btn white" href="#studio">جرّب كيف تعمل الأتمتة ←</a
+            ><a
+              class="btn ghost"
+              data-analytics="quote_request"
+              data-analytics-label="ناقش احتياجك"
+              href="{% url 'public_preview:request' %}?category=custom-systems"
+              >ناقش احتياجك</a
+            ></div
+          ></div
+        ><div class="hero-visual"
+          ><img
+            alt="ربط الأنظمة والأتمتة"
+            class="service-hero-image"
+            decoding="async"
+            fetchpriority="high"
+            height="825"
+            loading="eager"
+            sizes="(max-width: 720px) 350px, 540px"
+            src="{% static 'public_preview/lavender/visuals/hero-custom-systems.webp' %}"
+            srcset="
+              {% static 'public_preview/lavender/visuals/hero-custom-systems-680.webp' %}  680w,
+              {% static 'public_preview/lavender/visuals/hero-custom-systems.webp' %}     1100w
+            "
+            width="1100"
+          /><p class="hero-image-note">تصور بصري للخدمة</p></div
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="value"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">من التكرار إلى التكامل</div
+          ><h2>دع أدواتك تعمل معًا.</h2></div
+        ><p class="intro"
+          >عندما تنتقل البيانات يدويًا بين الأدوات، يزداد احتمال التكرار
+          والأخطاء. ندرس العملية أولًا ونحدد أين يفيد الربط فعلًا.</p
+        ></div
+      ><div class="value-strip"
+        ><article class="value"
+          ><span class="value-mark">01</span><h3>وقت أقل للأعمال المتكررة</h3
+          ><p>أتمتة الخطوات الروتينية ضمن قواعد واضحة.</p></article
+        ><article class="value"
+          ><span class="value-mark">02</span><h3>بيانات أكثر اتساقًا</h3
+          ><p>تقليل إعادة الإدخال ومراجعة حالات التكرار.</p></article
+        ><article class="value"
+          ><span class="value-mark">03</span><h3>رؤية أوضح للعمليات</h3
+          ><p>متابعة الحالة والاستثناءات وتحديد مسؤولية كل إجراء.</p></article
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="studio"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">مختبر التكامل</div
+          ><h2>شاهد كيف تتصل العملية.</h2></div
+        ><p class="intro"
+          >اختر سيناريو قريبًا من نشاطك، ثم شغّل المحاكاة لترى انتقال الحدث إلى
+          الإجراء.</p
+        ></div
+      ><div class="automation-lab"
+        ><div
+          aria-label="سيناريوهات الأتمتة"
+          class="automation-options"
+          role="group"
+          ><button aria-pressed="true" data-scenario="order"
+            ><span class="num">01</span
+            ><span
+              ><b>استقبال طلب جديد</b
+              ><small>من المتجر إلى تسجيل الطلب وإشعار الفريق.</small></span
+            ><span aria-hidden="true" class="arr">←</span></button
+          ><button aria-pressed="false" data-scenario="lead"
+            ><span class="num">02</span
+            ><span
+              ><b>متابعة عميل محتمل</b
+              ><small>من نموذج التواصل إلى فريق المبيعات.</small></span
+            ><span aria-hidden="true" class="arr">←</span></button
+          ><button aria-pressed="false" data-scenario="stock"
+            ><span class="num">03</span
+            ><span
+              ><b>تحديث المخزون</b
+              ><small>من تغيير الكمية إلى مزامنة السجل.</small></span
+            ><span aria-hidden="true" class="arr">←</span></button
+          ></div
+        ><div class="automation-panel"
+          ><div class="panel-top"
+            ><span class="sample">محاكاة توضيحية · لا اتصال خارجي</span
+            ><span class="ready" id="sim-state">جاهز للتجربة</span></div
+          ><h3 id="scenario-title">من الطلب إلى التنفيذ.</h3
+          ><p id="scenario-desc"
+            >يُستقبل حدث الطلب ثم يُتحقق منه، ويُسجّل ويُرسل إشعار للفريق وفق
+            القواعد المحددة.</p
+          ><div aria-label="تدفق العملية" class="network"
+            ><div class="network-node" data-step="0"
+              ><span class="node-symbol">01</span><b id="node0">طلب جديد</b
+              ><small>الحدث</small></div
+            ><span aria-hidden="true" class="wire"></span
+            ><div class="network-node core" data-step="1"
+              ><span class="node-symbol">02</span
+              ><b id="node1">تحقق من البيانات</b><small>المعالجة</small></div
+            ><span aria-hidden="true" class="wire"></span
+            ><div class="network-node" data-step="2"
+              ><span class="node-symbol">03</span><b id="node2">تسجيل الطلب</b
+              ><small>التكامل</small></div
+            ><span aria-hidden="true" class="wire"></span
+            ><div class="network-node" data-step="3"
+              ><span class="node-symbol">04</span><b id="node3">إشعار الفريق</b
+              ><small>الإجراء</small></div
+            ></div
+          ><div class="simulation-bottom"
+            ><div
+              ><small>الهدف من السيناريو</small
+              ><b id="scenario-result">تقليل إدخال الطلبات يدويًا.</b></div
+            ><button class="btn primary" id="run-sim" type="button"
+              ><span aria-hidden="true">▷</span> شغّل المحاكاة</button
+            ></div
+          ><p class="live-status" id="live-status" role="status"
+            >اختر التشغيل لمشاهدة المراحل الأربع.</p
+          ></div
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="solutions"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">حلول حسب احتياجك</div
+          ><h2>تقنية تخدم طريقة عملك.</h2></div
+        ><p class="intro"
+          >نختار أبسط حل يناسب العمليات والأدوات الحالية، بدل فرض نظام جديد دون
+          حاجة.</p
+        ></div
+      ><div aria-label="مجالات الأنظمة والأتمتة" class="services-grid"
+        >{% include "public_preview/lavender/components/service_cards.html" %}</div></div></section
+  ><section class="section" id="scope"
+    ><div class="wrap deliver-grid"
+      ><div
+        ><div class="eyebrow">وضوح في التنفيذ</div
+        ><h2>تكامل مدروس، لا مجرد ربط.</h2
+        ><p class="intro"
+          >نراجع الصلاحيات ومصادر البيانات وقواعد العمل قبل تحديد النطاق.</p
+        ><div class="scope-note"
+          >تتوقف إمكانية الربط على دعم الأنظمة وواجهاتها وتراخيصها. رسوم الخدمات
+          الخارجية والاستضافة والصيانة المستمرة تحدد ضمن الاتفاق، ولا نطلب كلمات
+          مرور عبر نموذج التواصل.</div
+        ></div
+      ><ul class="deliver-list"
+        ><li
+          ><span>✓</span
+          ><div
+            ><b>خريطة للعملية والتكامل</b
+            ><p>المدخلات والمخرجات ومسؤولية كل نظام.</p></div
+          ></li
+        ><li
+          ><span>✓</span
+          ><div
+            ><b>حل منفذ وفق النطاق</b
+            ><p>الربط وقواعد التنفيذ وإدارة الصلاحيات المتفق عليها.</p></div
+          ></li
+        ><li
+          ><span>✓</span
+          ><div
+            ><b>اختبار الحالات والاستثناءات</b
+            ><p>التحقق من الفشل والتكرار وإجراءات الاستعادة بحسب الحل.</p></div
+          ></li
+        ><li
+          ><span>✓</span
+          ><div
+            ><b>توثيق وتسليم</b
+            ><p>شرح طريقة التشغيل والمتابعة وحدود الدعم.</p></div
+          ></li
+        ></ul
+      ></div
+    ></section
+  ><section class="section" id="process"
+    ><div class="wrap"
+      ><div class="eyebrow">منهجية التنفيذ</div><h2>نفهم العملية. ثم نربطها.</h2
+      ><div class="process-list"
+        ><div
+          ><small>01</small><h3>فهم سير العمل</h3
+          ><p>تحديد التكرار والأدوات ونقاط التعثر.</p></div
+        ><div
+          ><small>02</small><h3>تصميم الحل</h3
+          ><p>اختيار مسارات الربط وقواعد البيانات والصلاحيات.</p></div
+        ><div
+          ><small>03</small><h3>التنفيذ والاختبار</h3
+          ><p>بناء التكامل والتحقق من السيناريوهات.</p></div
+        ><div
+          ><small>04</small><h3>التسليم والمتابعة</h3
+          ><p>توثيق التشغيل وتحديد مسؤوليات الصيانة.</p></div
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="faq"
+    ><div class="wrap faq-grid"
+      ><div
+        ><div class="eyebrow">قبل طلب الخدمة</div><h2>أسئلة حول التكامل.</h2
+        ><p class="intro">نحدد ما يمكن تنفيذه بعد فهم الأدوات الحالية.</p></div
+      ><div class="faq-list"
+        ><details
+          ><summary>هل يمكن ربط أي نظامين معًا؟</summary
+          ><p
+            >يعتمد ذلك على توفر واجهات أو آليات ربط مناسبة والصلاحيات وسياسات كل
+            نظام. نتحقق من الإمكانية قبل الاتفاق.</p
+          ></details
+        ><details
+          ><summary>هل أحتاج إلى تغيير الأدوات التي أستخدمها؟</summary
+          ><p
+            >ليس بالضرورة. نبدأ من الأدوات الحالية ونقترح تغييرها فقط عندما توجد
+            حاجة واضحة.</p
+          ></details
+        ><details
+          ><summary>ماذا يحدث إذا فشلت عملية آلية؟</summary
+          ><p
+            >نحدد ضمن النطاق كيفية تسجيل الأخطاء والتنبيه ومعالجة إعادة المحاولة
+            والاستثناءات، دون تكرار إجراءات حساسة.</p
+          ></details
+        ><details
+          ><summary>كيف تحدد تكلفة التنفيذ؟</summary
+          ><p
+            >بحسب عدد الأنظمة وتعقيد القواعد وحجم البيانات ومتطلبات الأمان
+            والاختبار والدعم.</p
+          ></details
+        ></div
+      ></div
+    ></section
+  ><section class="final"
+    ><div class="wrap"
+      ><div class="cta"
+        ><div
+          ><div class="eyebrow">ابدأ بالعملية التي تتكرر</div
+          ><h2>لنجعل أنظمتك تعمل بتناغم.</h2
+          ><p
+            >أخبرنا عن الأدوات التي تستخدمها والخطوات التي تستهلك وقت فريقك،
+            لنحدد نقطة البداية المناسبة.</p
+          ></div
+        ><a
+          class="btn white"
+          data-analytics="quote_request"
+          data-analytics-label="اطلب حلًا تقنيًا ←"
+          href="{% url 'public_preview:request' %}?category=custom-systems"
+          >اطلب حلًا تقنيًا ←</a
+        ></div
+      ></div
+    ></section
+  ></main
+>
+{% endblock %}
+
+{% block extras %}
+{% include "public_preview/lavender/components/spotlight.html" %}
+<script type="module" src="{% static 'public_preview/lavender/js/custom-systems.js' %}"></script>
+<script type="module" src="{% static 'public_preview/lavender/js/spotlight.js' %}"></script>
+{% endblock %}

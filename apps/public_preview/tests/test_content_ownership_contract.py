@@ -43,7 +43,11 @@ def test_explicit_public_views_do_not_query_or_import_wagtail_page_content():
         source = path.read_text(encoding="utf-8")
         for marker in forbidden:
             assert marker not in source, (path.name, marker)
-        assert "public_preview/pages/" in source
+        if path.name == "public_views.py":
+            assert "from apps.public_preview.views import render_public_page" in source
+        else:
+            assert "public_preview/pages/" in source
+            assert "public_preview/lavender/pages/" in source
 
 
 def test_public_templates_do_not_silently_bind_to_wagtail_page_fields():

@@ -1,0 +1,546 @@
+{% extends "public_preview/lavender/base.html" %}
+{% load static %}
+
+{% block title %}ابتكار تك | حلول رقمية للتجارة والأعمال في السعودية{% endblock %}
+{% block hero_fade %}0{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/index.css' %}">
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/service-visuals.css' %}">
+{% endblock %}
+
+{% block body %}
+<main id="main-content"
+  ><section class="hero" data-section="" id="home"
+    ><div class="wrap"
+      ><div class="split"
+        ><div
+          ><div class="eyebrow">الإبداع. التقنية. التكامل.</div
+          ><h1>نصمّم تجارب رقمية.<span>ونبني حلولًا متكاملة.</span></h1
+          ><p
+            >من المتاجر والمواقع إلى الهوية والتسويق والأتمتة، نربط الإبداع
+            بالتقنية لتطوير أعمالك الرقمية.</p
+          ><div class="actions"
+            ><a class="btn white" href="#cap">استكشف إمكاناتنا ←</a
+            ><a class="btn ghost" href="{% url 'public_preview:contact' %}"
+              >تحدث معنا</a
+            ></div
+          ></div
+        ><div class="hero-art"
+          ><svg
+            aria-label="شريط ضوئي مترابط يرمز إلى تكامل الإبداع والتقنية"
+            role="img"
+            viewBox="0 0 440 320"
+          >
+            <defs>
+              <radialGradient id="loopglow">
+                <stop stop-color="#AB86FF" stop-opacity=".36"></stop>
+                <stop offset="1" stop-color="#AB86FF" stop-opacity="0"></stop>
+              </radialGradient>
+            </defs>
+            <ellipse
+              cx="220"
+              cy="160"
+              fill="url(#loopglow)"
+              rx="216"
+              ry="155"
+            ></ellipse>
+            <g class="orbit" fill="#E2D5FF">
+              <circle cx="70" cy="39" r="2.5"></circle>
+              <circle cx="383" cy="246" r="2.5"></circle>
+            </g>
+            <image
+              height="320"
+              href="{% static 'public_preview/lavender/visuals/home-loop.svg' %}"
+              width="440"
+            /></svg></div></div
+      ><div class="hero-foot"
+        ><span dir="ltr">الإبداع يلتقي بالتقنية</span
+        ><a href="#cap">اكتشف المنظومة ↓</a></div
+      ></div
+    ></section
+  ><section class="section cap" data-section="" id="cap"
+    ><div class="wrap"
+      ><div class="cap-heading"
+        ><div class="eyebrow" dir="rtl">مجالات تخصصنا</div
+        ><h2>إمكانات مختلفة.<br />رؤية واحدة.</h2></div
+      ><div class="cap-track"
+        ><div class="cap-pin"
+          ><div class="cap-explorer"
+            ><div aria-label="مجالات ابتكار تك" class="cap-rail" role="group"
+              ><button
+                aria-label="التجارة الإلكترونية"
+                aria-pressed="true"
+                data-tab="commerce"
+                title="التجارة الإلكترونية"
+                type="button"
+                ><svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path
+                    d="M5 8h14v12H5zM3 8l3-5h12l3 5M9 20v-6h6v6"
+                  ></path></svg></button
+              ><button
+                aria-label="المواقع والمنصات"
+                aria-pressed="false"
+                data-tab="web"
+                title="المواقع والمنصات"
+                type="button"
+                ><svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path
+                    d="M3 4h18v16H3zM3 8h18M7 12h5v4H7zM15 12h3m-3 4h3"
+                  ></path></svg></button
+              ><button
+                aria-label="التصميم والهوية"
+                aria-pressed="false"
+                data-tab="design"
+                title="التصميم والهوية"
+                type="button"
+                ><svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path
+                    d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1.4-3.4 1.5 1.5 0 0 1 1.1-2.6H19a3 3 0 0 0 3-3c0-5-4.5-9-10-9ZM7 10h.01M11 7h.01M16 9h.01M7 15h.01"
+                  ></path></svg></button
+              ><button
+                aria-label="التسويق والنمو"
+                aria-pressed="false"
+                data-tab="growth"
+                title="التسويق والنمو"
+                type="button"
+                ><svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path
+                    d="M3 3v18h18M7 16l5-6 4 3 5-8m-5 0h5v5"
+                  ></path></svg></button
+              ><button
+                aria-label="الأنظمة والأتمتة"
+                aria-pressed="false"
+                data-tab="systems"
+                title="الأنظمة والأتمتة"
+                type="button"
+                ><svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path
+                    d="M8 2h8v6H8zM2 16h8v6H2zM14 16h8v6h-8zM12 8v4H6v4m6-4h6v4"
+                  ></path></svg></button
+              ><span aria-hidden="true" class="cap-indicator"></span></div
+            ><article aria-live="off" class="cap-content"
+              ><div class="cap-art" data-type="commerce"
+                ><img
+                  alt="واجهة متجر إلكتروني وتجربة الشراء"
+                  aria-hidden="false"
+                  class="service-image active"
+                  data-art="commerce"
+                  decoding="async"
+                  height="825"
+                  loading="lazy"
+                  sizes="(max-width: 720px) 310px, 530px"
+                  src="{% static 'public_preview/lavender/visuals/hero-ecommerce.webp' %}"
+                  srcset="
+                    {% static 'public_preview/lavender/visuals/hero-ecommerce-680.webp' %}  680w,
+                    {% static 'public_preview/lavender/visuals/hero-ecommerce.webp' %}     1100w
+                  "
+                  width="1100" /><img
+                  alt="تصميم المواقع والمنصات المتجاوبة"
+                  aria-hidden="true"
+                  class="service-image"
+                  data-art="web"
+                  decoding="async"
+                  height="825"
+                  loading="lazy"
+                  sizes="(max-width: 720px) 310px, 530px"
+                  src="{% static 'public_preview/lavender/visuals/hero-websites.webp' %}"
+                  srcset="
+                    {% static 'public_preview/lavender/visuals/hero-websites-680.webp' %}  680w,
+                    {% static 'public_preview/lavender/visuals/hero-websites.webp' %}     1100w
+                  "
+                  width="1100" /><img
+                  alt="تصميم الهوية البصرية وتطبيقاتها"
+                  aria-hidden="true"
+                  class="service-image"
+                  data-art="design"
+                  decoding="async"
+                  height="825"
+                  loading="lazy"
+                  sizes="(max-width: 720px) 310px, 530px"
+                  src="{% static 'public_preview/lavender/visuals/hero-brand-content.webp' %}"
+                  srcset="
+                    {% static 'public_preview/lavender/visuals/hero-brand-content-680.webp' %}  680w,
+                    {% static 'public_preview/lavender/visuals/hero-brand-content.webp' %}     1100w
+                  "
+                  width="1100" /><img
+                  alt="التسويق وقياس الأداء والتحويل"
+                  aria-hidden="true"
+                  class="service-image"
+                  data-art="growth"
+                  decoding="async"
+                  height="825"
+                  loading="lazy"
+                  sizes="(max-width: 720px) 310px, 530px"
+                  src="{% static 'public_preview/lavender/visuals/hero-growth.webp' %}"
+                  srcset="
+                    {% static 'public_preview/lavender/visuals/hero-growth-680.webp' %}  680w,
+                    {% static 'public_preview/lavender/visuals/hero-growth.webp' %}     1100w
+                  "
+                  width="1100" /><img
+                  alt="ربط الأنظمة والأتمتة"
+                  aria-hidden="true"
+                  class="service-image"
+                  data-art="systems"
+                  decoding="async"
+                  height="825"
+                  loading="lazy"
+                  sizes="(max-width: 720px) 310px, 530px"
+                  src="{% static 'public_preview/lavender/visuals/hero-custom-systems.webp' %}"
+                  srcset="
+                    {% static 'public_preview/lavender/visuals/hero-custom-systems-680.webp' %}  680w,
+                    {% static 'public_preview/lavender/visuals/hero-custom-systems.webp' %}     1100w
+                  "
+                  width="1100" /></div
+              ><div class="cap-caption"
+                ><h3 id="service-title">التجارة الإلكترونية</h3
+                ><p id="service-desc"
+                  >إطلاق متاجر وتطوير واجهاتها وتحسين تجربة الشراء.</p
+                ><a
+                  class="textlink cap-link"
+                  href="{% url 'public_preview:ecommerce' %}"
+                  id="service-link"
+                  >استكشف المجال <span aria-hidden="true">←</span></a
+                ></div
+              ></article
+            ></div
+          ><div aria-hidden="true" class="cap-scroll-status"
+            ><span class="cap-scroll-count" dir="ltr">01 / 05</span
+            ><span class="cap-scroll-meter"><i></i></span
+            ><span class="cap-scroll-hint"
+              >مرّر لاكتشاف المزيد <span class="cap-scroll-arrow">↓</span></span
+            ></div
+          ></div
+        ></div
+      ></div
+    ></section
+  ><section class="section" data-section="" id="need"
+    ><div class="wrap"
+      ><div class="journey"
+        ><div class="journey-copy"
+          ><div class="eyebrow" dir="rtl">حلول حسب احتياجك</div
+          ><h2>إلى أين تتطلع؟</h2
+          ><p class="intro">اختر هدفك، واكتشف المسار المناسب لأعمالك.</p></div
+        ><ol aria-label="اختر وجهتك الرقمية" class="journey-rail"
+          ><li class="journey-item is-active"
+            ><h3 class="journey-option"
+              ><button
+                aria-controls="journey-panel-launch"
+                aria-expanded="true"
+                data-goal="launch"
+                id="journey-button-launch"
+                type="button"
+                ><span aria-hidden="true" class="journey-number">01</span
+                ><span class="journey-option-name">إطلاق متجر</span
+                ><span
+                  aria-hidden="true"
+                  class="journey-plus"
+                ></span></button></h3
+            ><div
+              aria-labelledby="journey-button-launch"
+              class="journey-detail"
+              id="journey-panel-launch"
+              role="region"
+              ><div class="journey-result"
+                ><div class="journey-top"
+                  ><svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path
+                      d="M4 10v11h16V10M3 10l3-6h12l3 6M9 10V4m6 6V4M9 21v-7h6v7"
+                    ></path></svg
+                  ><div
+                    ><h4>من الفكرة إلى متجرك.</h4
+                    ><p>بداية متكاملة لتجارتك الإلكترونية.</p></div
+                  ></div
+                ><ol class="journey-track"
+                  ><li style="--i: 0"
+                    ><span aria-hidden="true" class="journey-node">01</span
+                    ><b>الهوية</b></li
+                  ><li style="--i: 1"
+                    ><span aria-hidden="true" class="journey-node">02</span
+                    ><b>المتجر</b></li
+                  ><li style="--i: 2"
+                    ><span aria-hidden="true" class="journey-node">03</span
+                    ><b>المحتوى</b></li
+                  ><li style="--i: 3"
+                    ><span aria-hidden="true" class="journey-node">04</span
+                    ><b>القياس</b></li
+                  ></ol
+                ><a
+                  class="journey-link"
+                  href="{% url 'public_preview:ecommerce' %}"
+                  >استكشف الحل <span aria-hidden="true">←</span></a
+                ></div
+              ></div
+            ></li
+          ><li class="journey-item"
+            ><h3 class="journey-option"
+              ><button
+                aria-controls="journey-panel-web"
+                aria-expanded="false"
+                data-goal="web"
+                id="journey-button-web"
+                type="button"
+                ><span aria-hidden="true" class="journey-number">02</span
+                ><span class="journey-option-name">بناء موقع</span
+                ><span
+                  aria-hidden="true"
+                  class="journey-plus"
+                ></span></button></h3
+            ><div
+              aria-labelledby="journey-button-web"
+              class="journey-detail"
+              hidden=""
+              id="journey-panel-web"
+              role="region"
+              ><div class="journey-result"
+                ><div class="journey-top"
+                  ><svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M3 4h18v14H3zM3 8h18M9 22h6m-3-4v4"></path></svg
+                  ><div
+                    ><h4>حضور رقمي يعكس قيمتك.</h4
+                    ><p>تجربة رقمية تعبّر عن أعمالك.</p></div
+                  ></div
+                ><ol class="journey-track"
+                  ><li style="--i: 0"
+                    ><span aria-hidden="true" class="journey-node">01</span
+                    ><b>التخطيط</b></li
+                  ><li style="--i: 1"
+                    ><span aria-hidden="true" class="journey-node">02</span
+                    ><b>التصميم</b></li
+                  ><li style="--i: 2"
+                    ><span aria-hidden="true" class="journey-node">03</span
+                    ><b>التطوير</b></li
+                  ><li style="--i: 3"
+                    ><span aria-hidden="true" class="journey-node">04</span
+                    ><b>القياس</b></li
+                  ></ol
+                ><a
+                  class="journey-link"
+                  href="{% url 'public_preview:websites' %}"
+                  >استكشف الحل <span aria-hidden="true">←</span></a
+                ></div
+              ></div
+            ></li
+          ><li class="journey-item"
+            ><h3 class="journey-option"
+              ><button
+                aria-controls="journey-panel-grow"
+                aria-expanded="false"
+                data-goal="grow"
+                id="journey-button-grow"
+                type="button"
+                ><span aria-hidden="true" class="journey-number">03</span
+                ><span class="journey-option-name">تطوير نشاط</span
+                ><span
+                  aria-hidden="true"
+                  class="journey-plus"
+                ></span></button></h3
+            ><div
+              aria-labelledby="journey-button-grow"
+              class="journey-detail"
+              hidden=""
+              id="journey-panel-grow"
+              role="region"
+              ><div class="journey-result"
+                ><div class="journey-top"
+                  ><svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M3 3v18h18M7 16l5-6 4 3 5-8m-5 0h5v5"></path></svg
+                  ><div
+                    ><h4>خطوة أذكى نحو النمو.</h4
+                    ><p>تطوير مدروس يبدأ بفهم الأداء.</p></div
+                  ></div
+                ><ol class="journey-track"
+                  ><li style="--i: 0"
+                    ><span aria-hidden="true" class="journey-node">01</span
+                    ><b>التشخيص</b></li
+                  ><li style="--i: 1"
+                    ><span aria-hidden="true" class="journey-node">02</span
+                    ><b>القياس</b></li
+                  ><li style="--i: 2"
+                    ><span aria-hidden="true" class="journey-node">03</span
+                    ><b>التحسين</b></li
+                  ><li style="--i: 3"
+                    ><span aria-hidden="true" class="journey-node">04</span
+                    ><b>التحقق</b></li
+                  ></ol
+                ><a
+                  class="journey-link"
+                  href="{% url 'public_preview:growth' %}"
+                  >استكشف الحل <span aria-hidden="true">←</span></a
+                ></div
+              ></div
+            ></li
+          ><li class="journey-item"
+            ><h3 class="journey-option"
+              ><button
+                aria-controls="journey-panel-systems"
+                aria-expanded="false"
+                data-goal="systems"
+                id="journey-button-systems"
+                type="button"
+                ><span aria-hidden="true" class="journey-number">04</span
+                ><span class="journey-option-name">ربط الأنظمة</span
+                ><span
+                  aria-hidden="true"
+                  class="journey-plus"
+                ></span></button></h3
+            ><div
+              aria-labelledby="journey-button-systems"
+              class="journey-detail"
+              hidden=""
+              id="journey-panel-systems"
+              role="region"
+              ><div class="journey-result"
+                ><div class="journey-top"
+                  ><svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path
+                      d="M8 2h8v6H8zM2 16h8v6H2zM14 16h8v6h-8zM12 8v4H6v4m6-4h6v4"
+                    ></path></svg
+                  ><div
+                    ><h4>تقنيات تعمل معًا.</h4
+                    ><p>حلول مترابطة لتنظيم عملياتك.</p></div
+                  ></div
+                ><ol class="journey-track"
+                  ><li style="--i: 0"
+                    ><span aria-hidden="true" class="journey-node">01</span
+                    ><b>التحليل</b></li
+                  ><li style="--i: 1"
+                    ><span aria-hidden="true" class="journey-node">02</span
+                    ><b>التصميم</b></li
+                  ><li style="--i: 2"
+                    ><span aria-hidden="true" class="journey-node">03</span
+                    ><b>التكامل</b></li
+                  ><li style="--i: 3"
+                    ><span aria-hidden="true" class="journey-node">04</span
+                    ><b>الاختبار</b></li
+                  ></ol
+                ><a
+                  class="journey-link"
+                  href="{% url 'public_preview:custom-systems' %}"
+                  >استكشف الحل <span aria-hidden="true">←</span></a
+                ></div
+              ></div
+            ></li
+          ></ol
+        ></div
+      ></div
+    ></section
+  ><section class="section product" data-section="" id="product"
+    ><div class="wrap split"
+      ><div
+        ><div class="eyebrow" dir="rtl">من تطوير ابتكار تك</div
+        ><div class="name">ثراء.</div><h2>جمال العرض.<br />وذكاء التجربة.</h2
+        ><p
+          >منتج من تطوير ابتكار تك لمتاجر سلة، يجمع مرونة التخصيص، وجمال العرض،
+          وتجربة التسوق.</p
+        ><div class="actions"
+          ><a class="btn primary" href="{% url 'public_preview:tharaa' %}"
+            >اكتشف ثراء ←</a
+          ><a
+            class="btn ghost"
+            data-analytics="tharaa_marketplace_click"
+            href="https://salla.com/themes/1609470678"
+            >ثراء على سلة</a
+          ></div
+        ></div
+      ><div
+        ><div aria-label="جهاز العرض" class="device-tabs" role="group"
+          ><button aria-pressed="true" data-device="desktop"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect height="14" rx="2" width="18" x="3" y="3"></rect>
+              <path d="M12 17v4m-4 0h8"></path></svg
+            >الكمبيوتر</button
+          ><button aria-pressed="false" data-device="mobile"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect height="20" rx="3" width="12" x="6" y="2"></rect>
+              <path d="M10 18h4"></path></svg
+            >الجوال</button
+          ></div
+        ><div class="device-stage"
+          ><div class="device"
+            ><div class="devicebar"><i></i><i></i><i></i></div
+            ><div class="shop"
+              ><div class="shopnav"
+                ><b>ثراء</b><span>الرئيسية　 العطور　 العناية</span></div
+              ><div class="banner"
+                ><strong>أناقة تليق<br />بتفاصيلك.</strong
+                ><svg viewBox="0 0 90 120"><use href="#bottle"></use></svg></div
+              ><div class="shopgrid"
+                ><div
+                  ><svg viewBox="0 0 90 120"><use href="#bottle"></use></svg>عطر
+                  مختار</div
+                ><div
+                  ><svg viewBox="0 0 90 120"><use href="#bottle"></use></svg
+                  >لمسة أناقة</div
+                ><div
+                  ><svg viewBox="0 0 90 120"><use href="#bottle"></use></svg
+                  >تشكيلة مميزة</div
+                ><div
+                  ><svg viewBox="0 0 90 120"><use href="#bottle"></use></svg
+                  >اختيارك</div
+                ></div
+              ></div
+            ></div
+          ></div
+        ><div class="preview-note"
+          >تصور توضيحي للعرض المتجاوب — المعاينة الفعلية في صفحة ثراء</div
+        ></div
+      ></div
+    ></section
+  ><section class="section method" data-section="" id="method"
+    ><div class="wrap split"
+      ><div
+        ><div class="eyebrow" dir="rtl">منهجية العمل</div
+        ><h2>الإبداع يبدأ بالفهم.<br />والجودة بالتفاصيل.</h2
+        ><p class="intro"
+          >منهجية تجمع بين التفكير والتصميم والهندسة، لتكون كل خطوة مرتبطة بهدف
+          واضح.</p
+        ></div
+      ><div
+        ><details open=""
+          ><summary
+            ><span aria-hidden="true" class="method-num">01</span
+            ><span>نفهم قبل أن نبني</span></summary
+          ><p>نفهم احتياج العمل والجمهور والنطاق قبل اختيار الحل.</p></details
+        ><details
+          ><summary
+            ><span aria-hidden="true" class="method-num">02</span
+            ><span>نصمم حول المستخدم</span></summary
+          ><p>نوازن بين الجمال والوظيفة ووضوح تجربة الاستخدام.</p></details
+        ><details
+          ><summary
+            ><span aria-hidden="true" class="method-num">03</span
+            ><span>نطوّر بعناية هندسية</span></summary
+          ><p>نراعي الأداء والاتساق وقابلية الصيانة والتطوير.</p></details
+        ><details
+          ><summary
+            ><span aria-hidden="true" class="method-num">04</span
+            ><span>نختبر ونراجع</span></summary
+          ><p>نتحقق من المخرجات والتجاوب والوظائف وفق نطاق التنفيذ.</p></details
+        ></div
+      ></div
+    ></section
+  ><section class="final" data-section="" id="start"
+    ><div class="wrap"
+      ><div class="cta"
+        ><div
+          ><div class="eyebrow" dir="rtl">ابدأ من النتيجة التي تريدها</div
+          ><h2>دعنا نبني المسار المناسب لأعمالك.</h2
+          ><p
+            >أخبرنا بهدفك ووضعك الحالي، لنحدد نقطة البداية والخدمات المناسبة.</p
+          ></div
+        ><a
+          class="btn white"
+          data-analytics="quote_request"
+          data-analytics-label="اطلب خدمة ←"
+          href="{% url 'public_preview:request' %}"
+          >اطلب خدمة ←</a
+        ></div
+      ></div
+    ></section
+  ></main
+>
+{% endblock %}
+
+{% block extras %}
+<script type="module" src="{% static 'public_preview/lavender/js/index.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,324 @@
+{% extends "public_preview/lavender/base.html" %}
+{% load static %}
+
+{% block title %}الحلول والخدمات | اختر نقطة البداية مع ابتكار تك{% endblock %}
+{% block hero_fade %}45{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/services.css' %}">
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/service-visuals.css' %}">
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/spotlight.css' %}">
+{% endblock %}
+
+{% block body %}
+<main id="main-content"
+  ><section class="services-hero" id="top"
+    ><div class="wrap"
+      ><nav aria-label="مسار الصفحة" class="crumb"
+        ><a href="{% url 'public_preview:home' %}">الرئيسية</a
+        ><span aria-hidden="true">/</span
+        ><span aria-current="page">الحلول والخدمات</span></nav
+      ><div class="hero-grid"
+        ><div class="hero-copy"
+          ><div class="eyebrow">حلول ابتكار تك</div
+          ><h1>لكل طموح رقمي،<span>حل يبدأ من هنا.</span></h1
+          ><p
+            >من إطلاق متجرك إلى تطوير أنظمة أعمالك، اكتشف الخدمات التي تناسب
+            احتياجك ومرحلة مشروعك.</p
+          ><div class="actions"
+            ><a class="btn white" href="#catalog"
+              >استعرض الخدمات <span aria-hidden="true">←</span></a
+            ><a class="btn ghost" href="#choose">ساعدني على الاختيار</a></div
+          ></div
+        ><div class="hero-visual"
+          ><img
+            alt="تكامل الحلول الرقمية الخمسة"
+            class="service-hero-image"
+            decoding="async"
+            fetchpriority="high"
+            height="825"
+            loading="eager"
+            sizes="(max-width: 720px) 350px, 540px"
+            src="{% static 'public_preview/lavender/visuals/hero-services.webp' %}"
+            srcset="
+              {% static 'public_preview/lavender/visuals/hero-services-680.webp' %}  680w,
+              {% static 'public_preview/lavender/visuals/hero-services.webp' %}     1100w
+            "
+            width="1100"
+          /><p class="hero-image-note">تصور بصري للخدمة</p></div
+        ></div
+      ></div
+    ></section
+  ><section class="section goal-section" id="choose"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">ابدأ من احتياجك</div
+          ><h2>ماذا تريد أن تنجز؟</h2></div
+        ><p class="intro"
+          >اختر هدفك، وسنعرض لك الخدمات الأقرب إليه في الدليل.</p
+        ></div
+      ><div aria-label="هدفك" class="goal-strip" role="group"
+        ><button data-pick="launch"
+          ><span class="goal-num">01</span
+          ><span><b>إطلاق مشروع</b><small>متجر أو موقع أو هوية</small></span
+          ><span class="goal-arrow">↙</span></button
+        ><button data-pick="improve"
+          ><span class="goal-num">02</span
+          ><span
+            ><b>تطوير نشاط قائم</b><small>تحسين التجربة والظهور</small></span
+          ><span class="goal-arrow">↙</span></button
+        ><button data-pick="operate"
+          ><span class="goal-num">03</span
+          ><span><b>تنظيم العمليات</b><small>دعم وربط وأتمتة</small></span
+          ><span class="goal-arrow">↙</span></button
+        ></div
+      ></div
+    ></section
+  ><section class="section domains" id="domains"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">مجالات تخصصنا</div
+          ><h2>خبرات تتكامل،<br />لتناسب أعمالك.</h2></div
+        ><p class="intro"
+          >خمسة مجالات، لكل منها صفحة متخصصة توضح الحلول ونطاق التنفيذ.</p
+        ></div
+      ><div class="domain-grid"
+        ><article class="domain domain-commerce" id="domain-commerce"
+          ><div class="domain-art"
+            ><img
+              alt=""
+              class="service-image"
+              decoding="async"
+              height="825"
+              loading="lazy"
+              sizes="(max-width: 720px) 310px, 530px"
+              src="{% static 'public_preview/lavender/visuals/hero-ecommerce.webp' %}"
+              srcset="
+                {% static 'public_preview/lavender/visuals/hero-ecommerce-680.webp' %}  680w,
+                {% static 'public_preview/lavender/visuals/hero-ecommerce.webp' %}     1100w
+              "
+              width="1100" /></div
+          ><div class="domain-copy"
+            ><span class="domain-index">01</span><h3>التجارة الإلكترونية</h3
+            ><p>إطلاق متجرك وتطوير واجهته وتحسين رحلة الشراء.</p
+            ><span class="domain-topics"
+              >إطلاق المتاجر · التخصيص · تجربة الشراء</span
+            ><a class="domain-link" href="{% url 'public_preview:ecommerce' %}"
+              >استكشف المجال <span aria-hidden="true">↗</span></a
+            ></div
+          ></article
+        ><article class="domain domain-web" id="domain-web"
+          ><div class="domain-art"
+            ><img
+              alt=""
+              class="service-image"
+              decoding="async"
+              height="825"
+              loading="lazy"
+              sizes="(max-width: 720px) 310px, 530px"
+              src="{% static 'public_preview/lavender/visuals/hero-websites.webp' %}"
+              srcset="
+                {% static 'public_preview/lavender/visuals/hero-websites-680.webp' %}  680w,
+                {% static 'public_preview/lavender/visuals/hero-websites.webp' %}     1100w
+              "
+              width="1100" /></div
+          ><div class="domain-copy"
+            ><span class="domain-index">02</span><h3>المواقع والمنصات</h3
+            ><p>مواقع ومنصات متجاوبة تعرض أعمالك بوضوح.</p
+            ><span class="domain-topics">مواقع الشركات · صفحات الهبوط</span
+            ><a class="domain-link" href="{% url 'public_preview:websites' %}"
+              >استكشف المجال <span aria-hidden="true">↗</span></a
+            ></div
+          ></article
+        ><article class="domain domain-design" id="domain-design"
+          ><div class="domain-art"
+            ><img
+              alt=""
+              class="service-image"
+              decoding="async"
+              height="825"
+              loading="lazy"
+              sizes="(max-width: 720px) 310px, 530px"
+              src="{% static 'public_preview/lavender/visuals/hero-brand-content.webp' %}"
+              srcset="
+                {% static 'public_preview/lavender/visuals/hero-brand-content-680.webp' %}  680w,
+                {% static 'public_preview/lavender/visuals/hero-brand-content.webp' %}     1100w
+              "
+              width="1100" /></div
+          ><div class="domain-copy"
+            ><span class="domain-index">03</span><h3>التصميم والهوية</h3
+            ><p>هوية بصرية ومحتوى يعكسان شخصية علامتك.</p
+            ><span class="domain-topics">الهوية · الأنظمة البصرية</span
+            ><a
+              class="domain-link"
+              href="{% url 'public_preview:brand-content' %}"
+              >استكشف المجال <span aria-hidden="true">↗</span></a
+            ></div
+          ></article
+        ><article class="domain domain-growth" id="domain-growth"
+          ><div class="domain-art"
+            ><img
+              alt=""
+              class="service-image"
+              decoding="async"
+              height="825"
+              loading="lazy"
+              sizes="(max-width: 720px) 310px, 530px"
+              src="{% static 'public_preview/lavender/visuals/hero-growth.webp' %}"
+              srcset="
+                {% static 'public_preview/lavender/visuals/hero-growth-680.webp' %}  680w,
+                {% static 'public_preview/lavender/visuals/hero-growth.webp' %}     1100w
+              "
+              width="1100" /></div
+          ><div class="domain-copy"
+            ><span class="domain-index">04</span><h3>التسويق والنمو</h3
+            ><p>قياس الأداء وتحسين الظهور وتجربة التحويل.</p
+            ><span class="domain-topics">SEO · القياس · التحسين</span
+            ><a class="domain-link" href="{% url 'public_preview:growth' %}"
+              >استكشف المجال <span aria-hidden="true">↗</span></a
+            ></div
+          ></article
+        ><article class="domain domain-systems" id="domain-systems"
+          ><div class="domain-art"
+            ><img
+              alt=""
+              class="service-image"
+              decoding="async"
+              height="825"
+              loading="lazy"
+              sizes="(max-width: 720px) 310px, 530px"
+              src="{% static 'public_preview/lavender/visuals/hero-custom-systems.webp' %}"
+              srcset="
+                {% static 'public_preview/lavender/visuals/hero-custom-systems-680.webp' %}  680w,
+                {% static 'public_preview/lavender/visuals/hero-custom-systems.webp' %}     1100w
+              "
+              width="1100" /></div
+          ><div class="domain-copy"
+            ><span class="domain-index">05</span><h3>الأنظمة والأتمتة</h3
+            ><p>ربط الأدوات والأنظمة وتبسيط العمليات المتكررة.</p
+            ><span class="domain-topics">التكامل · سير العمل</span
+            ><a
+              class="domain-link"
+              href="{% url 'public_preview:custom-systems' %}"
+              >استكشف المجال <span aria-hidden="true">↗</span></a
+            ></div
+          ></article
+        ></div
+      ></div
+    ></section
+  ><section class="section catalog" id="catalog"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">دليل الخدمات</div><h2>اعثر على خدمتك.</h2></div
+        ><p class="intro"
+          >اختر المجال المناسب، ثم استعرض الخدمة التي تناسب احتياجك.</p
+        ></div
+      ><div class="catalog-layout"
+        ><aside class="filter-side"
+          ><h3>مجالات الخدمات</h3
+          ><div aria-label="تصفية حسب المجال" class="filters" role="group"
+            ><button aria-pressed="true" data-filter="all" type="button"
+              >جميع المجالات <span>10</span></button
+            ><button aria-pressed="false" data-filter="commerce" type="button"
+              >التجارة الإلكترونية<span>5</span></button
+            ><button aria-pressed="false" data-filter="web" type="button"
+              >المواقع والمنصات<span>1</span></button
+            ><button aria-pressed="false" data-filter="design" type="button"
+              >التصميم والهوية<span>1</span></button
+            ><button aria-pressed="false" data-filter="growth" type="button"
+              >التسويق والنمو<span>2</span></button
+            ><button aria-pressed="false" data-filter="systems" type="button"
+              >الأنظمة والأتمتة<span>1</span></button
+            ></div
+          ></aside
+        ><div class="catalog-main"
+          ><div class="resultbar"
+            ><span id="resultcount" role="status">10 نتائج</span
+            ><button hidden="" id="clear" type="button"
+              >إزالة التصفية ×</button
+            ></div
+          ><div hidden="" id="activegoal"></div
+          ><div class="service-list">{% include "public_preview/lavender/components/service_cards.html" %}</div
+          ><div hidden="" id="empty"
+            ><h3>لم نجد خدمة مطابقة.</h3><p>جرّب كلمة أخرى أو أزل التصفية.</p
+            ><button class="btn primary" id="reset" type="button"
+              >عرض جميع الخدمات</button
+            ></div
+          ></div
+        ></div
+      ></div
+    ></section
+  ><section class="section integration"
+    ><div class="wrap integrated"
+      ><div
+        ><div class="eyebrow">حلول مترابطة</div
+        ><h2>ليس كل احتياج<br />خدمة واحدة.</h2
+        ><p class="intro"
+          >قد يبدأ مشروعك بالهوية، ثم يحتاج إلى متجر وتجربة شراء وقياس. نحدد معك
+          نطاق العمل المناسب بدل إضافة خدمات لا تحتاجها.</p
+        ><a
+          class="domain-link"
+          data-analytics="quote_request"
+          data-analytics-label="ناقش احتياجك معنا ↗"
+          href="{% url 'public_preview:request' %}"
+          >ناقش احتياجك معنا <span aria-hidden="true">↗</span></a
+        ></div
+      ><div
+        aria-label="مثال على تكامل الهوية والمتجر والقياس والأتمتة"
+        class="integration-art"
+        ><div aria-hidden="true" class="integrate-line"></div
+        ><div class="integrate-node"
+          ><div
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1.4-3.4 1.5 1.5 0 0 1 1.1-2.6H19a3 3 0 0 0 3-3c0-5-4.5-9-10-9ZM7 10h.01M11 7h.01M16 9h.01M7 15h.01"
+              ></path></svg></div
+          ><b>الهوية</b></div
+        ><div class="integrate-node"
+          ><div
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M5 8h14v12H5zM3 8l3-5h12l3 5M9 20v-6h6v6"
+              ></path></svg></div
+          ><b>المتجر</b></div
+        ><div class="integrate-node"
+          ><div
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 3v18h18M7 16l5-6 4 3 5-8m-5 0h5v5"></path></svg></div
+          ><b>القياس</b></div
+        ><div class="integrate-node"
+          ><div
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M8 2h8v6H8zM2 16h8v6H2zM14 16h8v6h-8zM12 8v4H6v4m6-4h6v4"
+              ></path></svg></div
+          ><b>التكامل</b></div
+        ></div
+      ></div
+    ></section
+  ><section class="final"
+    ><div class="wrap"
+      ><div class="cta"
+        ><div
+          ><h2>لا تعرف من أين تبدأ؟</h2
+          ><p>أخبرنا عن نشاطك وهدفك، لنحدد معًا نقطة البداية.</p></div
+        ><a
+          class="btn white"
+          data-analytics="quote_request"
+          data-analytics-label="اطلب خدمة ←"
+          href="{% url 'public_preview:request' %}"
+          >اطلب خدمة <span aria-hidden="true">←</span></a
+        ></div
+      ></div
+    ></section
+  ></main
+>
+{% endblock %}
+
+{% block extras %}
+{% include "public_preview/lavender/components/spotlight.html" %}
+<script type="module" src="{% static 'public_preview/lavender/js/services.js' %}"></script>
+<script type="module" src="{% static 'public_preview/lavender/js/spotlight.js' %}"></script>
+{% endblock %}

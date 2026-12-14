@@ -1,0 +1,645 @@
+{% extends "public_preview/lavender/base.html" %}
+{% load static %}
+
+{% block title %}عن ابتكار تك | حلول رقمية للسوق السعودي والخليجي{% endblock %}
+{% block hero_fade %}35{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/about.css' %}">
+{% endblock %}
+
+{% block body %}
+<main id="main-content"
+  ><section class="services-hero about-hero" id="top"
+    ><div class="wrap"
+      ><nav aria-label="مسار الصفحة" class="crumb"
+        ><a href="{% url 'public_preview:home' %}">الرئيسية</a
+        ><span aria-hidden="true">/</span
+        ><span aria-current="page">عن ابتكار تك</span></nav
+      ><div class="hero-grid"
+        ><div class="hero-copy"
+          ><div class="eyebrow">عن ابتكار تك</div
+          ><h1>نفكّر بإبداع.<span>ونبني بتقنية.</span></h1
+          ><p
+            >ابتكار تك منصة للحلول والمنتجات الرقمية، تجمع التصميم والتطوير
+            والنمو في تجربة متكاملة، انطلاقًا من هدف أعمالك واحتياج جمهورك.</p
+          ><div class="actions"
+            ><a class="btn white" href="#approach">تعرّف على منهجنا ←</a
+            ><a class="btn ghost" href="{% url 'public_preview:contact' %}"
+              >تواصل معنا</a
+            ></div
+          ></div
+        ><div class="hero-visual"
+          ><svg
+            aria-label="ثلاثة أشكال زجاجية متداخلة ترمز إلى الإبداع والتقنية والتكامل"
+            role="img"
+            viewBox="0 0 520 365"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="glass1" x1="0" x2="1" y1="0" y2="1">
+                <stop stop-color="#E0D7FF" stop-opacity=".92"></stop>
+                <stop
+                  offset=".35"
+                  stop-color="#9074E7"
+                  stop-opacity=".44"
+                ></stop>
+                <stop
+                  offset=".75"
+                  stop-color="#5069D0"
+                  stop-opacity=".65"
+                ></stop>
+                <stop offset="1" stop-color="#C3BAFF" stop-opacity=".9"></stop>
+              </linearGradient>
+              <linearGradient id="glass2" x1="0" x2="1" y1="1" y2="0">
+                <stop stop-color="#3D63B8" stop-opacity=".75"></stop>
+                <stop
+                  offset=".55"
+                  stop-color="#A98AF4"
+                  stop-opacity=".55"
+                ></stop>
+                <stop offset="1" stop-color="#F3D5FF"></stop>
+              </linearGradient>
+              <linearGradient id="glass3" x1="0" x2="1" y1="0" y2="1">
+                <stop stop-color="#F2D9FF"></stop>
+                <stop
+                  offset=".45"
+                  stop-color="#A873DF"
+                  stop-opacity=".5"
+                ></stop>
+                <stop offset="1" stop-color="#912078" stop-opacity=".85"></stop>
+              </linearGradient>
+              <radialGradient id="halo">
+                <stop stop-color="#A284FA" stop-opacity=".42"></stop>
+                <stop offset="1" stop-color="#A284FA" stop-opacity="0"></stop>
+              </radialGradient>
+            </defs>
+            <ellipse
+              cx="260"
+              cy="180"
+              fill="url(#halo)"
+              rx="242"
+              ry="175"
+            ></ellipse>
+            <g fill="none" stroke="#CDB9FF" stroke-opacity=".24">
+              <ellipse
+                cx="260"
+                cy="182"
+                rx="221"
+                ry="128"
+                transform="rotate(-18 260 182)"
+              ></ellipse>
+              <ellipse
+                cx="260"
+                cy="182"
+                rx="221"
+                ry="128"
+                stroke-dasharray="3 7"
+                transform="rotate(18 260 182)"
+              ></ellipse>
+            </g>
+            <g transform="rotate(-20 260 182)">
+              <rect
+                fill="url(#glass1)"
+                height="236"
+                rx="42"
+                stroke="#BDB5FA"
+                stroke-width="1.5"
+                width="112"
+                x="95"
+                y="65"
+              ></rect>
+              <rect
+                fill="none"
+                height="207"
+                rx="32"
+                stroke="#F5E8FF"
+                stroke-opacity=".45"
+                width="84"
+                x="109"
+                y="77"
+              ></rect>
+              <path
+                d="M115 102Q113 80 142 79"
+                fill="none"
+                stroke="white"
+                stroke-linecap="round"
+                stroke-opacity=".75"
+                stroke-width="3"
+              ></path>
+              <rect
+                fill="url(#glass2)"
+                height="258"
+                rx="42"
+                stroke="#E4D9FF"
+                stroke-width="1.5"
+                width="112"
+                x="203"
+                y="39"
+              ></rect>
+              <rect
+                fill="none"
+                height="231"
+                rx="32"
+                stroke="#F2E8FF"
+                stroke-opacity=".5"
+                width="86"
+                x="216"
+                y="52"
+              ></rect>
+              <path
+                d="M224 86Q223 56 250 56"
+                fill="none"
+                stroke="white"
+                stroke-linecap="round"
+                stroke-opacity=".8"
+                stroke-width="3"
+              ></path>
+              <rect
+                fill="url(#glass3)"
+                height="231"
+                rx="42"
+                stroke="#E3BEF6"
+                stroke-width="1.5"
+                width="112"
+                x="311"
+                y="87"
+              ></rect>
+              <rect
+                fill="none"
+                height="205"
+                rx="32"
+                stroke="#F4DFFF"
+                stroke-opacity=".48"
+                width="84"
+                x="325"
+                y="100"
+              ></rect>
+              <path
+                d="M331 132Q329 105 356 105"
+                fill="none"
+                stroke="white"
+                stroke-linecap="round"
+                stroke-opacity=".7"
+                stroke-width="3"
+              ></path>
+            </g>
+            <g fill="#E8DCFF">
+              <circle cx="50" cy="201" r="3"></circle>
+              <circle cx="458" cy="100" r="3"></circle>
+              <circle cx="375" cy="318" r="2"></circle>
+            </g></svg
+          ><div class="hero-signature"
+            ><span>الإبداع</span><i></i><span>التقنية</span><i></i
+            ><span>التكامل</span></div
+          ></div
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="who"
+    ><div class="wrap"
+      ><div class="manifesto"
+        ><div
+          ><div class="eyebrow">من نحن</div
+          ><h2>التقنية وسيلة.<br />والقيمة هي الغاية.</h2></div
+        ><div
+          ><p class="statement"
+            >نؤمن أن التجربة الرقمية الجيدة تبدأ بفهم الإنسان والأعمال، لا
+            باختيار الأدوات أولًا.</p
+          ><p class="intro"
+            >نعمل على ربط الهوية والتجربة والتطوير والنمو، لتكون الحلول الرقمية
+            مترابطة مع احتياجات النشاط بدل أن تكون عناصر متفرقة. رؤيتنا أن تصبح
+            التقنية جزءًا طبيعيًا من تطور الأعمال.</p
+          ></div
+        ></div
+      ><div class="principle-grid"
+        ><article class="principle"
+          ><svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.8"
+            viewBox="0 0 48 48"
+          >
+            <circle cx="24" cy="24" r="17"></circle>
+            <path d="M24 7v34M7 24h34M12 12l24 24M36 12 12 36"></path></svg
+          ><h3>الإبداع الهادف</h3
+          ><p>تصميم يعبّر عن هوية النشاط ويجعل التجربة أسهل وأوضح.</p></article
+        ><article class="principle"
+          ><svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.8"
+            viewBox="0 0 48 48"
+          >
+            <rect height="32" rx="8" width="32" x="8" y="8"></rect>
+            <path d="m17 24 5 5 10-11"></path></svg
+          ><h3>الجودة في التفاصيل</h3
+          ><p
+            >تنفيذ يراعي قابلية الاستخدام والاتساق والتحقق من المخرجات.</p
+          ></article
+        ><article class="principle"
+          ><svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.8"
+            viewBox="0 0 48 48"
+          >
+            <circle cx="14" cy="24" r="8"></circle>
+            <circle cx="34" cy="14" r="8"></circle>
+            <circle cx="34" cy="34" r="8"></circle>
+            <path d="m21 20 6-3m-6 11 6 3"></path></svg
+          ><h3>التكامل قبل التشتت</h3
+          ><p
+            >اختيار الحلول والتقنيات التي تتناسب مع بعضها ومع احتياج العمل.</p
+          ></article
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="expertise"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">خبرات متكاملة</div
+          ><h2>تخصصات مختلفة.<br />تعمل نحو هدف واحد.</h2></div
+        ><p class="intro"
+          >من بناء حضورك الرقمي إلى تطوير العمليات، اختر المجال الذي تحتاجه أو
+          اجمع بين المجالات وفق احتياج مشروعك.</p
+        ></div
+      ><div class="capability-layout"
+        ><div class="capability-visual"
+          ><svg
+            aria-label="خمسة مجالات مترابطة حول مركز ابتكار تك"
+            role="img"
+            viewBox="0 0 420 340"
+          >
+            <defs>
+              <linearGradient id="hub" x1="0" x2="1" y1="0" y2="1">
+                <stop stop-color="#9B83EC"></stop>
+                <stop offset="1" stop-color="#5734C2"></stop>
+              </linearGradient>
+            </defs>
+            <g fill="none" stroke="#B6A5E0">
+              <circle cx="210" cy="170" r="130" stroke-dasharray="3 6"></circle>
+              <circle cx="210" cy="170" r="100"></circle>
+              <path
+                d="M210 170 210 38M210 170 335 130M210 170 287 280M210 170 133 280M210 170 85 130"
+                stroke-width="2"
+              ></path>
+            </g>
+            <circle cx="210" cy="170" fill="url(#hub)" r="58"></circle>
+            <g fill="white" transform="translate(185 145)">
+              <rect
+                height="42"
+                rx="6"
+                transform="rotate(-12 6 21)"
+                width="13"
+              ></rect>
+              <rect
+                height="42"
+                rx="6"
+                transform="rotate(-12 24 16)"
+                width="13"
+                x="18"
+                y="-5"
+              ></rect>
+              <rect
+                height="42"
+                rx="6"
+                transform="rotate(-12 42 26)"
+                width="13"
+                x="36"
+                y="5"
+              ></rect>
+            </g>
+            <circle
+              cx="210"
+              cy="38"
+              fill="#F8F5FF"
+              r="29"
+              stroke="#B8A7E5"
+            ></circle>
+            <text
+              fill="#5734C2"
+              font-size="17"
+              font-weight="700"
+              text-anchor="middle"
+              x="210"
+              y="43"
+            >
+              01
+            </text>
+            <circle
+              cx="335"
+              cy="130"
+              fill="#F8F5FF"
+              r="29"
+              stroke="#B8A7E5"
+            ></circle>
+            <text
+              fill="#5734C2"
+              font-size="17"
+              font-weight="700"
+              text-anchor="middle"
+              x="335"
+              y="135"
+            >
+              02
+            </text>
+            <circle
+              cx="287"
+              cy="280"
+              fill="#F8F5FF"
+              r="29"
+              stroke="#B8A7E5"
+            ></circle>
+            <text
+              fill="#5734C2"
+              font-size="17"
+              font-weight="700"
+              text-anchor="middle"
+              x="287"
+              y="285"
+            >
+              03
+            </text>
+            <circle
+              cx="133"
+              cy="280"
+              fill="#F8F5FF"
+              r="29"
+              stroke="#B8A7E5"
+            ></circle>
+            <text
+              fill="#5734C2"
+              font-size="17"
+              font-weight="700"
+              text-anchor="middle"
+              x="133"
+              y="285"
+            >
+              04
+            </text>
+            <circle
+              cx="85"
+              cy="130"
+              fill="#F8F5FF"
+              r="29"
+              stroke="#B8A7E5"
+            ></circle>
+            <text
+              fill="#5734C2"
+              font-size="17"
+              font-weight="700"
+              text-anchor="middle"
+              x="85"
+              y="135"
+            >
+              05
+            </text>
+          </svg></div
+        ><div class="cap-list"
+          ><a class="cap-link" href="{% url 'public_preview:ecommerce' %}"
+            ><span class="num">01</span
+            ><span
+              ><b>التجارة الإلكترونية</b
+              ><small>تطوير المتاجر وتجارب التسوق</small></span
+            ><span aria-hidden="true" class="arr">←</span></a
+          ><a class="cap-link" href="{% url 'public_preview:websites' %}"
+            ><span class="num">02</span
+            ><span
+              ><b>المواقع والمنصات</b
+              ><small>بناء حضور رقمي يخدم الأعمال</small></span
+            ><span aria-hidden="true" class="arr">←</span></a
+          ><a class="cap-link" href="{% url 'public_preview:brand-content' %}"
+            ><span class="num">03</span
+            ><span
+              ><b>التصميم والهوية</b
+              ><small>لغة بصرية متناسقة ومميزة</small></span
+            ><span aria-hidden="true" class="arr">←</span></a
+          ><a class="cap-link" href="{% url 'public_preview:growth' %}"
+            ><span class="num">04</span
+            ><span
+              ><b>التسويق والنمو</b
+              ><small>القياس والتحسين ودعم فرص النمو</small></span
+            ><span aria-hidden="true" class="arr">←</span></a
+          ><a class="cap-link" href="{% url 'public_preview:custom-systems' %}"
+            ><span class="num">05</span
+            ><span
+              ><b>الأنظمة والأتمتة</b
+              ><small>ترابط الأدوات وتبسيط العمليات</small></span
+            ><span aria-hidden="true" class="arr">←</span></a
+          ></div
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="approach"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">منهجية العمل</div><h2>كل خطوة لها سبب.</h2></div
+        ><p class="intro"
+          >نبدأ بالهدف، ثم نحوله إلى تجربة قابلة للتنفيذ والتحقق. استكشف منهجنا
+          خطوة بخطوة.</p
+        ></div
+      ><div class="method-layout"
+        ><div aria-label="مراحل منهجية العمل" class="method-tabs" role="group"
+          ><button
+            aria-controls="method-panel"
+            aria-pressed="true"
+            data-stage="0"
+            type="button"
+            ><span>01</span><span>نفهم قبل أن نبني</span
+            ><span aria-hidden="true" class="method-arrow">←</span></button
+          ><button
+            aria-controls="method-panel"
+            aria-pressed="false"
+            data-stage="1"
+            type="button"
+            ><span>02</span><span>نصمّم حول الاحتياج</span
+            ><span aria-hidden="true" class="method-arrow">←</span></button
+          ><button
+            aria-controls="method-panel"
+            aria-pressed="false"
+            data-stage="2"
+            type="button"
+            ><span>03</span><span>نطوّر وفق النطاق</span
+            ><span aria-hidden="true" class="method-arrow">←</span></button
+          ><button
+            aria-controls="method-panel"
+            aria-pressed="false"
+            data-stage="3"
+            type="button"
+            ><span>04</span><span>نختبر ونراجع</span
+            ><span aria-hidden="true" class="method-arrow">←</span></button
+          ></div
+        ><article aria-live="polite" class="method-panel" id="method-panel"
+          ><span class="stage-label" id="stage-label">01 / الفهم</span
+          ><h3 id="stage-title">نبدأ بالسؤال الصحيح.</h3
+          ><p id="stage-copy"
+            >نتعرّف على النشاط والجمهور والهدف والوضع الحالي؛ لنحدد ما يستحق
+            التطوير وما لا يحتاج إلى تغيير.</p
+          ><div class="method-result"
+            ><small>مخرج المرحلة</small
+            ><strong id="stage-result"
+              >احتياج واضح ونطاق مبدئي متفق عليه.</strong
+            ></div
+          ><div aria-hidden="true" class="method-steps"
+            ><i class="on"></i><i></i><i></i
+            ><i></i></div></article></div></div></section
+  ><section class="section" id="product"
+    ><div class="wrap"
+      ><div class="product-story"
+        ><div
+          ><div class="eyebrow">من تطوير ابتكار تك</div
+          ><h2>ثراء.<br />الإبداع في منتج.</h2
+          ><p
+            >ثيم لمتاجر سلة يجسّد توجهنا في الجمع بين جمال العرض ومرونة التخصيص
+            وتجربة التسوق. اكتشف مميزاته ومكوناته وعاين طريقة عرضه.</p
+          ><div class="actions"
+            ><a class="btn" href="{% url 'public_preview:tharaa' %}"
+              >اكتشف ثراء ←</a
+            ><a
+              class="product-secondary"
+              data-analytics="tharaa_marketplace_click"
+              href="https://salla.com/themes/1609470678"
+              >ثراء في سلة ↗</a
+            ></div
+          ></div
+        ><div class="product-art"
+          ><svg
+            aria-label="تكوين بصري توضيحي لمنتج ثراء"
+            role="img"
+            viewBox="0 0 350 260"
+          >
+            <defs>
+              <linearGradient id="gold" x1="0" x2="1" y1="0" y2="1">
+                <stop stop-color="#FFF9EA"></stop>
+                <stop offset="1" stop-color="#C6A27A"></stop>
+              </linearGradient>
+            </defs>
+            <rect
+              fill="#594536"
+              height="172"
+              opacity=".2"
+              rx="14"
+              transform="rotate(-7 170 118)"
+              width="245"
+              x="46"
+              y="32"
+            ></rect>
+            <rect
+              fill="#fff9f0"
+              height="178"
+              rx="14"
+              stroke="#AC8E6E"
+              width="255"
+              x="40"
+              y="25"
+            ></rect>
+            <rect
+              fill="#E6D3BA"
+              height="20"
+              rx="4"
+              width="231"
+              x="52"
+              y="38"
+            ></rect>
+            <rect
+              fill="url(#gold)"
+              height="82"
+              rx="7"
+              width="231"
+              x="52"
+              y="66"
+            ></rect>
+            <text
+              fill="#624933"
+              font-size="26"
+              font-weight="700"
+              text-anchor="end"
+              x="267"
+              y="104"
+            >
+              ثراء
+            </text>
+            <text
+              fill="#624933"
+              font-size="10"
+              letter-spacing="2"
+              text-anchor="end"
+              x="267"
+              y="123"
+            >
+              THARAA
+            </text>
+            <g fill="#DBC1A2">
+              <rect height="31" rx="5" width="58" x="63" y="158"></rect>
+              <rect height="31" rx="5" width="58" x="138" y="158"></rect>
+              <rect height="31" rx="5" width="58" x="213" y="158"></rect>
+            </g>
+            <rect
+              fill="#4F3C30"
+              height="148"
+              rx="13"
+              width="80"
+              x="12"
+              y="91"
+            ></rect>
+            <rect
+              fill="#FFF9F0"
+              height="138"
+              rx="9"
+              width="70"
+              x="17"
+              y="96"
+            ></rect>
+            <rect
+              fill="url(#gold)"
+              height="57"
+              rx="5"
+              width="58"
+              x="23"
+              y="111"
+            ></rect>
+            <text
+              fill="#624933"
+              font-size="16"
+              font-weight="700"
+              text-anchor="middle"
+              x="52"
+              y="145"
+            >
+              ثراء
+            </text>
+            <g fill="#E3CFB4">
+              <rect height="39" rx="4" width="26" x="23" y="177"></rect>
+              <rect height="39" rx="4" width="26" x="55" y="177"></rect>
+            </g></svg></div></div></div></section
+  ><section class="final" id="start"
+    ><div class="wrap"
+      ><div class="cta"
+        ><div
+          ><h2>لنبنِ خطوتك الرقمية القادمة.</h2
+          ><p
+            >أخبرنا بما تريد تحقيقه، لنحدد معك نقطة البداية والحل المناسب.</p
+          ></div
+        ><a
+          class="btn white"
+          data-analytics="quote_request"
+          data-analytics-label="ناقش احتياجك ←"
+          href="{% url 'public_preview:request' %}"
+          >ناقش احتياجك ←</a
+        ></div
+      ></div
+    ></section
+  ></main
+>
+{% endblock %}

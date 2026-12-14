@@ -1,0 +1,55 @@
+{% load static wagtailimages_tags %}
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ابتكار تك{% endblock %}</title>
+  <meta name="description" content="{{ meta_description }}">
+  <link rel="canonical" href="{{ site_config.seo.canonical_url }}">
+  {% if page_key == 'request' %}<meta name="robots" content="noindex, follow">{% endif %}
+  <meta property="og:site_name" content="{{ site_config.brand.name }}">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:url" content="{{ site_config.seo.canonical_url }}">
+  {% if site_config.brand.default_social_image_url %}
+    <meta property="og:image" content="{{ site_config.brand.default_social_image_url }}">
+    <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
+  {% if site_config.seo.x_username %}<meta name="twitter:site" content="@{{ site_config.seo.x_username }}">{% endif %}
+  {% if site_config.seo.google_site_verification %}
+    <meta name="google-site-verification" content="{{ site_config.seo.google_site_verification }}">
+  {% endif %}
+  {% if site_config.seo.bing_site_verification %}
+    <meta name="msvalidate.01" content="{{ site_config.seo.bing_site_verification }}">
+  {% endif %}
+  {% if site_config.brand.favicon %}
+    {% image site_config.brand.favicon width-64 as favicon_image %}
+    <link rel="icon" href="{{ favicon_image.url }}" sizes="64x64">
+  {% else %}
+    <link rel="icon" href="{% static 'public_preview/assets/images/ibtikar-favicon.svg' %}" type="image/svg+xml">
+  {% endif %}
+  {% include "public_preview/components/site_structured_data.html" %}
+  {% include "public_preview/components/breadcrumb_structured_data.html" %}
+  <link rel="preload" href="{% static 'public_preview/lavender/fonts/plex-bold.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'public_preview/lavender/css/global.css' %}">
+  {% if page_key != 'index' %}
+    <link rel="stylesheet" href="{% static 'public_preview/lavender/css/interior.css' %}">
+  {% endif %}
+  {% block styles %}{% endblock %}
+</head>
+<body data-page="{{ page_key }}" data-hero-fade="{% block hero_fade %}0{% endblock %}">
+  <a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>
+  {% include "public_preview/lavender/components/brand.html" %}
+  {% include "public_preview/lavender/components/header.html" %}
+  {% include "public_preview/lavender/components/menu.html" %}
+  <div class="experience">
+    {% include "public_preview/lavender/components/atmosphere.html" %}
+    {% block body %}{% endblock %}
+    {% include "public_preview/lavender/components/footer.html" %}
+  </div>
+  {% include "public_preview/components/runtime.html" with lavender_shell=True %}
+  <script src="{% static 'public_preview/assets/js/modules/analytics.js' %}" defer></script>
+  <script type="module" src="{% static 'public_preview/lavender/js/site.js' %}"></script>
+  {% block extras %}{% endblock %}
+</body>
+</html>

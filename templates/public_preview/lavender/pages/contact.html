@@ -1,0 +1,224 @@
+{% extends "public_preview/lavender/base.html" %}
+{% load static %}
+
+{% block title %}ابدأ مشروعك مع ابتكار تك | إرسال طلب المشروع{% endblock %}
+{% block hero_fade %}35{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/contact.css' %}">
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/inquiry.css' %}">
+{% endblock %}
+
+{% block body %}
+<main id="main-content"
+  ><section class="contact-hero" id="top"
+    ><div class="wrap"
+      ><nav aria-label="مسار الصفحة" class="crumb"
+        ><a href="{% url 'public_preview:home' %}">الرئيسية</a
+        ><span aria-hidden="true">/</span><span>تواصل معنا</span></nav
+      ><div class="contact-grid"
+        ><div class="hero-copy"
+          ><div class="eyebrow">تواصل معنا</div
+          ><h1
+            >كل فكرة تبدأ<br />
+            <span>بحديث.</span></h1
+          ><p
+            >سواء كنت تستفسر عن خدماتنا، أو تحتاج مساعدة في ثراء، أو ترغب في
+            التعاون، أخبرنا بما تحتاج إليه.</p
+          ><div aria-hidden="true" class="signal-art"
+            ><svg viewBox="0 0 520 185" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sig" x2="1" y2="1">
+                  <stop stop-color="#C4B1FF"></stop>
+                  <stop offset=".5" stop-color="#7556E6"></stop>
+                  <stop offset="1" stop-color="#C471BA"></stop>
+                </linearGradient>
+                <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1">
+                  <stop stop-color="#C9B4FF" stop-opacity=".35"></stop>
+                  <stop
+                    offset="1"
+                    stop-color="#5C39BB"
+                    stop-opacity=".14"
+                  ></stop>
+                </linearGradient>
+                <radialGradient id="halo">
+                  <stop stop-color="#9A6BF4" stop-opacity=".32"></stop>
+                  <stop offset="1" stop-color="#9A6BF4" stop-opacity="0"></stop>
+                </radialGradient>
+              </defs>
+              <ellipse
+                cx="261"
+                cy="91"
+                fill="url(#halo)"
+                rx="230"
+                ry="91"
+              ></ellipse>
+              <g fill="none" stroke="#BAA4FF" stroke-opacity=".28">
+                <ellipse
+                  cx="260"
+                  cy="91"
+                  rx="198"
+                  ry="62"
+                  transform="rotate(-12 260 91)"
+                ></ellipse>
+                <ellipse
+                  cx="260"
+                  cy="91"
+                  rx="179"
+                  ry="48"
+                  transform="rotate(13 260 91)"
+                ></ellipse>
+                <path d="M35 99H149M371 91H485" stroke-dasharray="3 7"></path>
+              </g>
+              <g transform="translate(198 15)">
+                <rect
+                  fill="url(#glass)"
+                  height="112"
+                  rx="26"
+                  stroke="#BEABFF"
+                  transform="rotate(-13 72 66)"
+                  width="124"
+                  x="10"
+                  y="10"
+                ></rect>
+                <path
+                  d="M22 39Q22 25 38 25H108Q123 25 123 40V79Q123 93 108 93H62L39 112V93Q22 93 22 78Z"
+                  fill="url(#sig)"
+                  stroke="#E9DDFF"
+                  stroke-width="1.3"
+                ></path>
+                <g fill="#F2EAFF">
+                  <circle cx="48" cy="59" r="5"></circle>
+                  <circle cx="72" cy="59" r="5"></circle>
+                  <circle cx="96" cy="59" r="5"></circle>
+                </g>
+              </g>
+              <g fill="#D7C7FF">
+                <circle cx="72" cy="116" r="4"></circle>
+                <circle cx="443" cy="58" r="4"></circle>
+                <circle cx="382" cy="148" r="3"></circle>
+              </g></svg></div
+          ><div class="hero-shortcut"
+            ><span>لديك مشروع محدد بالفعل؟</span
+            ><a
+              data-analytics="quote_request"
+              data-analytics-label="انتقل إلى طلب خدمة ←"
+              href="{% url 'public_preview:request' %}"
+              >انتقل إلى طلب خدمة ←</a
+            ></div
+          ></div
+        ><div class="form-panel" id="quote"
+          ><div class="form-head"
+            ><h2>كيف نساعدك؟</h2
+            ><p
+              >حدّد هدفك واترك بياناتك لمتابعة استفسارك.</p
+            ></div
+          >{% include "public_preview/components/inquiry_form.html" with lavender_inquiry=True %}</div></div></div></section
+  ><section class="section contact-paths" id="channels"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">المسار المناسب</div
+          ><h2>تواصل بطريقة تناسب احتياجك.</h2></div
+        ><p class="intro"
+          >اختصر الطريق إلى المعلومة أو الخدمة التي تبحث عنها.</p
+        ></div
+      ><div class="path-list"
+        ><article class="path-row"
+          ><div class="path-icon"
+            ><svg aria-hidden="true" viewBox="0 0 32 32">
+              <path
+                d="M6 8h20v18H6zM11 8V5h10v3M6 15h20M14 14h4v4h-4"
+              ></path></svg></div
+          ><div
+            ><h3>بدء مشروع أو طلب خدمة</h3
+            ><p
+              >حدد هدف مشروعك ونطاق العمل المبدئي، أو استكشف الحلول المتاحة.</p
+            ></div
+          ><a
+            class="path-link"
+            data-analytics="quote_request"
+            data-analytics-label="اطلب خدمة ←"
+            href="{% url 'public_preview:request' %}"
+            >اطلب خدمة <span aria-hidden="true">←</span></a
+          ></article
+        ><article class="path-row"
+          ><div class="path-icon tharaa-icon"
+            ><svg aria-hidden="true" viewBox="0 0 32 32">
+              <path
+                d="M6 8h9l1 3 1-3h9v18h-9l-1 2-1-2H6zM16 11v17M9 13h4m-4 4h4m6-4h4m-4 4h4"
+              ></path></svg></div
+          ><div
+            ><h3>دليل ثراء ودعم الثيم</h3
+            ><p
+              >استكشف إعدادات ومكونات ثراء في الدليل، أو ابدأ استفسارًا متعلقًا
+              بمتجرك.</p
+            ></div
+          ><a
+            class="path-link"
+            href="https://tharaa.notion.site/3078191654f980c784b3de070e23dcfc?v=3298191654f981e188b2000c11dfa39e"
+            >دليل ثراء <span aria-hidden="true">↗</span></a
+          ></article
+        ><article class="path-row"
+          ><div class="path-icon"
+            ><svg aria-hidden="true" viewBox="0 0 32 32">
+              <path
+                d="M5 6h22v15H15l-7 6v-6H5zM10 11h12m-12 5h8"
+              ></path></svg></div
+          ><div
+            ><h3>استفسارات وشراكات</h3
+            ><p>للتواصل العام، والأفكار المشتركة، وفرص التعاون التقني.</p></div
+          ><a
+            class="path-link"
+            data-analytics="quote_request"
+            data-analytics-label="ابدأ التواصل ←"
+            href="{% url 'public_preview:contact' %}?goal=%D8%B4%D8%B1%D8%A7%D9%83%D8%A7%D8%AA%20%D9%88%D8%AA%D8%B9%D8%A7%D9%88%D9%86#quote"
+            >ابدأ التواصل <span aria-hidden="true">←</span></a
+          ></article
+        ></div
+      ></div
+    ></section
+  ><section class="section contact-faq" id="questions"
+    ><div class="wrap faq-grid"
+      ><div
+        ><div class="eyebrow">قبل أن تتواصل</div
+        ><h2>إجابات تختصر عليك الوقت.</h2
+        ><p class="intro">نقاط تساعدك في اختيار المسار المناسب.</p></div
+      ><div class="faq-list"
+        ><details
+          ><summary>كيف أطلب عرض سعر؟</summary
+          ><p
+            >انتقل إلى طلب خدمة وحدد ما تريد تحقيقه. تُحدد المخرجات والتكلفة
+            والمدة بعد فهم نطاق العمل.</p
+          ></details
+        ><details
+          ><summary>كيف أرسل استفسارًا عن ثراء؟</summary
+          ><p
+            >اختر دعم ثراء، وأضف رابط متجرك إن أمكن، وصف المشكلة أو الإعداد الذي
+            تريد الاستفسار عنه. لا ترسل كلمات المرور أو رموز الدخول.</p
+          ></details
+        ><details
+          ><summary>هل يمكنني معرفة المزيد عن الخدمات قبل التواصل؟</summary
+          ><p
+            >نعم، تصفح
+            <a href="{% url 'services:index' %}">دليل الحلول والخدمات</a>
+            للاطلاع على المجالات والخدمات الفرعية.</p
+          ></details
+        ></div
+      ></div
+    ></section
+  ><section class="final"
+    ><div class="wrap"
+      ><div class="cta"
+        ><div
+          ><h2>الخطوة الأولى، أقرب مما تتصور.</h2
+          ><p>استكشف إمكاناتنا، أو أخبرنا بما تحتاج إليه.</p></div
+        ><a class="btn white" href="#quote">ابدأ التواصل ←</a></div
+      ></div
+    ></section
+  ></main
+>
+{% endblock %}
+
+{% block extras %}
+<script src="{% static 'public_preview/assets/js/app.js' %}" defer></script>
+{% endblock %}
