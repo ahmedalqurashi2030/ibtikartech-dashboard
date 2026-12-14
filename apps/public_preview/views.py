@@ -26,7 +26,10 @@ def render_public_page(request, template_name: str, page_key: str, **extra_conte
         "source_page_name": template_name,
         **extra_context,
     }
-    if settings.ENABLE_LAVENDER_FRONTEND and page_key in LAVENDER_PAGES:
+    if settings.ENABLE_LAVENDER_FRONTEND:
+        # Never silently render the retired design on the active public site.
+        if page_key not in LAVENDER_PAGES:
+            raise ValueError(f"Public page is not registered: {page_key}")
         context.update(catalog_context(page_key))
         return render(request, f"public_preview/lavender/pages/{template_name}", context)
     return render(request, f"public_preview/pages/{template_name}", context)

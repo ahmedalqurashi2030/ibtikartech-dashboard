@@ -7,6 +7,7 @@ const debugPort = Number(process.env.DEBUG_PORT || 9444);
 const outputDir = path.resolve(process.env.VISUAL_QA_OUTPUT || 'artifacts/ui-qa');
 const profileDir = path.join(process.cwd(), '.visual-qa-chrome');
 
+const requireLavender = process.env.REQUIRE_LAVENDER === '1';
 const routes = [
   { name: 'home', path: '/' },
   { name: 'services', path: '/services/' },
@@ -35,6 +36,8 @@ const routes = [
   { name: 'seo', path: '/services/seo/' },
   { name: 'not-found', path: '/404/' },
 ];
+
+if (requireLavender) routes.push({ name: 'request', path: '/request/' });
 
 const viewports = [
   { name: 'desktop', width: 1440, height: 960, mobile: false, deviceScaleFactor: 1 },
@@ -187,8 +190,10 @@ async function inspect(client) {
       dir: root.getAttribute('dir') || '',
       theme: root.dataset.theme || '',
       h1Count: document.querySelectorAll('h1').length,
-      headerVisible: visible(document.querySelector('.ibt-shell-header')),
-      footerVisible: visible(document.querySelector('.ibt-shell-footer')),
+      frontend: body.dataset.frontend || '',
+      headerVisible: visible(document.querySelector('body[data-frontend="lavender"] > .header, .ibt-shell-header')),
+      footerVisible: visible(document.querySelector('body[data-frontend="lavender"] .experience > .footer, .ibt-shell-footer')),
+      mainCount: document.querySelectorAll('main#main-content').length,
       scrollWidth: root.scrollWidth,
       clientWidth: root.clientWidth,
       scrollHeight: root.scrollHeight,
@@ -318,6 +323,15 @@ async function inspect(client) {
     const blocking = [];
     report.forEach((item) => {
       const isExpectedNotFound = item.route === '/404/';
+      if (requireLavender) {
+        const m = item.metrics;
+        if (m.frontend !== 'lavender' || m.dir !== 'rtl' || m.pathname !== item.route || m.mainCount !== 1 || !m.headerVisible || !m.footerVisible) {
+          blocking.push(`${item.route} [${item.viewport}] active Lavender shell contract failed: ${JSON.stringify(m)}`);
+        }
+        if (m.scrollWidth > m.clientWidth + 2) {
+          blocking.push(`${item.route} [${item.viewport}] horizontal overflow: ${m.scrollWidth} > ${m.clientWidth}`);
+        }
+      }
 
       item.runtimeEvents.forEach((event) => {
         const expected404Console = isExpectedNotFound

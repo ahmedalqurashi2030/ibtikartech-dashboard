@@ -1,5 +1,6 @@
-from django.http import HttpResponseNotFound
 from django.urls import path, re_path
+
+from apps.core.seo_views import page_not_found
 
 from . import public_views
 
@@ -8,7 +9,7 @@ app_name = "services"
 
 def _reject_unknown_public_service(request):
     """Stop unknown /services/* paths before the global Wagtail catch-all."""
-    return HttpResponseNotFound()
+    return page_not_found(request)
 
 
 urlpatterns = [

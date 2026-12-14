@@ -1,38 +1,21 @@
 /* Shared Lavender service interactions, migrated from existing tested behaviors. */
 (() => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hero = document.querySelector('[data-service-commerce-hero]');
   const mainImage = document.querySelector('[data-service-gallery-main]');
   const galleryButtons = [...document.querySelectorAll('[data-service-gallery-src]')];
 
   document.querySelector('.service-decision-nav:not([aria-label])')?.setAttribute('aria-label','دليل قرار الخدمة');
   document.querySelectorAll('.related-nav:not([aria-label])').forEach((nav) => nav.setAttribute('aria-label','خدمات ومسارات مرتبطة'));
 
-  if (hero && mainImage && window.matchMedia('(pointer:fine)').matches && !reducedMotion) {
-    hero.addEventListener('pointermove', (event) => {
-      const rect = hero.getBoundingClientRect();
-      const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-      const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-      hero.style.setProperty('--mx', `${x * 100}%`);
-      hero.style.setProperty('--my', `${y * 100}%`);
-      mainImage.style.setProperty('--tilt-x', `${(x - .5) * 5}deg`);
-      mainImage.style.setProperty('--tilt-y', `${(y - .5) * -4}deg`);
-    });
-    hero.addEventListener('pointerleave', () => {
-      hero.style.setProperty('--mx', '50%');
-      hero.style.setProperty('--my', '35%');
-      mainImage.style.setProperty('--tilt-x', '0deg');
-      mainImage.style.setProperty('--tilt-y', '0deg');
-    });
-  }
-
+  let galleryTimer;
   const activateGallery = (button) => {
     if (!button || !mainImage) return;
     const src = button.dataset.serviceGallerySrc;
     const alt = button.dataset.serviceGalleryAlt || '';
     if (!src) return;
     mainImage.style.opacity = '.25';
-    window.setTimeout(() => {
+    window.clearTimeout(galleryTimer);
+    galleryTimer = window.setTimeout(() => {
       mainImage.src = src;
       mainImage.alt = alt;
       mainImage.style.opacity = '1';

@@ -8,6 +8,7 @@ on:
       - "static/public_preview/**"
       - "apps/public_preview/**"
       - "scripts/release_accessibility_qa.cjs"
+      - "scripts/visual_qa_capture.cjs"
       - "scripts/verify_lighthouse_release.cjs"
       - ".github/workflows/release-quality-qa.yml"
 
@@ -17,7 +18,7 @@ permissions:
 jobs:
   release-quality:
     runs-on: ubuntu-latest
-    timeout-minutes: 28
+    timeout-minutes: 40
     env:
       DJANGO_SETTINGS_MODULE: config.settings.test
       DJANGO_SECRET_KEY: release-quality-only-secret
@@ -59,6 +60,9 @@ jobs:
           rm -f "$DJANGO_TEST_DATABASE_NAME"
           python manage.py migrate --noinput
 
+      - name: Test active Lavender routes on hosted runner
+        run: pytest apps/public_preview/tests/test_lavender_frontend.py apps/public_preview/tests/test_lavender_editorial.py apps/public_preview/tests/test_lavender_service_detail.py apps/public_preview/tests/test_lavender_cutover.py
+
       - name: Start local release preview
         shell: bash
         run: |
@@ -77,6 +81,15 @@ jobs:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
           AXE_PATH: /tmp/ibtikar-release-qa/node_modules/axe-core/axe.min.js
         run: node scripts/release_accessibility_qa.cjs
+
+      - name: Capture and validate active Lavender at desktop and mobile sizes
+        if: success() || failure()
+        env:
+          BASE_URL: http://127.0.0.1:8000
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          REQUIRE_LAVENDER: "1"
+          VISUAL_QA_OUTPUT: artifacts/release-qa/visual
+        run: node scripts/visual_qa_capture.cjs
 
       - name: Lighthouse representative mobile and desktop audits
         env:

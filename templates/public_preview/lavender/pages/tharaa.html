@@ -3,6 +3,10 @@
 
 {% block title %}ثيم ثراء لمتاجر سلة | معاينة وسعر ومزايا الثيم{% endblock %}
 {% block hero_fade %}35{% endblock %}
+{% block preload %}
+<link rel="preload" as="image" media="(max-width: 700px)" href="{% static 'public_preview/lavender/images/tharaa-mobile-640.webp' %}" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 701px)" href="{% static 'public_preview/lavender/images/tharaa-desktop-1280.webp' %}" imagesrcset="{% static 'public_preview/lavender/images/tharaa-desktop-640.webp' %} 640w, {% static 'public_preview/lavender/images/tharaa-desktop-1280.webp' %} 1280w" imagesizes="550px" fetchpriority="high">
+{% endblock %}
 {% block styles %}
 <link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/tharaa.css' %}">
 {% endblock %}
@@ -69,7 +73,8 @@
               ><picture data-screen="desktop"
                 ><img
                   alt="لقطة متجر ثراء التجريبي على الكمبيوتر"
-                  fetchpriority="high"
+                  fetchpriority="auto"
+                  loading="lazy"
                   height="889"
                   sizes="(max-width: 720px) 85vw, 550px"
                   src="{% static 'public_preview/lavender/images/tharaa-desktop-1280.webp' %}"
@@ -145,8 +150,7 @@
         ><div
           ><b>مرجع بصري من المشروع</b
           ><small
-            >11 أكتوبر 2026 · في مستودع المشروع، وقد يتطلب فتحها تسجيل الدخول
-            إلى GitHub.</small
+            >لقطات مرجعية من المشروع · افتح المعاينة بالحجم الكامل.</small
           ></div
         ><div class="archive-links"
           ><a

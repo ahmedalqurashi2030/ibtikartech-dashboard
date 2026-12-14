@@ -1,0 +1,45 @@
+from pathlib import Path
+
+import pytest
+from django.urls import reverse
+
+from apps.public_preview.lavender import LAVENDER_PAGES
+from apps.public_preview.manifest import PAGE_URL_NAMES, REQUIRED_PAGES
+
+
+def test_lavender_registry_and_templates_cover_public_manifest(settings):
+    directory = Path(settings.BASE_DIR) / "templates/public_preview/lavender/pages"
+    expected = {Path(page).stem for page in REQUIRED_PAGES} | {"request"}
+    assert LAVENDER_PAGES == expected
+    assert {file.stem for file in directory.glob("*.html")} == expected
+    for page in directory.glob("*.html"):
+        source = page.read_text(encoding="utf-8")
+        assert source.startswith('{% extends "public_preview/lavender/base.html" %}')
+        assert "/assets/css/" not in source
+        assert "/foundation/" not in source
+        assert "/dashboard/" not in source
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("name", [*PAGE_URL_NAMES.values(), "public_preview:request"])
+def test_all_public_routes_use_only_active_lavender_shell(client, settings, name):
+    settings.ENABLE_LAVENDER_FRONTEND = True
+    response = client.get(reverse(name))
+    assert response.status_code == (404 if name.endswith(":not-found-preview") else 200)
+    html = response.content.decode()
+    assert 'data-frontend="lavender"' in html
+    assert html.count('id="main-content"') == 1
+    assert html.count('rel="canonical"') == 1
+    assert 'id="ibtikarSiteHeader"' not in html
+    assert 'class="ibt-shell-footer"' not in html
+    assert "public_preview/assets/css/" not in html
+    assert "public_preview/foundation/" not in html
+
+
+@pytest.mark.django_db
+def test_unknown_service_uses_lavender_404(client, settings):
+    settings.ENABLE_LAVENDER_FRONTEND = True
+    response = client.get("/services/unknown-service/")
+    assert response.status_code == 404
+    assert b'data-frontend="lavender"' in response.content
+    assert b'content="noindex, follow"' in response.content

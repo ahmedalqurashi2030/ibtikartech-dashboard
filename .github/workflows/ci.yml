@@ -93,16 +93,15 @@ jobs:
       - name: Deploy production
         run: sudo -u deploy -H /usr/local/sbin/deploy-ibtikartech
 
-      - name: Verify public image static permissions
+      - name: Verify Lavender static permissions
         if: always()
         shell: bash
         run: |
           set -euo pipefail
-          hero_root=/srv/ibtikartech/app/staticfiles/public_preview/assets/images/hero
-          test -d "$hero_root"
-          test -r "$hero_root/ibtikar-connected-ecosystem-v1.webp"
-          test -r "$hero_root/ibtikar-ecommerce-journey-v1.jpg"
-          test -r "$hero_root/ibtikar-services-ecosystem-v1.jpg"
+          lavender_root=/srv/ibtikartech/app/staticfiles/public_preview/lavender
+          test -r "$lavender_root/css/global.css"
+          test -r "$lavender_root/js/site.js"
+          test -r "$lavender_root/images/tharaa-mobile-640.webp"
 
       - name: Verify production health
         if: always()
@@ -137,6 +136,7 @@ jobs:
             /knowledge/automation-first/
             /about/
             /contact/
+            /request/
             /services/store-launch/
             /services/storefront-customization/
             /services/store-redesign/
@@ -152,6 +152,7 @@ jobs:
             code="$(curl -L --silent --show-error --output "$response_body" --write-out '%{http_code}' --max-time 30 --retry 5 --retry-delay 2 --retry-all-errors "$url")"
             test "$code" = "200" || { echo "$url returned HTTP $code"; exit 1; }
             grep -q 'id="main-content"' "$response_body" || { echo "$url is missing the main content landmark"; exit 1; }
+            grep -Fq 'data-frontend="lavender"' "$response_body" || { echo "$url did not render Lavender"; exit 1; }
           done
 
       - name: Verify production SEO endpoints
@@ -176,6 +177,7 @@ jobs:
           not_found_code="$(curl --silent --show-error --output "$tmp/404.html" --write-out '%{http_code}' --max-time 30 --retry 5 --retry-delay 2 --retry-all-errors https://ibtikartech.co/404/)"
           test "$not_found_code" = "404" || { echo "/404/ returned HTTP $not_found_code"; exit 1; }
           grep -Eqi 'noindex' "$tmp/404.html"
+          grep -Fq 'data-frontend="lavender"' "$tmp/404.html"
 
       - name: Verify production image delivery
         if: always()
@@ -183,9 +185,9 @@ jobs:
         run: |
           set -euo pipefail
           urls=(
-            https://ibtikartech.co/static/public_preview/assets/images/hero/ibtikar-connected-ecosystem-v1.webp
-            https://ibtikartech.co/static/public_preview/assets/images/hero/ibtikar-ecommerce-journey-v1.jpg
-            https://ibtikartech.co/static/public_preview/assets/images/hero/ibtikar-services-ecosystem-v1.jpg
+            https://ibtikartech.co/static/public_preview/lavender/images/tharaa-desktop-640.webp
+            https://ibtikartech.co/static/public_preview/lavender/images/tharaa-mobile-640.webp
+            https://ibtikartech.co/static/public_preview/lavender/visuals/card-product-page-optimization.webp
           )
           for url in "${urls[@]}"; do
             code="$(curl -L --silent --show-error --output /dev/null --write-out '%{http_code}' --retry 5 --retry-delay 2 --retry-all-errors "$url")"

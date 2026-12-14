@@ -3,43 +3,16 @@ from pathlib import Path
 
 from django.templatetags.static import static
 
+from .manifest import REQUIRED_PAGES
+
 _CATALOG_PATH = Path(__file__).with_name("lavender_services.json")
 _CATALOG = json.loads(_CATALOG_PATH.read_text(encoding="utf-8"))
 _SERVICE_TITLES = {
     service["id"]: service["title"] for group in _CATALOG for service in group["services"]
 }
 
-LAVENDER_PAGES = frozenset(
-    {
-        "index",
-        "services",
-        "ecommerce",
-        "websites",
-        "brand-content",
-        "growth",
-        "custom-systems",
-        "tharaa",
-        "about",
-        "contact",
-        "request",
-        "store-launch",
-        "storefront-customization",
-        "store-redesign",
-        "product-page-optimization",
-        "ecommerce-growth",
-        "ecommerce-support",
-        "seo",
-        "knowledge",
-        "portfolio",
-        "article-product-page",
-        "article-store-launch",
-        "article-store-redesign",
-        "article-ecommerce-cost-saudi",
-        "article-website-cost-saudi",
-        "article-automation-first",
-        "404",
-    }
-)
+# The public manifest is the route inventory; request is intentionally noindex.
+LAVENDER_PAGES = frozenset(Path(page).stem for page in REQUIRED_PAGES) | {"request"}
 
 
 def service_title(slug):
