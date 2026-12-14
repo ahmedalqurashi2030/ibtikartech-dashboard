@@ -38,7 +38,7 @@
 <button class="btn btn-primary" type="button" data-step-next>التالي: المشروع</button>
 </div>
 </div>
-  <div id="quote-panel-2" data-step-panel role="group" aria-labelledby="quote-step-2"{% if not lavender_inquiry %} hidden{% endif %}>
+  <div id="quote-panel-2" data-step-panel role="group" aria-labelledby="quote-step-2" hidden>
 <div class="field-grid">
     {% if page_key == 'request' %}
       <div class="field">
@@ -109,7 +109,7 @@
 <button class="btn btn-primary" type="button" data-step-next>التالي: التفاصيل</button>
 </div>
 </div>
-  <div id="quote-panel-3" data-step-panel role="group" aria-labelledby="quote-step-3"{% if not lavender_inquiry %} hidden{% endif %}>
+  <div id="quote-panel-3" data-step-panel role="group" aria-labelledby="quote-step-3" hidden>
 <div class="field">
 <label for="quote-details">صف الوضع الحالي والنتيجة التي تريدها</label>
 <textarea id="quote-details" name="details" required maxlength="5000" placeholder="ما الموجود الآن؟ ما المشكلة أو الهدف؟ وما الرابط إن وجد؟"></textarea>
