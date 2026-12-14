@@ -1,85 +1,87 @@
 import hashlib
 
+from django.conf import settings
 from django.core.cache import cache
 from django.db import transaction
 from django.http import HttpResponsePermanentRedirect, JsonResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.views.decorators.http import require_safe
 
 from apps.crm.models import Contact
 from apps.sales.models import Inquiry
 from apps.services.models import Service
 
 from .forms import PublicInquiryForm
+from .lavender import LAVENDER_PAGES, catalog_context, service_title
 from .metadata import public_meta_description
 
 
-def _render_public_page(request, template_name: str, page_key: str):
-    """Render a public website page without deriving its URL from the template filename."""
-    return render(
-        request,
-        f"public_preview/pages/{template_name}",
-        {
-            "page_key": page_key,
-            "meta_description": public_meta_description(page_key),
-            # Kept only as internal frontend metadata for existing page-specific JS.
-            # It is never used to build the browser URL.
-            "source_page_name": template_name,
-        },
-    )
+def render_public_page(request, template_name: str, page_key: str, **extra_context):
+    """Render the current public template for the canonical Django route."""
+    context = {
+        "page_key": page_key,
+        "meta_description": public_meta_description(page_key),
+        "source_page_name": template_name,
+        **extra_context,
+    }
+    if settings.ENABLE_LAVENDER_FRONTEND and page_key in LAVENDER_PAGES:
+        context.update(catalog_context(page_key))
+        return render(request, f"public_preview/lavender/pages/{template_name}", context)
+    return render(request, f"public_preview/pages/{template_name}", context)
 
 
 def home(request):
-    return _render_public_page(request, "index.html", "index")
+    return render_public_page(request, "index.html", "index")
 
 
 def ecommerce(request):
-    return _render_public_page(request, "ecommerce.html", "ecommerce")
+    return render_public_page(request, "ecommerce.html", "ecommerce")
 
 
 def websites(request):
-    return _render_public_page(request, "websites.html", "websites")
+    return render_public_page(request, "websites.html", "websites")
 
 
 def brand_content(request):
-    return _render_public_page(request, "brand-content.html", "brand-content")
+    return render_public_page(request, "brand-content.html", "brand-content")
 
 
 def growth(request):
-    return _render_public_page(request, "growth.html", "growth")
+    return render_public_page(request, "growth.html", "growth")
 
 
 def custom_systems(request):
-    return _render_public_page(request, "custom-systems.html", "custom-systems")
+    return render_public_page(request, "custom-systems.html", "custom-systems")
 
 
 def tharaa(request):
-    return _render_public_page(request, "tharaa.html", "tharaa")
+    return render_public_page(request, "tharaa.html", "tharaa")
 
 
 def portfolio(request):
-    return _render_public_page(request, "portfolio.html", "portfolio")
+    return render_public_page(request, "portfolio.html", "portfolio")
 
 
 def knowledge(request):
-    return _render_public_page(request, "knowledge.html", "knowledge")
+    return render_public_page(request, "knowledge.html", "knowledge")
 
 
 def article_product_page(request):
-    return _render_public_page(request, "article-product-page.html", "article-product-page")
+    return render_public_page(request, "article-product-page.html", "article-product-page")
 
 
 def article_store_launch(request):
-    return _render_public_page(request, "article-store-launch.html", "article-store-launch")
+    return render_public_page(request, "article-store-launch.html", "article-store-launch")
 
 
 def article_store_redesign(request):
-    return _render_public_page(request, "article-store-redesign.html", "article-store-redesign")
+    return render_public_page(request, "article-store-redesign.html", "article-store-redesign")
 
 
 def article_ecommerce_cost_saudi(request):
-    return _render_public_page(
+    return render_public_page(
         request,
         "article-ecommerce-cost-saudi.html",
         "article-ecommerce-cost-saudi",
@@ -87,7 +89,7 @@ def article_ecommerce_cost_saudi(request):
 
 
 def article_website_cost_saudi(request):
-    return _render_public_page(
+    return render_public_page(
         request,
         "article-website-cost-saudi.html",
         "article-website-cost-saudi",
@@ -95,7 +97,7 @@ def article_website_cost_saudi(request):
 
 
 def article_automation_first(request):
-    return _render_public_page(
+    return render_public_page(
         request,
         "article-automation-first.html",
         "article-automation-first",
@@ -103,30 +105,40 @@ def article_automation_first(request):
 
 
 def about(request):
-    return _render_public_page(request, "about.html", "about")
+    return render_public_page(request, "about.html", "about")
 
 
-def contact(request):
-    initial = {
-        "service": request.GET.get("service", "")[:140],
+def _inquiry_initial(request):
+    service = request.GET.get("service", "")[:140]
+    return {
+        "service": service,
+        "service_title": service_title(service) if settings.ENABLE_LAVENDER_FRONTEND else "",
         "source": request.GET.get("source", "website")[:120],
         "goal": request.GET.get("goal", "")[:120],
     }
+
+
+@require_safe
+def request_service(request):
+    if not settings.ENABLE_LAVENDER_FRONTEND:
+        response = redirect("public_preview:contact")
+        query = request.GET.urlencode()
+        if query:
+            response["Location"] += f"?{query}"
+        return response
+    return render_public_page(
+        request, "request.html", "request", inquiry_initial=_inquiry_initial(request)
+    )
+
+
+def contact(request):
     if request.method == "GET":
-        return render(
-            request,
-            "public_preview/pages/contact.html",
-            {
-                "page_key": "contact",
-                "source_page_name": "contact.html",
-                "meta_description": public_meta_description("contact"),
-                "inquiry_initial": initial,
-            },
+        return render_public_page(
+            request, "contact.html", "contact", inquiry_initial=_inquiry_initial(request)
         )
 
     fingerprint = (
-        f"{request.META.get('REMOTE_ADDR', '')}:"
-        f"{request.META.get('HTTP_USER_AGENT', '')[:120]}"
+        f"{request.META.get('REMOTE_ADDR', '')}:{request.META.get('HTTP_USER_AGENT', '')[:120]}"
     )
     rate_key = f"public-inquiry:{hashlib.sha256(fingerprint.encode()).hexdigest()}"
     attempts = cache.get(rate_key, 0)
@@ -184,18 +196,24 @@ def contact(request):
             if data["service"]
             else None
         )
+        requirements = {
+            "company": data["company"],
+            "goal": data["goal"],
+            "stage": data["stage"],
+            "platform": data["platform"],
+            "timeline": data["timeline"],
+        }
+        if settings.ENABLE_LAVENDER_FRONTEND and (
+            requested_service := service_title(data["service"])
+        ):
+            requirements["requested_service"] = requested_service
+
         inquiry = Inquiry.objects.create(
             contact=contact,
             service=service,
             message=data["details"],
             source=data["source"] or "website",
-            requirements_data={
-                "company": data["company"],
-                "goal": data["goal"],
-                "stage": data["stage"],
-                "platform": data["platform"],
-                "timeline": data["timeline"],
-            },
+            requirements_data=requirements,
         )
 
     return JsonResponse(
@@ -203,8 +221,7 @@ def contact(request):
             "ok": True,
             "reference": f"IBT-{inquiry.id.hex[:8].upper()}",
             "message": (
-                "وصل طلبك إلى الفريق. سنراجع النطاق ونتواصل معك "
-                "عبر بيانات التواصل المرسلة."
+                "وصل طلبك إلى الفريق. سنراجع النطاق ونتواصل معك عبر بيانات التواصل المرسلة."
             ),
         },
         status=201,

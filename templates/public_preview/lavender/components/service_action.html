@@ -1,0 +1,5 @@
+<a href="{% url 'public_preview:request' %}?service={{ service.id|urlencode }}"
+   class="spot-trigger" data-spot="{{ service.id }}">
+  {% if page_key == 'services' %}معاينة{% else %}معاينة الخدمة{% endif %}
+  <span aria-hidden="true">↗</span>
+</a>

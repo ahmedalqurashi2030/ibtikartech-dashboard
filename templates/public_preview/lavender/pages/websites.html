@@ -1,0 +1,480 @@
+{% extends "public_preview/lavender/base.html" %}
+{% load static %}
+
+{% block title %}تصميم وتطوير المواقع والمنصات | ابتكار تك{% endblock %}
+{% block hero_fade %}8{% endblock %}
+{% block preload %}
+<link rel="preload" as="image" fetchpriority="high"
+      imagesrcset="{% static 'public_preview/lavender/visuals/hero-websites-680.webp' %}  680w,
+              {% static 'public_preview/lavender/visuals/hero-websites.webp' %}     1100w"
+      imagesizes="(max-width: 720px) 350px, 540px">
+{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/websites.css' %}">
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/service-visuals.css' %}">
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/spotlight.css' %}">
+{% endblock %}
+
+{% block body %}
+<main id="main-content"
+  ><section class="services-hero" id="top"
+    ><div class="wrap"
+      ><nav aria-label="مسار الصفحة" class="crumb"
+        ><a href="{% url 'public_preview:home' %}">الرئيسية</a
+        ><span aria-hidden="true">/</span
+        ><a href="{% url 'services:index' %}">الحلول والخدمات</a
+        ><span aria-hidden="true">/</span
+        ><span aria-current="page">المواقع والمنصات</span></nav
+      ><div class="hero-grid"
+        ><div class="hero-copy"
+          ><div class="eyebrow">المواقع والمنصات</div
+          ><h1>موقعٌ يخدم أعمالك.<span>لا مجرد واجهة جميلة.</span></h1
+          ><p
+            >نصمّم ونطوّر مواقع ومنصات تساعد عملاءك على فهم خدماتك والتواصل معك،
+            وتحوّل احتياجات أعمالك إلى وظائف رقمية سهلة الاستخدام.</p
+          ><div class="actions"
+            ><a class="btn white" href="#types">اختر الحل المناسب ←</a
+            ><a
+              class="btn ghost"
+              data-analytics="quote_request"
+              data-analytics-label="ناقش مشروعك"
+              href="{% url 'public_preview:request' %}?category=websites"
+              >ناقش مشروعك</a
+            ></div
+          ></div
+        ><div class="hero-visual"
+          ><img
+            alt="تصميم المواقع والمنصات المتجاوبة"
+            class="service-hero-image"
+            decoding="async"
+            fetchpriority="high"
+            height="825"
+            loading="eager"
+            sizes="(max-width: 720px) 350px, 540px"
+            src="{% static 'public_preview/lavender/visuals/hero-websites.webp' %}"
+            srcset="
+              {% static 'public_preview/lavender/visuals/hero-websites-680.webp' %}  680w,
+              {% static 'public_preview/lavender/visuals/hero-websites.webp' %}     1100w
+            "
+            width="1100"
+          /><p class="hero-image-note">تصور بصري للخدمة</p></div
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="journey"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">القيمة التي نبني من أجلها</div
+          ><h2>ماذا يضيف الموقع لأعمالك؟</h2></div
+        ><p class="intro"
+          >نبدأ من النتيجة المطلوبة، ثم نصمّم تجربة تساعد على تحقيقها.</p
+        ></div
+      ><div class="journey-map"
+        ><div class="journey-node"
+          ><div class="node-art"
+            ><svg aria-hidden="true" viewBox="0 0 100 100">
+              <rect
+                fill="#fff"
+                height="61"
+                rx="10"
+                stroke="#A892DE"
+                width="65"
+                x="15"
+                y="19"
+              ></rect>
+              <path
+                d="M26 35h41M26 46h30M26 57h36"
+                stroke="#A18AD8"
+                stroke-linecap="round"
+                stroke-width="4"
+              ></path>
+              <circle cx="73" cy="70" fill="#7450CC" r="15"></circle>
+              <path
+                d="m67 70 4 4 8-9"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+              ></path></svg></div
+          ><h3>حضور يُقنع</h3
+          ><p>اعرض خدماتك وقيمتك في مكان واضح يعزز ثقة العميل.</p></div
+        ><div class="journey-node"
+          ><div class="node-art"
+            ><svg aria-hidden="true" viewBox="0 0 100 100">
+              <rect
+                fill="#fff"
+                height="60"
+                rx="9"
+                stroke="#A892DE"
+                width="78"
+                x="11"
+                y="20"
+              ></rect>
+              <rect
+                fill="#B9A5EB"
+                height="15"
+                rx="4"
+                width="66"
+                x="17"
+                y="27"
+              ></rect>
+              <rect
+                fill="#D6C7F2"
+                height="25"
+                rx="4"
+                width="30"
+                x="17"
+                y="48"
+              ></rect>
+              <rect
+                fill="#E6DDF7"
+                height="25"
+                rx="4"
+                width="30"
+                x="53"
+                y="48"
+              ></rect></svg></div
+          ><h3>فرص تواصل</h3
+          ><p>سهّل على الزائر الانتقال من الاهتمام إلى طلب الخدمة.</p></div
+        ><div class="journey-node"
+          ><div class="node-art"
+            ><svg aria-hidden="true" viewBox="0 0 100 100">
+              <rect
+                fill="#fff"
+                height="52"
+                rx="10"
+                stroke="#A892DE"
+                width="72"
+                x="14"
+                y="24"
+              ></rect>
+              <path
+                d="M25 37h30M25 46h40"
+                stroke="#C2B1E8"
+                stroke-linecap="round"
+                stroke-width="4"
+              ></path>
+              <rect
+                fill="#7450CC"
+                height="13"
+                rx="5"
+                width="51"
+                x="24"
+                y="54"
+              ></rect>
+              <path
+                d="M52 60H38m4-4-4 4 4 4"
+                fill="none"
+                stroke="white"
+                stroke-width="1.5"
+              ></path></svg></div
+          ><h3>عمليات أسهل</h3
+          ><p>حوّل الإجراءات المتكررة إلى وظائف رقمية عند الحاجة.</p></div
+        ></div
+      ></div
+    ></section
+  ><section class="section selector-section" id="types"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">الحل المناسب لهدفك</div
+          ><h2>أي موقع تحتاج؟</h2></div
+        ><p class="intro"
+          >اختر النتيجة التي تريدها، وشاهد كيف يختلف تصميم الموقع ووظيفته بحسب
+          الهدف.</p
+        ></div
+      ><div class="choice-grid"
+        ><div
+          ><div aria-label="نوع الموقع" class="choice-tabs" role="group"
+            ><button aria-pressed="true" data-mode-pick="corporate"
+              ><span class="num">01</span
+              ><span
+                ><b>موقع شركة أو نشاط</b
+                ><small>أريد أن يعرف العملاء شركتي وخدماتي.</small></span
+              ><span aria-hidden="true" class="arr">←</span></button
+            ><button aria-pressed="false" data-mode-pick="landing"
+              ><span class="num">02</span
+              ><span
+                ><b>صفحة هبوط</b
+                ><small>أريد استقبال طلبات لحملة أو خدمة محددة.</small></span
+              ><span aria-hidden="true" class="arr">←</span></button
+            ><button aria-pressed="false" data-mode-pick="platform"
+              ><span class="num">03</span
+              ><span
+                ><b>منصة رقمية مخصصة</b
+                ><small>أريد تقديم خدمة رقمية أو تنظيم إجراء.</small></span
+              ><span aria-hidden="true" class="arr">←</span></button
+            ></div
+          ><p class="decision-note"
+            >ليس من الضروري أن تبدأ بموقع كبير؛ نحدد النوع وفق الهدف والميزانية
+            والنطاق.</p
+          ></div
+        ><div class="showcase"
+          ><div aria-label="جهاز المعاينة" class="device-tabs" role="group"
+            ><button aria-pressed="true" data-device="desktop"
+              ><svg aria-hidden="true" viewBox="0 0 24 24">
+                <rect height="14" rx="2" width="18" x="3" y="3"></rect>
+                <path d="M12 17v4m-5 0h10"></path></svg
+              >الكمبيوتر</button
+            ><button aria-pressed="false" data-device="phone"
+              ><svg aria-hidden="true" viewBox="0 0 24 24">
+                <rect height="20" rx="3" width="12" x="6" y="2"></rect>
+                <path d="M10 18h4"></path></svg
+              >الهاتف</button
+            ></div
+          ><div class="preview-stage"
+            ><div class="device-preview" id="device-preview"
+              ><div aria-hidden="true" class="browser-chrome"
+                ><i></i><i></i><i></i></div
+              ><div aria-hidden="true" class="mock-view" data-mode="corporate"
+                ><div class="mock-nav"
+                  ><strong id="mock-brand">مَدار.</strong
+                  ><span id="mock-nav">عن الشركة · خدماتنا · تواصل</span></div
+                ><div class="mock-hero"
+                  ><div
+                    ><b id="mock-title">آفاق أبعد.</b
+                    ><small id="mock-desc">اكتشف ما نقدمه لأعمالك.</small
+                    ><span class="mock-button" id="mock-cta"
+                      >استكشف خدماتنا</span
+                    ></div
+                  ><svg aria-hidden="true" viewBox="0 0 140 110">
+                    <defs>
+                      <linearGradient id="mini-web" x1="0" x2="1" y1="0" y2="1">
+                        <stop stop-color="#D9CBFF"></stop>
+                        <stop offset="1" stop-color="#8B66DD"></stop>
+                      </linearGradient>
+                    </defs>
+                    <g data-mini="corporate">
+                      <path
+                        d="M17 83 C28 18 67 93 86 36 S137 44 117 82"
+                        fill="none"
+                        stroke="url(#mini-web)"
+                        stroke-linecap="round"
+                        stroke-width="22"
+                      ></path>
+                      <path
+                        d="M17 83 C28 18 67 93 86 36 S137 44 117 82"
+                        fill="none"
+                        stroke="#F5EFFF"
+                        stroke-width="1.5"
+                      ></path>
+                    </g>
+                    <g data-mini="landing">
+                      <circle
+                        cx="70"
+                        cy="55"
+                        fill="#D9CBFF"
+                        opacity=".18"
+                        r="43"
+                        stroke="#D9CBFF"
+                      ></circle>
+                      <circle cx="70" cy="55" fill="#A88AEF" r="28"></circle>
+                      <circle cx="70" cy="55" fill="#F8F4FF" r="13"></circle>
+                      <path
+                        d="M70 55 121 12m-25 0h25v25"
+                        fill="none"
+                        stroke="#fff"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="5"
+                      ></path>
+                    </g>
+                    <g data-mini="platform" fill="#fff" stroke="#A993DC">
+                      <rect
+                        height="80"
+                        rx="10"
+                        width="116"
+                        x="12"
+                        y="17"
+                      ></rect>
+                      <rect
+                        fill="#C4B2F0"
+                        height="66"
+                        rx="4"
+                        width="23"
+                        x="19"
+                        y="24"
+                      ></rect>
+                      <rect
+                        fill="#E4DCF7"
+                        height="26"
+                        rx="4"
+                        width="73"
+                        x="48"
+                        y="24"
+                      ></rect>
+                      <rect
+                        fill="#D1C0F5"
+                        height="34"
+                        rx="4"
+                        width="34"
+                        x="48"
+                        y="56"
+                      ></rect>
+                      <rect
+                        fill="#E4DCF7"
+                        height="34"
+                        rx="4"
+                        width="33"
+                        x="88"
+                        y="56"
+                      ></rect>
+                      <path
+                        d="M53 43l14-9 13 4 14-8 21 4"
+                        fill="none"
+                        stroke="#7450CC"
+                        stroke-width="2"
+                      ></path>
+                    </g></svg></div
+                ><div class="mock-strips" id="mock-strips"
+                  ><div><i></i>عن الشركة</div><div><i></i>الخدمات</div
+                  ><div><i></i>التواصل</div></div
+                ></div
+              ></div
+            ></div
+          ><p class="preview-caption"
+            >معاينة تصميمية تفاعلية، وليست موقع عميل فعليًا.</p
+          ><div aria-live="polite" class="choice-detail"
+            ><div
+              ><h3 id="mode-title">من التعريف إلى التواصل.</h3
+              ><p id="mode-desc"
+                >صفحات تعرّف بالشركة وتشرح خدماتها، وتقود الزائر إلى وسيلة تواصل
+                واضحة.</p
+              ><div class="success-measure"
+                ><span>مؤشر نجاح مقترح</span
+                ><b id="mode-measure">طلبات التواصل ذات الصلة بالنشاط</b></div
+              ></div
+            ></div
+          ></div
+        ></div
+      ><div aria-label="خدمات المواقع والمنصات" class="spot-webcards"
+        >{% include "public_preview/lavender/components/service_cards.html" %}</div></div></section
+  ><section class="section" id="scope"
+    ><div class="wrap deliver-grid"
+      ><div
+        ><div class="eyebrow">نطاق الخدمة والمخرجات</div><h2>ما الذي تستلمه؟</h2
+        ><p class="intro"
+          >نتفق على الصفحات والوظائف والمخرجات قبل التنفيذ، حتى تعرف ما الذي
+          ستستلمه وما الذي يحتاج إلى نطاق إضافي.</p
+        ><div class="scope-note"
+          >إدارة المحتوى والاستضافة وكتابة المحتوى والتكاملات والدعم بعد التسليم
+          تُحدّد في العرض بحسب احتياج المشروع؛ ليست مشمولة تلقائيًا.</div
+        ></div
+      ><ul class="deliver-list"
+        ><li
+          ><span aria-hidden="true">✓</span
+          ><div
+            ><b>هيكلة المحتوى والصفحات</b
+            ><p>خريطة صفحات ومحتوى ومسارات وصول مرتبطة بأهداف الزوار.</p></div
+          ></li
+        ><li
+          ><span aria-hidden="true">✓</span
+          ><div
+            ><b>تصميم واجهة متجاوبة</b
+            ><p>واجهات متجاوبة مع الهوية البصرية، تراجع قبل التنفيذ.</p></div
+          ></li
+        ><li
+          ><span aria-hidden="true">✓</span
+          ><div
+            ><b>تطوير الوظائف المتفق عليها</b
+            ><p
+              >صفحات ووظائف تعمل وفق المتطلبات المتفق عليها، مثل نموذج طلب أو
+              إدارة محتوى.</p
+            ></div
+          ></li
+        ><li
+          ><span aria-hidden="true">✓</span
+          ><div
+            ><b>تهيئة تقنية ومراجعة الجودة</b
+            ><p
+              >مراجعة التجاوب والروابط والوظائف والأداء الأساسي، وتسليم وفق
+              النطاق المعتمد.</p
+            ></div
+          ></li
+        ></ul
+      ></div
+    ></section
+  ><section class="section" id="process"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">منهجية التنفيذ</div
+          ><h2>من الهدف إلى موقع قابل للاستخدام.</h2></div
+        ></div
+      ><div class="process-list"
+        ><div
+          ><small>01</small><h3>فهم المشروع</h3
+          ><p>نحدد الجمهور والهدف ومؤشر النجاح والنطاق.</p></div
+        ><div
+          ><small>02</small><h3>بناء التجربة</h3
+          ><p>نعتمد هيكل الصفحات والتجربة والتصميم.</p></div
+        ><div
+          ><small>03</small><h3>التطوير</h3
+          ><p>نبني الصفحات والوظائف المتفق عليها.</p></div
+        ><div
+          ><small>04</small><h3>التحقق والتسليم</h3
+          ><p>نختبر الوظائف والتجاوب ونراجع المخرجات.</p></div
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="faq"
+    ><div class="wrap faq-grid"
+      ><div
+        ><div class="eyebrow">قبل طلب الخدمة</div><h2>أسئلة تهم قرارك.</h2></div
+      ><div class="faq-list"
+        ><details
+          ><summary>هل أحتاج موقعًا كاملًا أم صفحة هبوط؟</summary
+          ><p
+            >موقع الشركة مناسب لحضور مستمر وعدة خدمات، بينما صفحة الهبوط مناسبة
+            لحملة محددة وإجراء واحد. وإذا احتجت حسابات أو صلاحيات أو عمليات
+            مخصصة، فقد تحتاج إلى منصة رقمية.</p
+          ></details
+        ><details
+          ><summary>هل يمكن تطوير موقعي الحالي؟</summary
+          ><p
+            >نبدأ بمراجعة الوضع الحالي والتقنيات المستخدمة، ثم نحدد ما يمكن
+            تحسينه وما يحتاج إلى إعادة بناء.</p
+          ></details
+        ><details
+          ><summary>هل أستطيع إدارة المحتوى بنفسي؟</summary
+          ><p
+            >نحدد ذلك في النطاق قبل التنفيذ. عند تضمين نظام إدارة محتوى، نتفق
+            على الصلاحيات وطريقة التسليم والتدريب إن لزم.</p
+          ></details
+        ><details
+          ><summary>كيف تتحدد التكلفة ومدة التنفيذ؟</summary
+          ><p
+            >يتحدد السعر والمدة وفق عدد الصفحات والوظائف والمحتوى والتكاملات.
+            نوضح النطاق والمخرجات قبل بدء العمل، دون سعر أو مدة موحدة لكل
+            المشاريع.</p
+          ></details
+        ></div
+      ></div
+    ></section
+  ><section class="final"
+    ><div class="wrap"
+      ><div class="cta"
+        ><div
+          ><h2>لنبدأ من الهدف الذي تريد تحقيقه.</h2
+          ><p
+            >أخبرنا بنشاطك، وما تريد أن ينجزه موقعك، وما لديك حاليًا. نساعدك في
+            تحديد نقطة البداية والنطاق المناسب.</p
+          ></div
+        ><a
+          class="btn white"
+          data-analytics="quote_request"
+          data-analytics-label="ناقش مشروعك ←"
+          href="{% url 'public_preview:request' %}?category=websites"
+          >ناقش مشروعك ←</a
+        ></div
+      ></div
+    ></section
+  ></main
+>
+{% endblock %}
+
+{% block extras %}
+{% include "public_preview/lavender/components/spotlight.html" %}
+<script type="module" src="{% static 'public_preview/lavender/js/websites.js' %}"></script>
+<script type="module" src="{% static 'public_preview/lavender/js/spotlight.js' %}"></script>
+{% endblock %}

@@ -26,6 +26,7 @@ from apps.public_preview.template_contract import (  # noqa: E402
     FAMILY_EXTENSION_BLOCKS,
     FAMILY_REQUIRED_BLOCKS,
     FAMILY_REQUIRED_MARKERS,
+    PAGE_ALLOWED_PARTIALS,
     block_tag,
     extends_tag,
     page_parent,
@@ -132,8 +133,17 @@ def verify_page(path: Path, failures: list[str]) -> None:
         failures.append(f"{name}: legacy {{% block content %}} remains")
     if PAGE_SCRIPTS_OPEN in source or "page_scripts" in source:
         failures.append(f"{name}: legacy page_scripts contract remains")
-    if "{% include " in source or "public_preview/components/" in source:
-        failures.append(f"{name}: page content must not import shell components")
+    allowed_partials = PAGE_ALLOWED_PARTIALS.get(name, ())
+    included_partials = tuple(match.group("path") for match in INCLUDE_RE.finditer(source))
+    if included_partials != allowed_partials:
+        failures.append(
+            f"{name}: expected page partials {allowed_partials}, got {included_partials}"
+        )
+    for partial in allowed_partials:
+        if not (ROOT / "templates" / partial).is_file():
+            failures.append(f"{name}: approved page partial is missing: {partial}")
+    if "public_preview/components/" in INCLUDE_RE.sub("", source):
+        failures.append(f"{name}: unexpected shared component reference")
     if 'id="ibtikarSiteHeader"' in source or 'class="ibt-shell-footer"' in source:
         failures.append(f"{name}: shared header/footer duplicated inside child template")
 
@@ -199,13 +209,12 @@ def verify_family(parent: str, failures: list[str]) -> None:
                 f"{label}: expected exactly one {{% block {block_name} %}}"
             )
 
-    if "service_after_main" in FAMILY_EXTENSION_BLOCKS[parent]:
-        if not (
-            source.index("</main>")
-            < source.index(block_tag("service_after_main"))
-            < source.index(block_tag("service_scripts"))
-        ):
-            failures.append(f"{label}: after-main content and scripts are out of order")
+    if "service_after_main" in FAMILY_EXTENSION_BLOCKS[parent] and not (
+        source.index("</main>")
+        < source.index(block_tag("service_after_main"))
+        < source.index(block_tag("service_scripts"))
+    ):
+        failures.append(f"{label}: after-main content and scripts are out of order")
 
     verify_internal_links(source, label, failures)
     verify_tail_scripts(source, label, failures)

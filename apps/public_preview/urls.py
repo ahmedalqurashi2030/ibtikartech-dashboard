@@ -48,6 +48,7 @@ urlpatterns = [
     ),
     path("about/", views.about, name="about"),
     path("contact/", views.contact, name="contact"),
+    path("request/", views.request_service, name="request"),
     path("404/", page_not_found, name="not-found-preview"),
     # Legacy inbound URLs are redirects only. They never render a *.html URL.
     path(

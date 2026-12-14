@@ -179,7 +179,7 @@ def test_route_scoped_assets_are_opted_in_once_by_approved_consumers():
 
 
 def test_conversion_events_are_bound_to_actions_and_success():
-    contact = _read_source("templates/public_preview/pages/contact.html")
+    contact = _read_source("templates/public_preview/components/inquiry_form.html")
     home = _read_source("templates/public_preview/pages/index.html")
     services = _read_source("templates/public_preview/pages/services.html")
     tharaa = _read_source("templates/public_preview/pages/tharaa.html")

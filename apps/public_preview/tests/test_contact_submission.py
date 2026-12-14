@@ -98,7 +98,7 @@ def test_unique_conversion_pages_keep_explicit_quote_measurement(settings):
         assert source.count('data-analytics="quote_request"') == expected
         assert source.count("data-analytics-label=") >= expected
 
-    contact = (pages_dir / "contact.html").read_text(encoding="utf-8")
+    contact = (pages_dir.parent / "components/inquiry_form.html").read_text(encoding="utf-8")
     assert 'data-analytics="inquiry_submitted"' not in contact
     assert contact.count('data-success-event="inquiry_submitted"') == 1
 

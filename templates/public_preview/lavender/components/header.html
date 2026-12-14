@@ -1,0 +1,50 @@
+{% load static %}
+<header class="header"
+  ><div class="wrap nav"
+    ><a
+     {% if request.resolver_match.view_name == 'public_preview:home' %} aria-current="page"{% endif %}
+      class="logo"
+      href="{% url 'public_preview:home' %}"
+      ><svg aria-hidden="true"><use href="#mark"></use></svg
+      ><span>ابتكار تك.<small>IBTIKAR TECH</small></span></a
+    ><nav aria-label="التنقل الرئيسي" class="links"
+      ><a{% if request.resolver_match.view_name == 'services:index' %} aria-current="page"{% endif %} href="{% url 'services:index' %}"
+        >الحلول والخدمات</a
+      ><a
+       {% if request.resolver_match.view_name == 'public_preview:tharaa' %} aria-current="page"{% endif %}
+        href="{% url 'public_preview:tharaa' %}"
+        >ثراء</a
+      ><a
+       {% if request.resolver_match.view_name == 'public_preview:about' %} aria-current="page"{% endif %}
+        href="{% url 'public_preview:about' %}"
+        >عن ابتكار تك</a
+      ><a
+       {% if request.resolver_match.view_name == 'public_preview:contact' %} aria-current="page"{% endif %}
+        href="{% url 'public_preview:contact' %}"
+        >تواصل معنا</a
+      ></nav
+    ><a
+     {% if request.resolver_match.view_name == 'public_preview:request' %} aria-current="page"{% endif %}
+      class="btn primary"
+      data-analytics="quote_request"
+      data-analytics-label="اطلب خدمة ←"
+      href="{% url 'public_preview:request' %}"
+      >اطلب خدمة ←</a
+    ><button
+      aria-controls="site-menu"
+      aria-expanded="false"
+      aria-haspopup="dialog"
+      aria-label="فتح القائمة الرئيسية"
+      class="menu-toggle"
+      type="button"
+      ><svg
+        aria-hidden="true"
+        class="menu-icon"
+        focusable="false"
+        viewBox="0 0 24 24"
+      >
+        <path d="M3 6h18M3 12h18M3 18h18"></path></svg
+      ><span>القائمة</span></button
+    ></div
+  ><div class="progress"><i></i></div
+></header>

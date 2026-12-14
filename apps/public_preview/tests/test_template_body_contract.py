@@ -15,6 +15,7 @@ from apps.public_preview.template_contract import (
     FAMILY_EXTENSION_BLOCKS,
     FAMILY_REQUIRED_BLOCKS,
     FAMILY_REQUIRED_MARKERS,
+    PAGE_ALLOWED_PARTIALS,
     block_tag,
     extends_tag,
     page_parent,
@@ -72,8 +73,8 @@ def test_public_children_use_an_approved_presentation_contract():
                 )
 
         # Page content never owns the global shell or imports arbitrary partials.
-        assert "{% include " not in source, page_name
-        assert "public_preview/components/" not in source, page_name
+        includes = tuple(re.findall(r'{%\s*include\s+"([^"]+)"', source))
+        assert includes == PAGE_ALLOWED_PARTIALS.get(page_name, ()), page_name
         assert 'id="ibtikarSiteHeader"' not in source, page_name
         assert 'class="ibt-shell-footer"' not in source, page_name
 

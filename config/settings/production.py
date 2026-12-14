@@ -7,6 +7,9 @@ from .base import *  # noqa: F403
 
 DEBUG = False
 
+# The public redesign is active in production unless operators opt out.
+ENABLE_LAVENDER_FRONTEND = os.getenv("ENABLE_LAVENDER_FRONTEND", "1").lower() in {"1", "true"}
+
 production_secret = os.getenv("DJANGO_SECRET_KEY", "").strip()
 if len(production_secret) < 32 or production_secret == "unsafe-local-development-key":
     raise ImproperlyConfigured(

@@ -15,6 +15,7 @@ from apps.public_preview.template_contract import (
     BASE_TEMPLATE_PARENT,
     FAMILY_ALLOWED_PARTIALS,
     FAMILY_REQUIRED_BLOCKS,
+    PAGE_ALLOWED_PARTIALS,
     extends_tag,
     page_parent,
 )
@@ -156,7 +157,7 @@ def test_imported_pages_follow_approved_inheritance_without_duplicate_shell():
         assert source.lstrip().startswith(extends_tag(page_parent(page_name)))
         assert 'id="ibtikarSiteHeader"' not in source
         assert 'class="ibt-shell-footer"' not in source
-        assert "public_preview/components/" not in source
+        assert tuple(include_pattern.findall(source)) == PAGE_ALLOWED_PARTIALS.get(page_name, ())
 
     for parent in FAMILY_REQUIRED_BLOCKS:
         family = _family_source(parent)

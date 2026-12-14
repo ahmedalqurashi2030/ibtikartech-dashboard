@@ -1,0 +1,410 @@
+{% extends "public_preview/lavender/base.html" %}
+{% load static %}
+
+{% block title %}التسويق والنمو الرقمي | ابتكار تك{% endblock %}
+{% block hero_fade %}8{% endblock %}
+{% block preload %}
+<link rel="preload" as="image" fetchpriority="high"
+      imagesrcset="{% static 'public_preview/lavender/visuals/hero-growth-680.webp' %}  680w,
+              {% static 'public_preview/lavender/visuals/hero-growth.webp' %}     1100w"
+      imagesizes="(max-width: 720px) 350px, 540px">
+{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/growth.css' %}">
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/service-visuals.css' %}">
+<link rel="stylesheet" href="{% static 'public_preview/lavender/css/spotlight.css' %}">
+{% endblock %}
+
+{% block body %}
+<main id="main-content"
+  ><section class="services-hero" id="top"
+    ><div class="wrap"
+      ><nav aria-label="مسار الصفحة" class="crumb"
+        ><a href="{% url 'public_preview:home' %}">الرئيسية</a
+        ><span aria-hidden="true">/</span
+        ><a href="{% url 'services:index' %}">الحلول والخدمات</a
+        ><span aria-hidden="true">/</span
+        ><span aria-current="page">التسويق والنمو</span></nav
+      ><div class="hero-grid"
+        ><div class="hero-copy"
+          ><div class="eyebrow">التسويق والنمو</div
+          ><h1>لا تكتفِ بالوصول.<span>اصنع فرصة للنمو.</span></h1
+          ><p
+            >نساعدك على فهم ما يجذب جمهورك، وما يدفعه إلى الطلب أو الشراء،
+            لتستثمر جهودك التسويقية في التحسينات التي تستحقها أعمالك.</p
+          ><div class="actions"
+            ><a class="btn white" href="#studio">اكتشف نقطة البداية ←</a
+            ><a
+              class="btn ghost"
+              data-analytics="quote_request"
+              data-analytics-label="ناقش أهدافك"
+              href="{% url 'public_preview:request' %}?category=growth"
+              >ناقش أهدافك</a
+            ></div
+          ></div
+        ><div class="hero-visual"
+          ><img
+            alt="التسويق وقياس الأداء والتحويل"
+            class="service-hero-image"
+            decoding="async"
+            fetchpriority="high"
+            height="825"
+            loading="eager"
+            sizes="(max-width: 720px) 350px, 540px"
+            src="{% static 'public_preview/lavender/visuals/hero-growth.webp' %}"
+            srcset="
+              {% static 'public_preview/lavender/visuals/hero-growth-680.webp' %}  680w,
+              {% static 'public_preview/lavender/visuals/hero-growth.webp' %}     1100w
+            "
+            width="1100"
+          /><p class="hero-image-note"
+            >تصور بصري للخدمة، وليس مشروعًا أو نتائج فعلية.</p
+          ></div
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="value"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">من الانطباع إلى الأثر</div
+          ><h2>لماذا تحتاج إلى نمو مدروس؟</h2></div
+        ><p class="intro"
+          >الظهور وحده لا يكفي. نربط ما يحدث قبل زيارة موقعك بما يفعله العميل
+          داخله، حتى تصبح الأولويات أكثر وضوحًا.</p
+        ></div
+      ><div class="value-strip"
+        ><article class="value"
+          ><svg aria-hidden="true" viewBox="0 0 68 64">
+            <path
+              d="M10 32Q34 8 58 32Q34 56 10 32Z"
+              fill="#E7DDF9"
+              stroke="#5734C2"
+              stroke-width="2"
+            ></path>
+            <circle cx="34" cy="32" fill="#5734C2" r="10"></circle>
+            <circle cx="37" cy="29" fill="white" r="3"></circle></svg
+          ><h3>ظهور أمام الجمهور المناسب</h3
+          ><p>وصول أكثر ارتباطًا بما يبحث عنه عملاؤك.</p></article
+        ><article class="value"
+          ><svg aria-hidden="true" viewBox="0 0 68 64">
+            <rect
+              fill="#E7DDF9"
+              height="44"
+              rx="10"
+              width="50"
+              x="9"
+              y="10"
+            ></rect>
+            <path
+              d="M17 44 27 34 37 38 50 21"
+              fill="none"
+              stroke="#5734C2"
+              stroke-linecap="round"
+              stroke-width="3"
+            ></path>
+            <circle cx="50" cy="21" fill="#912078" r="4"></circle></svg
+          ><h3>قرارات مبنية على القياس</h3
+          ><p>فهم مصادر الزيارات والأحداث التي تعكس هدفك.</p></article
+        ><article class="value"
+          ><svg aria-hidden="true" viewBox="0 0 68 64">
+            <path
+              d="M8 12H60L47 29H21ZM21 34H47L40 46H28Z"
+              fill="#CBB9F3"
+              stroke="#A18AD7"
+            ></path>
+            <circle cx="34" cy="50" fill="#5734C2" r="11"></circle>
+            <path
+              d="m29 50 4 4 7-9"
+              fill="none"
+              stroke="white"
+              stroke-width="2"
+            ></path></svg
+          ><h3>فرص لتحسين التحويل</h3
+          ><p>تحديد مواضع التعثر في رحلة الطلب أو الشراء.</p></article
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="studio"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">نقطة البداية</div
+          ><h2>أين يحتاج نشاطك إلى التحسين؟</h2></div
+        ><p class="intro"
+          >اختر الحالة الأقرب إلى نشاطك لنوضح ما يمكن فحصه أولًا.</p
+        ></div
+      ><div class="growth-lab"
+        ><div aria-label="حالة النشاط" class="growth-options" role="group"
+          ><button aria-pressed="true" data-growth="reach"
+            ><span class="num">01</span
+            ><span
+              ><b>ظهوري محدود</b
+              ><small>لا يصلني الجمهور المناسب من البحث.</small></span
+            ><span aria-hidden="true" class="arr">←</span></button
+          ><button aria-pressed="false" data-growth="engage"
+            ><span class="num">02</span
+            ><span
+              ><b>زيارات بلا نتائج كافية</b
+              ><small>العملاء يزورون الموقع دون إتمام الإجراء.</small></span
+            ><span aria-hidden="true" class="arr">←</span></button
+          ><button aria-pressed="false" data-growth="measure"
+            ><span class="num">03</span
+            ><span
+              ><b>لا أعرف ما الذي ينجح</b
+              ><small>البيانات غير واضحة أو القياس غير مكتمل.</small></span
+            ><span aria-hidden="true" class="arr">←</span></button
+          ></div
+        ><div aria-live="polite" class="growth-panel"
+          ><span class="sample">مسار تشخيصي استرشادي</span
+          ><h3 id="growth-title">ابدأ بفهم ظهورك.</h3
+          ><p id="growth-desc"
+            >افحص فهرسة الصفحات واستعلامات البحث ومدى توافق المحتوى مع احتياج
+            الجمهور.</p
+          ><svg
+            aria-label="مسار توضيحي من الظهور إلى التفاعل ثم الإجراء"
+            class="growth-plot"
+            role="img"
+            viewBox="0 0 520 175"
+          >
+            <defs>
+              <linearGradient id="gp-line">
+                <stop stop-color="#B7A8E8"></stop>
+                <stop offset="1" stop-color="#5734C2"></stop>
+              </linearGradient>
+            </defs>
+            <path
+              d="M96 74H424"
+              stroke="url(#gp-line)"
+              stroke-dasharray="5 6"
+              stroke-width="3"
+            ></path>
+            <g data-node="reach" transform="translate(336 0)">
+              <circle
+                cx="92"
+                cy="74"
+                fill="#E9E1FA"
+                r="48"
+                stroke="#CBB9F0"
+              ></circle>
+              <path
+                d="M63 74Q92 44 121 74Q92 104 63 74Z"
+                fill="#fff"
+                stroke="#5734C2"
+                stroke-width="2"
+              ></path>
+              <circle cx="92" cy="74" fill="#5734C2" r="11"></circle>
+              <text
+                fill="#39266A"
+                font-size="18"
+                text-anchor="middle"
+                x="92"
+                y="148"
+              >
+                الظهور
+              </text>
+            </g>
+            <g data-node="engage">
+              <circle
+                cx="260"
+                cy="74"
+                fill="#E9E1FA"
+                r="48"
+                stroke="#CBB9F0"
+              ></circle>
+              <rect
+                fill="#fff"
+                height="43"
+                rx="7"
+                stroke="#5734C2"
+                stroke-width="2"
+                width="44"
+                x="238"
+                y="52"
+              ></rect>
+              <path
+                d="M245 63h30M245 72h20M245 81h14"
+                stroke="#9B82D9"
+                stroke-linecap="round"
+                stroke-width="3"
+              ></path>
+              <text
+                fill="#39266A"
+                font-size="18"
+                text-anchor="middle"
+                x="260"
+                y="148"
+              >
+                التفاعل
+              </text>
+            </g>
+            <g data-node="convert" transform="translate(-336 0)">
+              <circle
+                cx="428"
+                cy="74"
+                fill="#E9E1FA"
+                r="48"
+                stroke="#CBB9F0"
+              ></circle>
+              <circle cx="428" cy="74" fill="#5734C2" r="24"></circle>
+              <path
+                d="m416 74 9 9 16-19"
+                fill="none"
+                stroke="#fff"
+                stroke-linecap="round"
+                stroke-width="4"
+              ></path>
+              <text
+                fill="#39266A"
+                font-size="18"
+                text-anchor="middle"
+                x="428"
+                y="148"
+              >
+                الإجراء
+              </text>
+            </g></svg
+          ><div class="metric-note"
+            ><small>ما نراقبه وفق الهدف</small
+            ><b id="growth-metric">مرات الظهور والنقرات من البحث</b
+            ><p id="growth-next"
+              >المخرج المقترح: أولويات تحسين الصفحات وقابلية اكتشافها.</p
+            ></div
+          ><a class="text-action" href="#solutions"
+            >استعرض مسارات العمل ←</a
+          ></div
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="solutions"
+    ><div class="wrap"
+      ><div class="section-head"
+        ><div
+          ><div class="eyebrow">مجالات العمل</div
+          ><h2>تحسينات ترتبط بهدفك.</h2></div
+        ><p class="intro"
+          >نحدد نطاق العمل وفق المرحلة والبيانات المتاحة، لا وفق مجموعة خدمات
+          ثابتة لكل نشاط.</p
+        ></div
+      ><div aria-label="مسارات خدمات النمو" class="services-grid"
+        >{% include "public_preview/lavender/components/service_cards.html" %}</div></div></section
+  ><section class="section" id="scope"
+    ><div class="wrap deliver-grid"
+      ><div
+        ><div class="eyebrow">وضوح في المخرجات</div><h2>ما الذي تستلمه؟</h2
+        ><p class="intro"
+          >نعمل وفق نطاق متفق عليه، وقد يتطلب تنفيذ التحسينات صلاحيات أو تعاونًا
+          مع مطور الموقع.</p
+        ><div class="scope-note"
+          >ميزانيات الإعلان، وإنتاج المحتوى، وإدارة الحملات المستمرة، والتعديلات
+          البرمجية خارج النطاق تُحدد منفصلة. لا نضمن ترتيبًا محددًا أو عدد
+          مبيعات.</div
+        ></div
+      ><ul class="deliver-list"
+        ><li
+          ><span>✓</span
+          ><div
+            ><b>تشخيص وأولويات</b
+            ><p>مراجعة الوضع الحالي وفرص التحسين المرتبطة بهدف النشاط.</p></div
+          ></li
+        ><li
+          ><span>✓</span
+          ><div
+            ><b>خطة قياس واضحة</b
+            ><p>تحديد المؤشرات والأحداث المناسبة وفق نطاق الخدمة.</p></div
+          ></li
+        ><li
+          ><span>✓</span
+          ><div
+            ><b>تنفيذ متفق عليه</b
+            ><p>تحسينات البحث أو القياس أو رحلة التحويل بحسب الاتفاق.</p></div
+          ></li
+        ><li
+          ><span>✓</span
+          ><div
+            ><b>مراجعة وتوصيات</b
+            ><p>توثيق العمل وما يحتاج إلى متابعة بعد توفر بيانات كافية.</p></div
+          ></li
+        ></ul
+      ></div
+    ></section
+  ><section class="section" id="process"
+    ><div class="wrap"
+      ><div class="eyebrow">منهجية النمو</div><h2>نفهم. نقيس. نحسّن.</h2
+      ><div class="process-list"
+        ><div
+          ><small>01</small><h3>تحديد الهدف</h3
+          ><p>المبيعات أو الطلبات أو الظهور وفق احتياجك.</p></div
+        ><div
+          ><small>02</small><h3>مراجعة البيانات</h3
+          ><p>التحقق من جودة القياس والوضع الحالي.</p></div
+        ><div
+          ><small>03</small><h3>تحديد الأولويات</h3
+          ><p>اختيار التحسينات وفق الأثر والجهد.</p></div
+        ><div
+          ><small>04</small><h3>المراجعة والتحقق</h3
+          ><p>متابعة المؤشرات وتعديل الفرضيات عند الحاجة.</p></div
+        ></div
+      ></div
+    ></section
+  ><section class="section" id="faq"
+    ><div class="wrap faq-grid"
+      ><div
+        ><div class="eyebrow">قبل طلب الخدمة</div><h2>أسئلة تهم نموك.</h2></div
+      ><div class="faq-list"
+        ><details
+          ><summary>هل تضمنون زيادة المبيعات أو تصدر البحث؟</summary
+          ><p
+            >لا، فالنتائج تتأثر بالمنافسة والمنتج والأسعار وجودة التنفيذ
+            والبيانات. نحدد أهدافًا ومؤشرات قابلة للمراجعة دون ضمان نتائج
+            بعينها.</p
+          ></details
+        ><details
+          ><summary>هل أحتاج إلى إعلانات مدفوعة؟</summary
+          ><p
+            >يعتمد ذلك على الهدف والمرحلة والميزانية. نفحص الأساس وملاءمة القناة
+            قبل اقتراح الاستثمار فيها.</p
+          ></details
+        ><details
+          ><summary>ماذا تحتاجون لبدء القياس؟</summary
+          ><p
+            >رابط الموقع أو المتجر، الهدف المطلوب، وصلاحيات مناسبة لأدوات القياس
+            المتاحة. نحدد المتطلبات بالتفصيل قبل التنفيذ.</p
+          ></details
+        ><details
+          ><summary>كيف تتحدد مدة الخدمة وتكلفتها؟</summary
+          ><p
+            >تتحدد وفق نطاق التحليل والتحسين، وحجم الموقع، وحالة القياس، ومدى
+            الحاجة إلى متابعة مستمرة.</p
+          ></details
+        ></div
+      ></div
+    ></section
+  ><section class="final"
+    ><div class="wrap"
+      ><div class="cta"
+        ><div
+          ><div class="eyebrow">ابدأ من الهدف الذي يهمك</div
+          ><h2>لنجعل نموك أكثر وضوحًا.</h2
+          ><p
+            >أخبرنا عن نشاطك والنتيجة التي تسعى إليها، لنحدد نقطة البداية
+            المناسبة.</p
+          ></div
+        ><a
+          class="btn white"
+          data-analytics="quote_request"
+          data-analytics-label="اطلب خدمة التسويق والنمو ←"
+          href="{% url 'public_preview:request' %}?category=growth"
+          >اطلب خدمة التسويق والنمو ←</a
+        ></div
+      ></div
+    ></section
+  ></main
+>
+{% endblock %}
+
+{% block extras %}
+{% include "public_preview/lavender/components/spotlight.html" %}
+<script type="module" src="{% static 'public_preview/lavender/js/growth.js' %}"></script>
+<script type="module" src="{% static 'public_preview/lavender/js/spotlight.js' %}"></script>
+{% endblock %}

@@ -68,6 +68,7 @@ FAMILY_EXTENSION_BLOCKS = {
 # Family templates keep stable structure directly. Only explicitly allowlisted
 # shared ownership partials may be included; arbitrary includes remain forbidden.
 PUBLIC_RUNTIME_CORE_PARTIAL = "public_preview/components/public_runtime_core_scripts.html"
+PAGE_ALLOWED_PARTIALS = {"contact.html": ("public_preview/components/inquiry_form.html",)}
 FAMILY_ALLOWED_PARTIALS = {
     SERVICE_DETAIL_FAMILY_PARENT: (PUBLIC_RUNTIME_CORE_PARTIAL,),
     SERVICE_CATEGORY_FAMILY_PARENT: (PUBLIC_RUNTIME_CORE_PARTIAL,),

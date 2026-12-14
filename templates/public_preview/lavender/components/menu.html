@@ -1,0 +1,237 @@
+{% load static %}
+<dialog aria-labelledby="menu-title" class="site-menu" id="site-menu"
+  ><div class="menu-head"
+    ><div
+      ><span class="menu-kicker">IBTIKAR TECH</span
+      ><h2 id="menu-title">استكشف ابتكار تك</h2></div
+    ><button
+      aria-label="إغلاق القائمة"
+      autofocus=""
+      class="menu-close"
+      type="button"
+      ><svg
+        aria-hidden="true"
+        class="menu-icon"
+        focusable="false"
+        viewBox="0 0 24 24"
+      >
+        <path d="m6 6 12 12M18 6 6 18"></path></svg></button></div
+  ><div class="menu-layout"
+    ><nav aria-label="الحلول والخدمات" class="menu-main"
+      ><div class="menu-label"
+        ><h3>الحلول والخدمات</h3
+        ><a{% if request.resolver_match.view_name == 'services:index' %} aria-current="page"{% endif %} href="{% url 'services:index' %}"
+          >جميع الخدمات
+          <svg
+            aria-hidden="true"
+            class="menu-icon"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path d="M19 12H5m6-6-6 6 6 6"></path></svg></a></div
+      ><div class="menu-services"
+        ><a
+         {% if request.resolver_match.view_name == 'public_preview:ecommerce' %} aria-current="page"{% endif %}
+          class="menu-service"
+          href="{% url 'public_preview:ecommerce' %}"
+          ><span class="menu-service-icon"
+            ><svg
+              aria-hidden="true"
+              class="menu-icon"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M4 10v11h16V10M3 10l3-6h12l3 6M9 10V4m6 6V4M9 21v-7h6v7"
+              ></path></svg></span
+          ><span
+            ><b>التجارة الإلكترونية</b
+            ><small>إطلاق المتاجر وتطوير تجربة التسوق</small></span
+          ><svg
+            aria-hidden="true"
+            class="menu-icon"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path d="M19 12H5m6-6-6 6 6 6"></path></svg></a
+        ><a
+         {% if request.resolver_match.view_name == 'public_preview:websites' %} aria-current="page"{% endif %}
+          class="menu-service"
+          href="{% url 'public_preview:websites' %}"
+          ><span class="menu-service-icon"
+            ><svg
+              aria-hidden="true"
+              class="menu-icon"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M3 4h18v16H3zM3 9h18M7 6.5h.1M10 6.5h.1"
+              ></path></svg></span
+          ><span
+            ><b>المواقع والمنصات</b
+            ><small>تصميم وتطوير تجارب الويب</small></span
+          ><svg
+            aria-hidden="true"
+            class="menu-icon"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path d="M19 12H5m6-6-6 6 6 6"></path></svg></a
+        ><a
+         {% if request.resolver_match.view_name == 'public_preview:brand-content' %} aria-current="page"{% endif %}
+          class="menu-service"
+          href="{% url 'public_preview:brand-content' %}"
+          ><span class="menu-service-icon"
+            ><svg
+              aria-hidden="true"
+              class="menu-icon"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 3 3 20h18L12 3Z M12 3v9 M12 16h.01"
+              ></path></svg></span
+          ><span
+            ><b>التصميم والهوية</b
+            ><small>أنظمة بصرية وتجارب إبداعية</small></span
+          ><svg
+            aria-hidden="true"
+            class="menu-icon"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path d="M19 12H5m6-6-6 6 6 6"></path></svg></a
+        ><a
+         {% if request.resolver_match.view_name == 'public_preview:growth' %} aria-current="page"{% endif %}
+          class="menu-service"
+          href="{% url 'public_preview:growth' %}"
+          ><span class="menu-service-icon"
+            ><svg
+              aria-hidden="true"
+              class="menu-icon"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path d="M3 3v18h18M7 16l5-6 4 3 5-8m-5 0h5v5"></path></svg></span
+          ><span
+            ><b>التسويق والنمو</b><small>الظهور والقياس والتحسين</small></span
+          ><svg
+            aria-hidden="true"
+            class="menu-icon"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path d="M19 12H5m6-6-6 6 6 6"></path></svg></a
+        ><a
+         {% if request.resolver_match.view_name == 'public_preview:custom-systems' %} aria-current="page"{% endif %}
+          class="menu-service"
+          href="{% url 'public_preview:custom-systems' %}"
+          ><span class="menu-service-icon"
+            ><svg
+              aria-hidden="true"
+              class="menu-icon"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M8 2h8v6H8zM2 16h8v6H2zM14 16h8v6h-8zM12 8v4H6v4m6-4h6v4"
+              ></path></svg></span
+          ><span
+            ><b>الأنظمة والأتمتة</b
+            ><small>التكاملات والحلول التقنية</small></span
+          ><svg
+            aria-hidden="true"
+            class="menu-icon"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path d="M19 12H5m6-6-6 6 6 6"></path></svg></a></div></nav
+    ><div class="menu-side"
+      ><div class="menu-label"><h3>المنتجات</h3></div
+      ><a
+       {% if request.resolver_match.view_name == 'public_preview:tharaa' %} aria-current="page"{% endif %}
+        class="menu-product"
+        href="{% url 'public_preview:tharaa' %}"
+        ><span class="menu-product-mark">ثراء.</span
+        ><span>ثيم متاجر سلة من ابتكار تك</span
+        ><span class="menu-product-link"
+          >اكتشف ثراء
+          <svg
+            aria-hidden="true"
+            class="menu-icon"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path d="M19 12H5m6-6-6 6 6 6"></path></svg></span></a
+      ><nav aria-label="روابط المنصة" class="menu-quick"
+        ><a
+         {% if request.resolver_match.view_name == 'public_preview:home' %} aria-current="page"{% endif %}
+          href="{% url 'public_preview:home' %}"
+          >الرئيسية
+          <svg
+            aria-hidden="true"
+            class="menu-icon"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path d="M19 12H5m6-6-6 6 6 6"></path></svg></a
+        ><a aria-current="page" href="{% url 'public_preview:home' %}#method"
+          >منهجية العمل
+          <svg
+            aria-hidden="true"
+            class="menu-icon"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path d="M19 12H5m6-6-6 6 6 6"></path></svg></a
+        ><a
+         {% if request.resolver_match.view_name == 'public_preview:about' %} aria-current="page"{% endif %}
+          href="{% url 'public_preview:about' %}"
+          >عن ابتكار تك
+          <svg
+            aria-hidden="true"
+            class="menu-icon"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path d="M19 12H5m6-6-6 6 6 6"></path></svg></a
+        ><a
+         {% if request.resolver_match.view_name == 'public_preview:contact' %} aria-current="page"{% endif %}
+          href="{% url 'public_preview:contact' %}"
+          >تواصل معنا
+          <svg
+            aria-hidden="true"
+            class="menu-icon"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path d="M19 12H5m6-6-6 6 6 6"></path></svg></a
+        ><a
+         {% if request.resolver_match.view_name == 'public_preview:knowledge' %} aria-current="page"{% endif %}
+          class="menu-secondary" href="{% url 'public_preview:knowledge' %}"
+          >المعرفة</a
+        ><a
+         {% if request.resolver_match.view_name == 'public_preview:portfolio' %} aria-current="page"{% endif %}
+          class="menu-secondary" href="{% url 'public_preview:portfolio' %}"
+          >أعمالنا</a
+        ></nav
+      ></div
+    ></div
+  ><div class="menu-bottom"
+    ><span>لنعمل على خطوتك الرقمية القادمة.</span
+    ><a
+     {% if request.resolver_match.view_name == 'public_preview:request' %} aria-current="page"{% endif %}
+      class="btn primary"
+      data-analytics="quote_request"
+      data-analytics-label="اطلب خدمة"
+      href="{% url 'public_preview:request' %}"
+      >اطلب خدمة
+      <svg
+        aria-hidden="true"
+        class="menu-icon"
+        focusable="false"
+        viewBox="0 0 24 24"
+      >
+        <path d="M19 12H5m6-6-6 6 6 6"></path></svg></a></div
+></dialog>
