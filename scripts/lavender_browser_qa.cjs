@@ -33,7 +33,7 @@ const routes = [
      return ['--color-white', '--radius-dialog', '--size-control', '--shadow-dialog', '--duration-ui'].map(name => style.getPropertyValue(name).trim());
     });
     assert.deepEqual(tokens, ['#fff', '20px', '48px', '0 24px 85px #100c3045', '0.2s'], route);
-    assert.equal(await page.locator('#site-menu').evaluate(el => getComputedStyle(el).borderTopLeftRadius), '20px', route);
+    assert.equal(await page.locator('#site-menu').evaluate(el => getComputedStyle(el).borderTopLeftRadius), width <= 700 ? '17px' : '20px', route);
     const hasAtmosphere = ['/', '/services/', '/ecommerce/', '/websites/', '/brand-content/', '/growth/', '/custom-systems/', '/tharaa/', '/about/', '/contact/', '/request/'].includes(route);
     assert.equal(await page.locator('.atmosphere').count(), Number(hasAtmosphere), route);
     if (hasAtmosphere) {
@@ -68,6 +68,8 @@ const routes = [
    assert.equal(await page.locator('[data-spot]').count(), 18);
    await page.locator('[data-spot]').first().click();
    await page.locator('#service-spotlight[open]').waitFor();
+   assert.equal(await page.locator('link[href*="spotlight-dialog.css"]').count(), 1);
+   assert.equal(await page.locator('#service-spotlight').evaluate(el => getComputedStyle(el).display), 'flex');
    assert.match(await page.locator('#spot-cta').getAttribute('href'), /\/request\/\?service=/);
    await page.locator('.spot-close').click();
    await page.locator('#service-spotlight[open]').waitFor({state:'hidden'});

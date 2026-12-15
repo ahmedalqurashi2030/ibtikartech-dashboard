@@ -80,6 +80,7 @@
   --radius-md: 14px;
   --radius-card: 18px;
   --radius-dialog: 20px;
+  --radius-dialog-mobile: 17px;
   --radius-panel: 24px;
   --radius-spotlight: 26px;
   --radius-pill: 999px;
@@ -517,7 +518,7 @@ body:has(.site-menu[open]) {
     width: calc(100% - 16px);
     max-height: calc(100dvh - 16px);
     padding: 17px;
-    border-radius: 17px;
+    border-radius: var(--radius-dialog-mobile);
   }
   .menu-head h2 {
     font-size: 1.375rem;

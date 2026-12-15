@@ -22,3 +22,5 @@ jobs:
           python scripts/verify_django_template_contract.py
           python scripts/verify_frontend_single_repo_ownership.py
           ! grep -n '<slug:' apps/services/urls.py
+      - name: Inventory retired assets and references
+        run: python scripts/audit_retired_public_assets.py
