@@ -417,59 +417,7 @@
         ></div
       ></div
     ></section
-  ><section class="section" id="faq"
-    ><div class="wrap faq-grid"
-      ><div
-        ><div class="eyebrow">قبل طلب الخدمة</div><h2>أسئلة تهم قرارك.</h2></div
-      ><div class="faq-list"
-        ><details
-          ><summary>هل أحتاج موقعًا كاملًا أم صفحة هبوط؟</summary
-          ><p
-            >موقع الشركة مناسب لحضور مستمر وعدة خدمات، بينما صفحة الهبوط مناسبة
-            لحملة محددة وإجراء واحد. وإذا احتجت حسابات أو صلاحيات أو عمليات
-            مخصصة، فقد تحتاج إلى منصة رقمية.</p
-          ></details
-        ><details
-          ><summary>هل يمكن تطوير موقعي الحالي؟</summary
-          ><p
-            >نبدأ بمراجعة الوضع الحالي والتقنيات المستخدمة، ثم نحدد ما يمكن
-            تحسينه وما يحتاج إلى إعادة بناء.</p
-          ></details
-        ><details
-          ><summary>هل أستطيع إدارة المحتوى بنفسي؟</summary
-          ><p
-            >نحدد ذلك في النطاق قبل التنفيذ. عند تضمين نظام إدارة محتوى، نتفق
-            على الصلاحيات وطريقة التسليم والتدريب إن لزم.</p
-          ></details
-        ><details
-          ><summary>كيف تتحدد التكلفة ومدة التنفيذ؟</summary
-          ><p
-            >يتحدد السعر والمدة وفق عدد الصفحات والوظائف والمحتوى والتكاملات.
-            نوضح النطاق والمخرجات قبل بدء العمل، دون سعر أو مدة موحدة لكل
-            المشاريع.</p
-          ></details
-        ></div
-      ></div
-    ></section
-  ><section class="final"
-    ><div class="wrap"
-      ><div class="cta"
-        ><div
-          ><h2>لنبدأ من الهدف الذي تريد تحقيقه.</h2
-          ><p
-            >أخبرنا بنشاطك، وما تريد أن ينجزه موقعك، وما لديك حاليًا. نساعدك في
-            تحديد نقطة البداية والنطاق المناسب.</p
-          ></div
-        ><a
-          class="btn white"
-          data-analytics="quote_request"
-          data-analytics-label="ناقش مشروعك ←"
-          href="{% url 'public_preview:request' %}?category=websites"
-          >ناقش مشروعك ←</a
-        ></div
-      ></div
-    ></section
-  ></main
+  >{% include "public_preview/lavender/components/category_faq.html" with faq=lavender_sections.faq only %}{% include "public_preview/lavender/components/category_cta.html" with cta=lavender_sections.cta category=page_key only %}</main
 >
 {% endblock %}
 

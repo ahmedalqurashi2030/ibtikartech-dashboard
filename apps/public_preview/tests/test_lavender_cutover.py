@@ -83,3 +83,57 @@ def test_shared_family_styles_load_only_on_matching_pages(client, route, shared)
         assert html.count(f"/lavender/css/{filename}") == int(filename == shared)
     if shared:
         assert html.index(f"/lavender/css/{shared}") < html.index("/lavender/css/pages/")
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("route", "page", "has_scope"),
+    [
+        ("ecommerce", "ecommerce", False),
+        ("websites", "websites", False),
+        ("brand-content", "brand-content", True),
+        ("growth", "growth", True),
+        ("custom-systems", "custom-systems", True),
+    ],
+)
+def test_shared_category_sections_render_once(client, route, page, has_scope):
+    response = client.get(reverse(f"public_preview:{route}"))
+    assert response.status_code == 200
+    html = response.content.decode()
+    templates = {template.name for template in response.templates}
+    prefix = "public_preview/lavender/components/"
+    assert prefix + "category_faq.html" in templates
+    assert prefix + "category_cta.html" in templates
+    assert html.count('id="faq"') == 1
+    assert f"?category={page}" in html
+    sections = response.context["lavender_sections"]
+    for item in sections["faq"]["items"]:
+        assert item["question"] in html
+        assert item["answer"] in html
+    if has_scope:
+        assert prefix + "category_scope.html" in templates
+        assert prefix + "category_process.html" in templates
+        assert html.count('id="scope"') == 1
+        assert html.count('id="process"') == 1
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "slug",
+    [
+        "store-launch",
+        "storefront-customization",
+        "store-redesign",
+        "product-page-optimization",
+        "ecommerce-growth",
+        "ecommerce-support",
+        "seo",
+    ],
+)
+def test_service_decision_nav_uses_shared_template(client, slug):
+    response = client.get(reverse(f"services:{slug}"))
+    assert response.status_code == 200
+    assert response.content.count(b'id="decision-center"') == 1
+    assert "public_preview/lavender/components/service_decision_nav.html" in {
+        template.name for template in response.templates
+    }

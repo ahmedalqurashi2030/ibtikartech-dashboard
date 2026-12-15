@@ -1,0 +1,11 @@
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="eyebrow">{{ process.eyebrow }}</div>
+    <h2>{{ process.title }}</h2>
+    <div class="process-list">
+      {% for item in process.items %}
+        <div><small>{{ item.number }}</small><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
