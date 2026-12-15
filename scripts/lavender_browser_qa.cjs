@@ -28,6 +28,12 @@ const routes = [
     assert.equal(await page.locator('main#main-content').count(), 1, route);
     assert.equal(await page.locator('html').getAttribute('dir'), 'rtl', route);
     assert.equal(await page.locator('link[rel=canonical]').count(), 1, route);
+    const tokens = await page.evaluate(() => {
+     const style = getComputedStyle(document.documentElement);
+     return ['--color-white', '--radius-dialog', '--size-control', '--shadow-dialog', '--duration-ui'].map(name => style.getPropertyValue(name).trim());
+    });
+    assert.deepEqual(tokens, ['#fff', '20px', '48px', '0 24px 85px #100c3045', '0.2s'], route);
+    assert.equal(await page.locator('#site-menu').evaluate(el => getComputedStyle(el).borderTopLeftRadius), '20px', route);
     const hasAtmosphere = ['/', '/services/', '/ecommerce/', '/websites/', '/brand-content/', '/growth/', '/custom-systems/', '/tharaa/', '/about/', '/contact/', '/request/'].includes(route);
     assert.equal(await page.locator('.atmosphere').count(), Number(hasAtmosphere), route);
     if (hasAtmosphere) {

@@ -137,3 +137,64 @@ def test_service_decision_nav_uses_shared_template(client, slug):
     assert "public_preview/lavender/components/service_decision_nav.html" in {
         template.name for template in response.templates
     }
+
+
+def test_shared_design_tokens_are_defined_and_consumed(settings):
+    css = Path(settings.BASE_DIR) / "static/public_preview/lavender/css"
+    global_source = (css / "global.css").read_text(encoding="utf-8")
+    shared_source = "\n".join(
+        (css / name).read_text(encoding="utf-8")
+        for name in (
+            "global.css",
+            "interior.css",
+            "service-family.css",
+            "inquiry-family.css",
+            "spotlight.css",
+            "inquiry.css",
+            "service-visuals.css",
+            "pages/service-detail.css",
+            "pages/editorial.css",
+            "pages/index.css",
+        )
+    )
+    for token in (
+        "--color-white",
+        "--color-surface",
+        "--color-focus",
+        "--color-dialog-border",
+        "--color-dialog-backdrop",
+        "--color-field-bg",
+        "--color-field-border",
+        "--color-hero-copy",
+        "--color-crumb",
+        "--color-accent-light",
+        "--type-control",
+        "--type-compact",
+        "--type-base",
+        "--radius-xs",
+        "--radius-button",
+        "--radius-control",
+        "--radius-sm",
+        "--radius-md",
+        "--radius-card",
+        "--radius-dialog",
+        "--radius-panel",
+        "--radius-spotlight",
+        "--radius-pill",
+        "--size-touch",
+        "--size-control",
+        "--container-max",
+        "--shadow-dialog",
+        "--shadow-form",
+        "--shadow-focus",
+        "--shadow-spotlight",
+        "--duration-fast",
+        "--duration-ui",
+        "--duration-dialog",
+        "--duration-spotlight",
+        "--duration-preview",
+        "--ease-enter",
+        "--ease-standard",
+    ):
+        assert f"{token}:" in global_source
+        assert f"var({token})" in shared_source

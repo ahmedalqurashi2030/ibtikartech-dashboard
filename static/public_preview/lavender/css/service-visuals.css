@@ -7,7 +7,7 @@
   width: 100%;
   max-width: 540px;
   margin: auto;
-  gap: 8px;
+  gap: var(--space-xs);
   direction: ltr;
   /* The hero image is visible immediately; motion remains on interaction. */
 }
@@ -17,7 +17,7 @@
   height: auto;
   aspect-ratio: 4/3;
   object-fit: contain;
-  border-radius: 24px;
+  border-radius: var(--radius-panel);
   filter: none;
   mask-image:
     linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
@@ -25,7 +25,7 @@
   mask-composite: intersect;
 }
 .hero-visual .hero-image-note {
-  font-size: 0.75rem;
+  font-size: var(--type-label);
   color: #e9e1fa;
   line-height: 1.5;
   text-align: center;
@@ -40,7 +40,7 @@
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   aspect-ratio: 4/3;
   background: #eeebf8;
 }
@@ -49,7 +49,7 @@
   height: 100%;
   object-fit: contain;
   display: block;
-  transition: transform 0.35s ease;
+  transition: transform var(--duration-preview) var(--ease-standard);
 }
 .spot-card .card-art,
 .spot-card .service-art {
@@ -59,7 +59,7 @@
   min-height: 0;
   padding: 0;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   background: #eeebf8;
 }
 .spot-card .service-image {
@@ -67,7 +67,7 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: transform 0.35s ease;
+  transition: transform var(--duration-preview) var(--ease-standard);
 }
 .service-row .row-thumb {
   position: relative;
@@ -75,7 +75,7 @@
   place-items: center;
   width: 84px;
   height: 64px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   background: #eeebf8;
 }
@@ -91,7 +91,7 @@
   height: auto;
   max-height: 340px;
   object-fit: contain;
-  border-radius: 20px;
+  border-radius: var(--radius-dialog);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .domain:hover .service-image,
@@ -104,7 +104,7 @@
     max-width: 350px;
   }
   .hero-visual .service-hero-image {
-    border-radius: 18px;
+    border-radius: var(--radius-card);
   }
   .service-row .row-thumb {
     width: 72px;

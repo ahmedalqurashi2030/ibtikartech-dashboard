@@ -8,10 +8,10 @@
   right: 8px;
   transform: translateY(-160%);
   z-index: 100;
-  background: white;
+  background: var(--color-white);
   color: var(--blue);
-  padding: 10px 16px;
-  border-radius: 8px;
+  padding: 10px var(--space-md);
+  border-radius: var(--radius-xs);
 }
 .skip:focus {
   transform: none;
@@ -64,16 +64,16 @@
   mask-image: radial-gradient(ellipse, #000, transparent 72%);
 }
 .services-hero {
-  color: white;
-  padding: 24px 0 112px;
+  color: var(--color-white);
+  padding: var(--space-lg) 0 112px;
   position: relative;
 }
 .crumb {
   display: flex;
   gap: 10px;
   align-items: center;
-  color: #d8cfef;
-  font-size: 0.8125rem;
+  color: var(--color-crumb);
+  font-size: var(--type-compact);
   margin-bottom: 36px;
 }
 .crumb a:hover {
@@ -92,7 +92,7 @@
 .hero-copy p {
   font-size: var(--type-body);
   line-height: 1.85;
-  color: #e8e2f7;
+  color: var(--color-hero-copy);
   max-width: 36rem;
   margin: 20px 0 25px;
 }
@@ -129,7 +129,7 @@
 
 /* Shared FAQ, footer and responsive atmosphere. */
 .footer a:not(.logo) {
-  min-height: 44px;
+  min-height: var(--size-touch);
   display: flex;
   align-items: center;
   width: fit-content;
@@ -138,10 +138,10 @@
   max-width: 30ch;
 }
 .footer a:hover {
-  color: #fff;
+  color: var(--color-white);
 }
 .final {
-  padding: 24px 0 72px;
+  padding: var(--space-lg) 0 72px;
 }
 .faq-grid {
   display: grid;
@@ -189,36 +189,36 @@
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: end;
-  gap: 24px;
+  gap: var(--space-lg);
   margin-bottom: 28px;
 }
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .value-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: var(--space-lg);
 }
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .value {
   border-top: 1px solid #d4c8ec;
   padding-top: 18px;
   display: grid;
-  gap: 8px;
+  gap: var(--space-xs);
 }
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .value h3 {
   font-size: 1.2rem;
 }
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .value p {
-  font-size: 0.9375rem;
+  font-size: var(--type-control);
   color: var(--muted);
   line-height: 1.75;
 }
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .text-action {
   color: var(--blue);
   font-weight: 600;
-  min-height: 44px;
+  min-height: var(--size-touch);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.9375rem;
+  gap: var(--space-xs);
+  font-size: var(--type-control);
 }
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .text-action:hover {
   text-decoration: underline;
@@ -236,7 +236,7 @@
 }
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .service-card p {
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: var(--type-control);
   line-height: 1.7;
 }
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .deliver-grid {
@@ -263,24 +263,24 @@
 }
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .deliver-list b {
   display: block;
-  font-size: 1rem;
+  font-size: var(--type-base);
 }
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .deliver-list p {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--type-small);
 }
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .scope-note {
   border-inline-start: 2px solid #9578e6;
-  padding: 12px 16px;
+  padding: var(--space-sm) var(--space-md);
   background: #ffffff65;
   margin-top: 20px;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--type-small);
 }
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .process-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--space-md);
   margin-top: 22px;
 }
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .process-list > div {
@@ -290,7 +290,7 @@
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .process-list small {
   color: var(--blue);
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: var(--type-small);
 }
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .process-list h3 {
   font-size: 1.125rem;
@@ -298,26 +298,26 @@
 }
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .process-list p {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--type-small);
 }
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .faq-list details {
   border-bottom: 1px solid #d8cee9;
-  padding: 12px 0;
+  padding: var(--space-sm) 0;
 }
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .faq-list summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-sm);
   list-style: none;
   cursor: pointer;
   font-weight: 600;
-  min-height: 44px;
+  min-height: var(--size-touch);
 }
 :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .faq-list p {
   color: var(--muted);
-  font-size: 0.9375rem;
-  padding-bottom: 8px;
+  font-size: var(--type-control);
+  padding-bottom: var(--space-xs);
 }
 @media (max-width: 700px) {
   :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .value-strip {
@@ -326,15 +326,15 @@
   }
   :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .value {
       grid-template-columns: 60px minmax(0, 1fr);
-      gap: 4px 12px;
-      padding-top: 12px;
+      gap: 4px var(--space-sm);
+      padding-top: var(--space-sm);
       align-items: center;
   }
   :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .value h3 {
       font-size: 1.125rem;
   }
   :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .value p {
-      font-size: 0.875rem;
+      font-size: var(--type-small);
   }
   :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .services-grid {
       display: grid;
@@ -344,7 +344,7 @@
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       gap: 14px;
-      padding: 2px 2px 12px;
+      padding: 2px 2px var(--space-sm);
       scrollbar-color: #b9a6e4 transparent;
   }
   :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .service-card {

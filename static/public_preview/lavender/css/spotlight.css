@@ -7,23 +7,23 @@
   font-weight: 600;
   text-align: start;
   cursor: pointer;
-  min-height: 44px;
+  min-height: var(--size-touch);
   padding: 0;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-xs);
 }
 .spot-trigger:hover {
-  color: #7026ac;
+  color: var(--brand-violet);
 }
 .spot-card {
   cursor: pointer;
 }
 .spot-card:hover .spot-trigger {
-  color: #7026ac;
+  color: var(--brand-violet);
 }
 .spot-card:focus-within {
-  outline: 2px solid #8768ea;
+  outline: 2px solid var(--color-focus);
   outline-offset: 4px;
 }
 @media (hover: hover) {
@@ -35,21 +35,21 @@
 .spotlight {
   padding: 0;
   border: 0;
-  border-radius: 26px;
+  border-radius: var(--radius-spotlight);
   width: min(900px, calc(100% - 40px));
   max-width: none;
   max-height: calc(100dvh - 40px);
   margin: auto;
   color: var(--ink);
-  background: #fff;
-  box-shadow: 0 30px 110px #17113355;
+  background: var(--color-white);
+  box-shadow: var(--shadow-spotlight);
   overflow: hidden;
   direction: rtl;
 }
 .spotlight[open] {
   display: flex;
   flex-direction: column;
-  animation: spot-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: spot-in var(--duration-spotlight) cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .spotlight::backdrop {
   background: #15112caa;
@@ -63,12 +63,12 @@ body:has(.spotlight[open]) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 24px;
+  padding: 14px var(--space-lg);
   border-bottom: 1px solid #ece6f5;
-  gap: 12px;
+  gap: var(--space-sm);
 }
 .spot-head span {
-  font-size: 0.875rem;
+  font-size: var(--type-small);
   color: #66577f;
   font-weight: 600;
 }
@@ -79,7 +79,7 @@ body:has(.spotlight[open]) {
   place-items: center;
   border: 1px solid #e4dcef;
   border-radius: 50%;
-  background: #fff;
+  background: var(--color-white);
   color: #38245e;
   font-size: 25px;
   line-height: 1;
@@ -99,7 +99,7 @@ body:has(.spotlight[open]) {
 }
 .spot-visual {
   min-width: 0;
-  border-radius: 20px;
+  border-radius: var(--radius-dialog);
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -115,17 +115,17 @@ body:has(.spotlight[open]) {
 .spot-info h2 {
   font-size: clamp(1.45rem, 1.2rem + 0.9vw, 2rem);
   line-height: 1.45;
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-xs);
   letter-spacing: normal;
 }
 .spot-info > p {
-  font-size: 1rem;
+  font-size: var(--type-base);
   line-height: 1.8;
   color: var(--muted);
 }
 .spot-info h3 {
   font-size: 0.9rem;
-  margin: 20px 0 8px;
+  margin: 20px 0 var(--space-xs);
   color: #4a326f;
 }
 .spot-items {
@@ -133,7 +133,7 @@ body:has(.spotlight[open]) {
   list-style: none;
   margin: 0;
   display: grid;
-  gap: 8px;
+  gap: var(--space-xs);
 }
 .spot-items li {
   display: flex;
@@ -144,26 +144,26 @@ body:has(.spotlight[open]) {
 }
 .spot-items li::before {
   content: "✓";
-  color: #5734c2;
+  color: var(--blue);
   font-weight: 700;
   flex: none;
 }
 .spot-more {
-  margin-top: 16px;
+  margin-top: var(--space-md);
   border-top: 1px solid #e7dfef;
-  padding-top: 8px;
+  padding-top: var(--space-xs);
 }
 .spot-more summary {
   cursor: pointer;
-  color: #5734c2;
+  color: var(--blue);
   font-weight: 600;
-  font-size: 0.875rem;
-  min-height: 44px;
+  font-size: var(--type-small);
+  min-height: var(--size-touch);
   display: flex;
   align-items: center;
   justify-content: space-between;
   list-style: none;
-  gap: 8px;
+  gap: var(--space-xs);
 }
 .spot-more summary::-webkit-details-marker {
   display: none;
@@ -176,30 +176,30 @@ body:has(.spotlight[open]) {
   content: "−";
 }
 .spot-more p {
-  font-size: 0.875rem;
+  font-size: var(--type-small);
   color: var(--muted);
   line-height: 1.8;
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-xs);
 }
 .spot-footer {
   flex: none;
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 14px 24px;
+  gap: var(--space-md);
+  padding: 14px var(--space-lg);
   border-top: 1px solid #ece6f5;
-  background: #fff;
+  background: var(--color-white);
 }
 .spot-footer a {
-  min-height: 48px;
+  min-height: var(--size-control);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  background: #5734c2;
-  color: #fff;
+  gap: var(--space-sm);
+  background: var(--blue);
+  color: var(--color-white);
   font-weight: 600;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 10px 20px;
   text-align: center;
   flex: 1;
@@ -209,32 +209,32 @@ body:has(.spotlight[open]) {
 }
 .spot-footer small {
   font-size: 0.78rem;
-  color: #625d77;
+  color: var(--muted);
   flex: 1;
   line-height: 1.6;
 }
 .spot-webcards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 24px;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
 }
 .spot-webcards article {
   border: 1px solid #e1d8ef;
   background: #fff9;
-  border-radius: 18px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   min-width: 0;
 }
 .spot-webcards .card-copy {
-  padding: 16px;
+  padding: var(--space-md);
 }
 .spot-webcards h3 {
   font-size: 1.1rem;
   line-height: 1.5;
 }
 .spot-webcards p {
-  font-size: 0.875rem;
+  font-size: var(--type-small);
   color: var(--muted);
   margin-top: 6px;
 }
@@ -257,22 +257,22 @@ body:has(.spotlight[open]) {
     width: 100%;
     max-height: 92dvh;
     margin: 0;
-    border-radius: 24px 24px 0 0;
+    border-radius: var(--radius-panel) var(--radius-panel) 0 0;
   }
   .spotlight[open] {
     animation-name: spot-sheet;
   }
   .spot-head {
-    padding: 12px 16px;
+    padding: var(--space-sm) var(--space-md);
   }
   .spot-body {
     display: block;
-    padding: 14px 16px 20px;
+    padding: 14px var(--space-md) 20px;
   }
   .spot-visual {
     position: relative;
     top: auto;
-    margin-bottom: 16px;
+    margin-bottom: var(--space-md);
     border-radius: 15px;
     background: transparent;
     aspect-ratio: auto;
@@ -302,7 +302,7 @@ body:has(.spotlight[open]) {
     grid-auto-columns: min(82%, 340px);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    padding: 4px 4px 12px;
+    padding: 4px 4px var(--space-sm);
     overscroll-behavior-inline: contain;
   }
   .spot-webcards article {

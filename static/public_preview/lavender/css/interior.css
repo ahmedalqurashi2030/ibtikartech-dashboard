@@ -1,12 +1,12 @@
 .eyebrow {
-  color: #c3b4fc;
+  color: var(--color-accent-light);
   display: flex;
   align-items: center;
   font-size: var(--type-label);
   letter-spacing: normal;
   font-weight: 600;
   margin-bottom: var(--space-sm);
-  gap: 8px;
+  gap: var(--space-xs);
   line-height: 1.6;
 }
 .eyebrow:before {
@@ -58,32 +58,32 @@ h3 {
 }
 .cta {
   background: var(--brand-gradient);
-  border-radius: 24px;
-  color: #fff;
+  border-radius: var(--radius-panel);
+  color: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: clamp(24px, 4.2vw, 52px);
-  gap: 24px;
+  gap: var(--space-lg);
 }
 .cta p {
   color: #f1e8ff;
   font-size: var(--type-body);
   line-height: 1.8;
-  margin-top: 12px;
+  margin-top: var(--space-sm);
 }
 .final {
   padding: 32px 0 clamp(72px, 9vw, 120px);
 }
 .footer {
-  color: #fff;
+  color: var(--color-white);
   position: relative;
-  padding: 48px 0 24px;
+  padding: 48px 0 var(--space-lg);
 }
 .footgrid {
   display: grid;
   grid-template-columns: 1.2fr 1fr 0.8fr;
-  gap: 32px;
+  gap: var(--space-xl);
 }
 .footer p,
 .footer a:not(.logo) {
@@ -94,7 +94,7 @@ h3 {
   margin-top: 6px;
 }
 .footer h3 {
-  font-size: 1rem;
+  font-size: var(--type-base);
   font-weight: 600;
   margin-bottom: 10px;
 }
@@ -106,7 +106,7 @@ h3 {
   color: #d6c9fa;
   opacity: 0.19;
   text-align: center;
-  margin-top: 24px;
+  margin-top: var(--space-lg);
   white-space: nowrap;
   overflow: hidden;
   user-select: none;
@@ -117,9 +117,9 @@ h3 {
   display: flex;
   justify-content: space-between;
   gap: 15px;
-  font-size: 0.8125rem;
-  margin-top: 24px;
-  padding-top: 16px;
+  font-size: var(--type-compact);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -139,7 +139,7 @@ h3 {
 
   .nav {
     min-height: 64px;
-    gap: 8px;
+    gap: var(--space-xs);
   }
 
   .logo {
@@ -161,9 +161,9 @@ h3 {
   }
   .nav .btn {
     margin-inline-start: auto;
-    font-size: 0.8125rem;
-    min-height: 44px;
-    padding: 8px 12px;
+    font-size: var(--type-compact);
+    min-height: var(--size-touch);
+    padding: var(--space-xs) var(--space-sm);
   }
 
   .cta {

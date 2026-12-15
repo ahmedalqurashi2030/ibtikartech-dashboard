@@ -8,10 +8,10 @@
   right: 8px;
   transform: translateY(-160%);
   z-index: 100;
-  background: #fff;
+  background: var(--color-white);
   color: var(--blue);
-  padding: 10px 16px;
-  border-radius: 8px;
+  padding: 10px var(--space-md);
+  border-radius: var(--radius-xs);
 }
 .skip:focus {
   transform: none;
@@ -66,12 +66,12 @@
 
 .form-panel {
   min-width: 0;
-  background: #fff;
+  background: var(--color-white);
   color: var(--ink);
   border: 1px solid #e5dff3;
-  border-radius: 24px;
+  border-radius: var(--radius-panel);
   padding: clamp(20px, 3vw, 34px);
-  box-shadow: 0 24px 75px #100c3026;
+  box-shadow: var(--shadow-form);
   scroll-margin-top: 16px;
 }
 .form-head h2 {
@@ -80,7 +80,7 @@
 }
 .form-head p {
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: var(--type-control);
   margin: 6px 0 20px;
 }
 fieldset {
@@ -92,21 +92,21 @@ fieldset {
 legend {
   padding: 0;
   font-weight: 600;
-  font-size: 0.9375rem;
-  margin-bottom: 8px;
+  font-size: var(--type-control);
+  margin-bottom: var(--space-xs);
 }
 
 .form-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 12px;
+  gap: 14px var(--space-sm);
 }
 .form-fields label {
   font-weight: 600;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 0.9375rem;
+  font-size: var(--type-control);
   min-width: 0;
 }
 .form-fields label:not(.full) {
@@ -132,16 +132,16 @@ legend {
   width: 100%;
   min-width: 0;
   padding: 11px 13px;
-  border: 1px solid #cfc7de;
-  border-radius: 10px;
-  background: #faf9fd;
+  border: 1px solid var(--color-field-border);
+  border-radius: var(--radius-control);
+  background: var(--color-field-bg);
   outline: none;
-  font-size: 1rem;
+  font-size: var(--type-base);
   line-height: 1.6;
 }
 .form-fields input,
 .form-fields select {
-  min-height: 48px;
+  min-height: var(--size-control);
 }
 .form-fields textarea,
 #draft-text {
@@ -153,11 +153,11 @@ legend {
 .form-fields textarea:focus,
 #draft-text:focus {
   border-color: var(--blue);
-  box-shadow: 0 0 0 3px #5734c225;
+  box-shadow: var(--shadow-focus);
 }
 .form-fields small {
-  color: #625d77;
-  font-size: 0.75rem;
+  color: var(--muted);
+  font-size: var(--type-label);
   font-weight: 400;
 }
 .phone-field {
@@ -178,7 +178,7 @@ legend {
 }
 .phone-control select {
   padding-inline: 6px;
-  font-size: 0.8125rem;
+  font-size: var(--type-compact);
   cursor: pointer;
 }
 .phone-control input {
@@ -187,7 +187,7 @@ legend {
 }
 .phone-field .field-error {
   color: #9a2851;
-  font-size: 0.8125rem;
+  font-size: var(--type-compact);
 }
 .form-note a {
   color: var(--blue);
@@ -204,9 +204,9 @@ legend {
   justify-content: space-between;
 }
 .form-note {
-  font-size: 0.8125rem;
+  font-size: var(--type-compact);
   line-height: 1.65;
-  color: #625d77;
+  color: var(--muted);
   margin-top: 10px;
 }
 
@@ -230,10 +230,10 @@ legend {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 16px 0;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
   font-weight: 600;
-  min-height: 48px;
+  min-height: var(--size-control);
 }
 
 .faq-list summary::-webkit-details-marker {
@@ -255,7 +255,7 @@ legend {
 .faq-list details p {
   padding-bottom: 18px;
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: var(--type-control);
   line-height: 1.8;
 }
 
@@ -269,27 +269,27 @@ legend {
   display: flex;
   gap: 10px;
   align-items: center;
-  color: #d8cfef;
-  font-size: 0.8125rem;
+  color: var(--color-crumb);
+  font-size: var(--type-compact);
   margin-bottom: 28px;
 }
 .crumb a:hover {
   text-decoration: underline;
 }
 .links a[aria-current="page"] {
-  color: #fff;
-  border-bottom: 2px solid #c3b4fc;
+  color: var(--color-white);
+  border-bottom: 2px solid var(--color-accent-light);
 }
 .footer a:hover {
-  color: white;
+  color: var(--color-white);
 }
 .footer a[aria-current="page"] {
-  color: white;
+  color: var(--color-white);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 .final {
-  padding: 24px 0 80px;
+  padding: var(--space-lg) 0 80px;
 }
 .review-dialog {
   margin: auto;
@@ -297,32 +297,32 @@ legend {
   max-width: none;
   max-height: calc(100dvh - 32px);
   overflow: auto;
-  border: 1px solid #e3dcf5;
-  border-radius: 20px;
-  padding: 24px;
-  background: #fff;
+  border: 1px solid var(--color-dialog-border);
+  border-radius: var(--radius-dialog);
+  padding: var(--space-lg);
+  background: var(--color-white);
   color: var(--ink);
-  box-shadow: 0 24px 85px #100c3045;
+  box-shadow: var(--shadow-dialog);
 }
 .review-dialog::backdrop {
-  background: #100d28a8;
+  background: var(--color-dialog-backdrop);
   backdrop-filter: blur(5px);
 }
 .review-dialog[open] {
-  animation: menu-in 0.24s ease-out;
+  animation: menu-in var(--duration-dialog) var(--ease-enter);
 }
 .review-head {
   display: flex;
   align-items: start;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-sm);
   margin-bottom: 15px;
 }
 .review-head h2 {
   font-size: 1.375rem;
 }
 .review-head p {
-  font-size: 0.875rem;
+  font-size: var(--type-small);
   color: var(--muted);
 }
 .review-close {
@@ -330,20 +330,20 @@ legend {
   height: 44px;
   flex: none;
   border: 1px solid var(--line);
-  background: #f5f3fc;
+  background: var(--color-surface);
   color: var(--ink);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   font-size: 1.5rem;
 }
 .review-dialog label {
-  font-size: 0.875rem;
+  font-size: var(--type-small);
   font-weight: 600;
   display: block;
   margin-bottom: 5px;
 }
 .review-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--space-xs);
   flex-wrap: wrap;
   margin-top: 14px;
 }
@@ -356,7 +356,7 @@ legend {
   border-color: #d8c9f0;
 }
 .review-dialog #copy-status {
-  font-size: 0.875rem;
+  font-size: var(--type-small);
   color: #4b2ab0;
   min-height: 1.5em;
 }
@@ -376,10 +376,10 @@ body:has(.review-dialog[open]) {
       gap: 18px;
   }
   .final {
-      padding: 12px 0 48px;
+      padding: var(--space-sm) 0 48px;
   }
   .footer {
-      padding-top: 32px;
+      padding-top: var(--space-xl);
   }
   .review-dialog {
       padding: 17px;
