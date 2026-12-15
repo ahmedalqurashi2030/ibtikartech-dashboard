@@ -50,6 +50,26 @@ const routes = [
    assert.match(await page.locator('#spot-cta').getAttribute('href'), /\/request\/\?service=/);
    await page.locator('.spot-close').click();
    await page.locator('#service-spotlight[open]').waitFor({state:'hidden'});
+   // The same vertical interaction is used by the three similar service labs.
+   for (const [route, selector] of [
+    ['/brand-content/', '[data-brand]'],
+    ['/growth/', '[data-growth]'],
+    ['/custom-systems/', '[data-scenario]']
+   ]) {
+    await page.goto(base + route);
+    const choices = page.locator(selector);
+    assert.ok(await choices.count() >= 3);
+    await choices.first().click();
+    await choices.first().press('ArrowDown');
+    assert.equal(await choices.nth(1).getAttribute('aria-pressed'), 'true');
+    await choices.nth(1).press('End');
+    assert.equal(await choices.last().getAttribute('aria-pressed'), 'true');
+    await choices.last().press('Home');
+    assert.equal(await choices.first().getAttribute('aria-pressed'), 'true');
+    await choices.first().press('ArrowUp');
+    assert.equal(await choices.last().getAttribute('aria-pressed'), 'true');
+    assert.equal(await choices.last().evaluate(el => el === document.activeElement), true);
+   }
    await page.goto(base + '/knowledge/');
    const before = await page.locator('[data-article-card]:visible').count();
    await page.locator('[data-article-filter="commerce"]').click();

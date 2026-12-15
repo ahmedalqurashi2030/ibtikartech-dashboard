@@ -59,3 +59,27 @@ def test_lavender_inquiry_runtime_has_no_mock_storage(settings):
     assert "credentials: 'same-origin'" in source
     assert "ibtikar:focus-field" in source
     assert "if (submitting) return;" in source
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("route", "shared"),
+    [
+        ("services:index", "service-family.css"),
+        ("public_preview:ecommerce", "service-family.css"),
+        ("public_preview:websites", "service-family.css"),
+        ("public_preview:brand-content", "service-family.css"),
+        ("public_preview:growth", "service-family.css"),
+        ("public_preview:custom-systems", "service-family.css"),
+        ("public_preview:contact", "inquiry-family.css"),
+        ("public_preview:request", "inquiry-family.css"),
+        ("public_preview:home", None),
+        ("public_preview:tharaa", None),
+    ],
+)
+def test_shared_family_styles_load_only_on_matching_pages(client, route, shared):
+    html = client.get(reverse(route)).content.decode()
+    for filename in ("service-family.css", "inquiry-family.css"):
+        assert html.count(f"/lavender/css/{filename}") == int(filename == shared)
+    if shared:
+        assert html.index(f"/lavender/css/{shared}") < html.index("/lavender/css/pages/")

@@ -36,6 +36,11 @@
   {% if page_key != 'index' %}
     <link rel="stylesheet" href="{% static 'public_preview/lavender/css/interior.css' %}">
   {% endif %}
+  {% if page_key == 'services' or page_key == 'ecommerce' or page_key == 'websites' or page_key == 'brand-content' or page_key == 'growth' or page_key == 'custom-systems' %}
+    <link rel="stylesheet" href="{% static 'public_preview/lavender/css/service-family.css' %}">
+  {% elif page_key == 'contact' or page_key == 'request' %}
+    <link rel="stylesheet" href="{% static 'public_preview/lavender/css/inquiry-family.css' %}">
+  {% endif %}
   {% block styles %}{% endblock %}
   {% block head_extra %}{% endblock %}
   {% if page_key == 'contact' or page_key == 'request' %}
