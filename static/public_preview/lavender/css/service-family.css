@@ -128,3 +128,276 @@ body[data-page="growth"],
 body[data-page="custom-systems"] {
   --service-hero-midpoint: max(300px, calc(var(--hero-height, 520px) - 85px));
 }
+
+/* Shared FAQ, footer and responsive atmosphere. */
+.footer a:not(.logo) {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+
+}
+.footer p {
+  max-width: 30ch;
+
+}
+.footer a:hover {
+  color: #fff;
+
+}
+.final {
+  padding: 24px 0 72px;
+
+}
+.faq-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(24px, 5vw, 64px);
+
+}
+.faq-list summary::-webkit-details-marker {
+  display: none;
+
+}
+.faq-list summary:after {
+  content: "+";
+  color: var(--blue);
+  font-size: 1.3rem;
+
+}
+.faq-list details[open] summary:after {
+  content: "−";
+
+}
+.faq-list summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+
+}
+@media (max-width: 700px) {
+  .hero-copy p {
+      margin: 14px 0 20px;
+    
+  }
+  .wave {
+      width: 100%;
+      opacity: 0.27;
+      mask-image: linear-gradient(
+        180deg,
+        transparent 15%,
+        #000 50%,
+        transparent 100%
+      );
+      mask-composite: add;
+    
+  }
+  .fold {
+      width: 75vw;
+      left: -60px;
+    
+  }
+}
+
+/* Repeated components in the three matching service labs. */
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 28px;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .value-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .value {
+  border-top: 1px solid #d4c8ec;
+  padding-top: 18px;
+  display: grid;
+  gap: 8px;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .value h3 {
+  font-size: 1.2rem;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .value p {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  line-height: 1.75;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .text-action {
+  color: var(--blue);
+  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .text-action:hover {
+  text-decoration: underline;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .service-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .service-card p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .deliver-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(24px, 5vw, 64px);
+  align-items: start;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .deliver-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .deliver-list li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid #d8cee9;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .deliver-list li > span {
+  color: var(--blue);
+  font-weight: 700;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .deliver-list b {
+  display: block;
+  font-size: 1rem;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .deliver-list p {
+  color: var(--muted);
+  font-size: 0.875rem;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .scope-note {
+  border-inline-start: 2px solid #9578e6;
+  padding: 12px 16px;
+  background: #ffffff65;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.875rem;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .process-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .process-list > div {
+  border-top: 1px solid #cbbceb;
+  padding: 14px 0;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .process-list small {
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 0.875rem;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .process-list h3 {
+  font-size: 1.125rem;
+  margin: 6px 0;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .process-list p {
+  color: var(--muted);
+  font-size: 0.875rem;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .faq-list details {
+  border-bottom: 1px solid #d8cee9;
+  padding: 12px 0;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .faq-list summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+
+}
+:where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .faq-list p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  padding-bottom: 8px;
+
+}
+@media (max-width: 700px) {
+  :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .value-strip {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    
+  }
+  :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .value {
+      grid-template-columns: 60px minmax(0, 1fr);
+      gap: 4px 12px;
+      padding-top: 12px;
+      align-items: center;
+    
+  }
+  :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .value h3 {
+      font-size: 1.125rem;
+    
+  }
+  :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .value p {
+      font-size: 0.875rem;
+    
+  }
+  :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .services-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 78%;
+      grid-template-columns: none;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 14px;
+      padding: 2px 2px 12px;
+      scrollbar-color: #b9a6e4 transparent;
+    
+  }
+  :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .service-card {
+      scroll-snap-align: start;
+    
+  }
+  :where(body[data-page="brand-content"], body[data-page="growth"], body[data-page="custom-systems"]) .process-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    
+  }
+}

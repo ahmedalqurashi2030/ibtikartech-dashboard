@@ -1,106 +1,10 @@
-.links a[aria-current="page"] {
-  color: #fff;
-  border-bottom: 2px solid #c3b4fc;
-}
-.footer a:hover {
-  color: white;
-}
-.footer a[aria-current="page"] {
-  color: white;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.final {
-  padding: 24px 0 80px;
-}
-.review-dialog {
-  margin: auto;
-  width: min(580px, calc(100% - 28px));
-  max-width: none;
-  max-height: calc(100dvh - 32px);
-  overflow: auto;
-  border: 1px solid #e3dcf5;
-  border-radius: 20px;
-  padding: 24px;
-  background: #fff;
-  color: var(--ink);
-  box-shadow: 0 24px 85px #100c3045;
-}
-.review-dialog::backdrop {
-  background: #100d28a8;
-  backdrop-filter: blur(5px);
-}
-.review-dialog[open] {
-  animation: menu-in 0.24s ease-out;
-}
-.review-head {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 15px;
-}
-.review-head h2 {
-  font-size: 1.375rem;
-}
-.review-head p {
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-.review-close {
-  width: 44px;
-  height: 44px;
-  flex: none;
-  border: 1px solid var(--line);
-  background: #f5f3fc;
-  color: var(--ink);
-  border-radius: 10px;
-  font-size: 1.5rem;
-}
-.review-dialog label {
-  font-size: 0.875rem;
-  font-weight: 600;
-  display: block;
-  margin-bottom: 5px;
-}
-.review-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 14px;
-}
-.review-actions > * {
-  flex: 1;
-}
-.copy-btn {
-  background: #f0eafb;
-  color: #4b2ab0;
-  border-color: #d8c9f0;
-}
-.review-dialog #copy-status {
-  font-size: 0.875rem;
-  color: #4b2ab0;
-  min-height: 1.5em;
-}
-body:has(.review-dialog[open]) {
-  overflow: hidden;
-}
+
 
 .request-hero {
   color: #fff;
   padding: 24px 0 70px;
 }
-.crumb {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  color: #d8cfef;
-  font-size: 0.8125rem;
-  margin-bottom: 28px;
-}
-.crumb a:hover {
-  text-decoration: underline;
-}
+
 .request-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -343,9 +247,7 @@ body:has(.review-dialog[open]) {
     gap: 24px;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   }
-  .form-fields {
-    grid-template-columns: 1fr;
-  }
+
   .section-head {
     align-items: start;
     flex-direction: column;
@@ -360,9 +262,7 @@ body:has(.review-dialog[open]) {
   .request-hero {
     padding: 16px 0 42px;
   }
-  .crumb {
-    margin-bottom: 18px;
-  }
+
   .request-grid,
   .faq-grid {
     grid-template-columns: 1fr;
@@ -405,18 +305,7 @@ body:has(.review-dialog[open]) {
   .after-request {
     padding-top: 50px;
   }
-  .faq-grid {
-    gap: 18px;
-  }
-  .final {
-    padding: 12px 0 48px;
-  }
-  .footer {
-    padding-top: 32px;
-  }
-  .review-dialog {
-    padding: 17px;
-  }
+
 }
 @media (max-width: 360px) {
   .form-panel {

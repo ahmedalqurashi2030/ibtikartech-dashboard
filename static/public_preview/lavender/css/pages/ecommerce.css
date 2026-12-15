@@ -387,11 +387,7 @@
 .scope-note p + p {
   margin-top: 14px;
 }
-.faq-grid {
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: clamp(24px, 5vw, 64px);
-}
+
 .faq-list details {
   border-bottom: 1px solid #d8cee9;
   padding: 14px 0;
@@ -406,45 +402,18 @@
   font-weight: 600;
   min-height: 44px;
 }
-.faq-list summary::-webkit-details-marker {
-  display: none;
-}
-.faq-list summary:after {
-  content: "+";
-  color: var(--blue);
-  font-size: 1.3rem;
-}
-.faq-list details[open] summary:after {
-  content: "−";
-}
+
 .faq-list p {
   color: var(--muted);
   font-size: 0.9375rem;
   line-height: 1.8;
   padding: 0 0 8px;
 }
-.faq-list summary:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 4px;
-}
-.final {
-  padding: 24px 0 72px;
-}
+
 .footer {
   background: transparent;
 }
-.footer a:not(.logo) {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  width: fit-content;
-}
-.footer p {
-  max-width: 30ch;
-}
-.footer a:hover {
-  color: #fff;
-}
+
 @media (max-width: 980px) {
   .service-rail {
     grid-auto-columns: calc((100% - 16px) / 2);
@@ -466,24 +435,7 @@
     grid-template-columns: 1fr;
     gap: 12px;
   }
-  .hero-copy p {
-    margin: 14px 0 20px;
-  }
-  .wave {
-    width: 100%;
-    opacity: 0.27;
-    mask-image: linear-gradient(
-      180deg,
-      transparent 15%,
-      #000 50%,
-      transparent 100%
-    );
-    mask-composite: add;
-  }
-  .fold {
-    width: 75vw;
-    left: -60px;
-  }
+
   .section-head {
     display: block;
     margin-bottom: 18px;
