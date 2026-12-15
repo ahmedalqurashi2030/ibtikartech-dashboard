@@ -9,7 +9,7 @@
   margin: auto;
   gap: 8px;
   direction: ltr;
-  animation: reveal 0.6s ease-out both;
+  /* The hero image is visible immediately; motion remains on interaction. */
 }
 .hero-visual .service-hero-image {
   display: block;

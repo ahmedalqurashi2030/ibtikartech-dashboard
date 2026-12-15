@@ -5,6 +5,7 @@
 {% block hero_fade %}0{% endblock %}
 {% block preload %}
 <link rel="preload" as="image" fetchpriority="high"
+      href="{% static 'public_preview/lavender/visuals/home-loop-440.webp' %}"
       imagesrcset="{% static 'public_preview/lavender/visuals/home-loop-440.webp' %} 440w, {% static 'public_preview/lavender/visuals/home-loop-880.webp' %} 880w"
       imagesizes="(max-width: 700px) calc(100vw - 40px), 45vw">
 {% endblock %}

@@ -1,9 +1,10 @@
 {% load static %}
 <div class="atmosphere" aria-hidden="true">
   <img class="wave" alt=""
-       src="{% static 'public_preview/lavender/visuals/img-804fd62dd456bd47.webp' %}"
-       srcset="{% static 'public_preview/lavender/visuals/img-804fd62dd456bd47-960.webp' %} 960w, {% static 'public_preview/lavender/visuals/img-804fd62dd456bd47.webp' %} 1400w"
-       sizes="(max-width: 720px) 75vw, 900px" width="1400" height="600" fetchpriority="low">
+       src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+       data-atmosphere-src="{% static 'public_preview/lavender/visuals/img-804fd62dd456bd47.webp' %}"
+       data-atmosphere-srcset="{% static 'public_preview/lavender/visuals/img-804fd62dd456bd47-960.webp' %} 960w, {% static 'public_preview/lavender/visuals/img-804fd62dd456bd47.webp' %} 1400w"
+       sizes="(max-width: 720px) 75vw, 900px" width="1400" height="600" fetchpriority="low" decoding="async">
   {% if page_key == "index" %}<div class="hero-haze"></div>{% endif %}
   <img class="fold" alt="" src="{% static 'public_preview/lavender/visuals/img-6395ca5fd0e65037.webp' %}"
        width="650" height="624" loading="lazy" decoding="async">

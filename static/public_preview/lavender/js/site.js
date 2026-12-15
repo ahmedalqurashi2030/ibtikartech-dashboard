@@ -104,3 +104,23 @@ observer.observe(main);
 if (hero) observer.observe(hero);
 updateLayout();
 window.IBTIKAR_ANALYTICS?.init();
+
+/* Decorative atmosphere is not critical content: let the visible hero and
+   fonts complete first, then restore the same full-quality background. */
+function loadAtmosphere() {
+  for (const image of document.querySelectorAll("[data-atmosphere-src]")) {
+    image.srcset = image.dataset.atmosphereSrcset || "";
+    image.src = image.dataset.atmosphereSrc;
+    delete image.dataset.atmosphereSrcset;
+    delete image.dataset.atmosphereSrc;
+  }
+}
+function afterCriticalLoad() {
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(loadAtmosphere, { timeout: 1000 });
+  } else {
+    requestAnimationFrame(loadAtmosphere);
+  }
+}
+if (document.readyState === "complete") afterCriticalLoad();
+else window.addEventListener("load", afterCriticalLoad, { once: true });

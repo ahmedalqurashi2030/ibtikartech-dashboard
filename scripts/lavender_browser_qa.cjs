@@ -30,6 +30,10 @@ const routes = [
     assert.equal(await page.locator('link[rel=canonical]').count(), 1, route);
    }
    await page.goto(base + '/');
+   await page.waitForFunction(() => {
+    const wave = document.querySelector('.atmosphere .wave');
+    return wave.currentSrc.includes('img-804fd62dd456bd47') && wave.complete && wave.naturalWidth > 1;
+   });
    assert.equal(await page.locator('#cap img[data-src]').count(), 4);
    await page.locator('#cap [data-tab="web"]').click();
    assert.equal(await page.locator('#cap [data-art="web"]').getAttribute('data-src'), null);
