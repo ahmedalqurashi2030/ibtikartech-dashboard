@@ -1,27 +1,14 @@
-{% extends "public_preview/lavender/base.html" %}
+{% extends "public_preview/lavender/families/article_detail.html" %}
 {% load static %}
 {% block title %}تكلفة تصميم موقع شركة في السعودية: ما الذي يحدد النطاق؟ | ابتكار تك{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/editorial.css' %}">{% endblock %}
 {% block head_extra %}
 <meta property="og:type" content="article">
 <meta property="og:title" content="تكلفة تصميم موقع شركة في السعودية: ما الذي يحدد النطاق؟">
 <meta property="article:published_time" content="2026-09-18">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"تكلفة تصميم موقع شركة في السعودية: ما الذي يحدد النطاق؟","datePublished":"2026-09-18","dateModified":"2026-09-18","inLanguage":"ar-SA","author":{"@type":"Organization","name":"فريق ابتكار تك","url":"https://ibtikartech.co/about/"},"publisher":{"@type":"Organization","@id":"https://ibtikartech.co/#organization","name":"ابتكار تك","url":"https://ibtikartech.co/"},"isPartOf":{"@id":"https://ibtikartech.co/#website"},"mainEntityOfPage":"https://ibtikartech.co{% url 'public_preview:article-website-cost-saudi' %}"}</script>
 {% endblock %}
-{% block body %}
-<main id="main-content" class="editorial-page editorial-article">
-<article>
-<header class="article-hero"><div class="wrap"><div class="article-header">
-<nav class="breadcrumbs" aria-label="مسار التنقل"><a href="{% url 'public_preview:home' %}">الرئيسية</a><span>←</span><a href="{% url 'public_preview:knowledge' %}">المعرفة</a><span>←</span><span aria-current="page">تكلفة موقع شركة</span></nav>
-<span class="article-topic">المواقع الإلكترونية</span>
-<h1>تكلفة تصميم موقع شركة في السعودية: <span>افهم النطاق قبل مقارنة السعر.</span></h1>
-<p class="article-deck">عدد الصفحات وحده لا يحدد تكلفة الموقع. الرسالة، بنية المحتوى، اللغات، إدارة المحتوى، التكاملات، الأداء، القياس، ومستوى التصميم عوامل تغيّر العمل المطلوب فعليًا.</p>
-<div class="article-meta"><span>دليل قرار</span><span><time datetime="2026-09-18">18 سبتمبر 2026</time></span><span>فريق ابتكار تك</span></div>
-</div><div class="article-cover" aria-hidden="true"><strong>05</strong></div></div></header>
-
-<section class="article-content-section"><div class="wrap article-layout">
-<aside class="article-aside"><div class="article-toc"><strong>في هذا المقال</strong><nav><a href="#goal">نوع الموقع</a><a href="#drivers">عوامل التكلفة</a><a href="#bilingual">العربية واللغات</a><a href="#brief">طلب العرض</a></nav></div></aside>
-<div class="article-body">
+{% block article_toc %}<nav><a href="#goal">نوع الموقع</a><a href="#drivers">عوامل التكلفة</a><a href="#bilingual">العربية واللغات</a><a href="#brief">طلب العرض</a></nav>{% endblock %}
+{% block article_content %}
 <p>موقع الشركة ليس مجرد مجموعة صفحات. هو نظام محتوى وثقة وتحويل يجب أن يشرح من أنتم، ماذا تقدمون، لمن، ولماذا يختاركم العميل، ثم يقوده إلى خطوة واضحة.</p>
 
 <h2 id="goal">نوع الموقع يسبق عدد الصفحات</h2>
@@ -57,8 +44,4 @@
 
 <div class="article-end"><h2>العرض الجيد يشرح لماذا هذا النطاق</h2><p>بدل البحث عن رقم معزول، اطلب نطاقًا يوضح المخرجات، مسؤولية المحتوى، عدد القوالب والمكونات، التكاملات، الاختبار، والتسليم. عندها تصبح المقارنة بين العروض عادلة.</p>
 <a class="btn primary" href="{% url 'public_preview:websites' %}">استكشف تصميم وتطوير مواقع الشركات</a></div>
-</div></div></section>
-</article>
-</main>
 {% endblock %}
-{% block extras %}<script type="module" src="{% static 'public_preview/lavender/js/editorial.js' %}"></script>{% endblock %}

@@ -98,6 +98,13 @@ const routes = [
    const before = await page.locator('[data-article-card]:visible').count();
    await page.locator('[data-article-filter="commerce"]').click();
    assert.ok(await page.locator('[data-article-card]:visible').count() < before);
+   await page.locator('[data-article-search]').fill('zz-no-article-match-zz');
+   assert.equal(await page.locator('[data-article-card]:visible').count(), 0);
+   assert.ok(await page.locator('[data-article-empty]').isVisible());
+   await page.locator('[data-article-reset]').click();
+   assert.equal(await page.locator('[data-article-card]:visible').count(), before);
+   assert.equal(await page.locator('.featured-article').count(), 0);
+   assert.ok(await page.locator('.editorial-art').isVisible());
    await page.goto(base + '/services/product-page-optimization/');
    await page.locator('[data-service-decision-tab="scope"]').click();
    await page.locator('[data-service-decision-panel="scope"]').waitFor();
