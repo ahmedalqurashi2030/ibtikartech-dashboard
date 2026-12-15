@@ -28,6 +28,21 @@ const routes = [
     assert.equal(await page.locator('main#main-content').count(), 1, route);
     assert.equal(await page.locator('html').getAttribute('dir'), 'rtl', route);
     assert.equal(await page.locator('link[rel=canonical]').count(), 1, route);
+    const hasAtmosphere = ['/', '/services/', '/ecommerce/', '/websites/', '/brand-content/', '/growth/', '/custom-systems/', '/tharaa/', '/about/', '/contact/', '/request/'].includes(route);
+    assert.equal(await page.locator('.atmosphere').count(), Number(hasAtmosphere), route);
+    if (hasAtmosphere) {
+     await page.waitForFunction(() => {
+      const image = document.querySelector('.atmosphere .wave');
+      return image.complete && image.naturalWidth > 1;
+     });
+    }
+    if (['/websites/', '/brand-content/', '/growth/', '/custom-systems/'].includes(route)) {
+     await page.waitForFunction(() => {
+      const experience = document.querySelector('.experience');
+      const height = experience.style.getPropertyValue('--hero-height');
+      return height && getComputedStyle(experience).getPropertyValue('--service-hero-midpoint').includes(height);
+     });
+    }
    }
    await page.goto(base + '/');
    await page.waitForFunction(() => {

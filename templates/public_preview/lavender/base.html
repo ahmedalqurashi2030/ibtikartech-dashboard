@@ -32,6 +32,11 @@
   {% include "public_preview/components/breadcrumb_structured_data.html" %}
   <link rel="preload" href="{% static 'public_preview/lavender/fonts/plex-bold.woff2' %}" as="font" type="font/woff2" crossorigin>
   {% block preload %}{% endblock %}
+  {% if page_key == 'index' or page_key == 'services' or page_key == 'ecommerce' or page_key == 'websites' or page_key == 'brand-content' or page_key == 'growth' or page_key == 'custom-systems' or page_key == 'tharaa' or page_key == 'about' or page_key == 'contact' or page_key == 'request' %}
+    <link rel="preload" as="image" media="(max-width: 720px)"
+          imagesrcset="{% static 'public_preview/lavender/visuals/img-804fd62dd456bd47-960.webp' %} 960w, {% static 'public_preview/lavender/visuals/img-804fd62dd456bd47.webp' %} 1400w"
+          imagesizes="75vw" fetchpriority="high">
+  {% endif %}
   <link rel="stylesheet" href="{% static 'public_preview/lavender/css/global.css' %}">
   {% if page_key != 'index' %}
     <link rel="stylesheet" href="{% static 'public_preview/lavender/css/interior.css' %}">
@@ -53,7 +58,9 @@
   {% include "public_preview/lavender/components/header.html" %}
   {% include "public_preview/lavender/components/menu.html" %}
   <div class="experience">
-    {% include "public_preview/lavender/components/atmosphere.html" %}
+    {% if page_key == 'index' or page_key == 'services' or page_key == 'ecommerce' or page_key == 'websites' or page_key == 'brand-content' or page_key == 'growth' or page_key == 'custom-systems' or page_key == 'tharaa' or page_key == 'about' or page_key == 'contact' or page_key == 'request' %}
+      {% include "public_preview/lavender/components/atmosphere.html" %}
+    {% endif %}
     {% block body %}{% endblock %}
     {% include "public_preview/lavender/components/footer.html" %}
   </div>
