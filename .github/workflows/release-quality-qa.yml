@@ -82,7 +82,6 @@ jobs:
         run: node scripts/release_accessibility_qa.cjs
 
       - name: Capture and validate active Lavender at desktop and mobile sizes
-        if: success() || failure()
         env:
           BASE_URL: http://127.0.0.1:8000
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}

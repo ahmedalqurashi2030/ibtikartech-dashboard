@@ -29,7 +29,7 @@ def main():
     for name in ("scripts/import_frontend_preview.py", ".github/workflows/frontend-preview-import.yml",
                  ".github/workflows/frontend-refinement-import-qa.yml", "scripts/verify_public_section_preservation.py"):
         assert not (ROOT / name).exists(), name
-    for name in ("assets/css", "assets/js", "foundation", "dashboard"):
+    for name in ("assets", "foundation", "dashboard"):
         assert not (ROOT / "static/public_preview" / name).exists(), name
     views = (ROOT / "apps/public_preview/views.py").read_text(encoding="utf-8")
     assert "public_preview/pages/" not in views

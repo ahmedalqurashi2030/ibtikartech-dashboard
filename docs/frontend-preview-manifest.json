@@ -48,5 +48,6 @@
   "additional_nonindexable_pages": [
     "request.html"
   ],
-  "retired_visual_shell": true
+  "retired_visual_shell": true,
+  "retired_static_assets": true
 }

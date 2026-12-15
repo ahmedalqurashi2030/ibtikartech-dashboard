@@ -20,6 +20,7 @@ const routes = [
    page.on('pageerror', error => errors.push(error.message));
    page.on('response', response => {
     if (response.url().startsWith(base + '/static/') && response.status() >= 400) errors.push(response.url());
+    if (response.url().includes('/static/public_preview/assets/')) errors.push('Retired asset requested: ' + response.url());
    });
    for (const route of routes) {
     const response = await page.goto(base + route, {waitUntil: 'load'});
