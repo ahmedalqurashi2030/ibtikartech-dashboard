@@ -1,0 +1,10 @@
+{% load static %}
+<article class="article-card" data-article-card data-category="{{ item.category }}">
+  <a class="article-image" href="{% url item.route %}" tabindex="-1" aria-hidden="true"><img src="{% static item.thumb %}" alt="" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" decoding="async"></a>
+  <div class="article-card__body">
+    <div class="article-meta"><span class="article-topic">{{ item.category_label }}</span><span>{{ item.reading }}</span></div>
+    <h3><a href="{% url item.route %}">{{ item.title }}</a></h3>
+    <p>{{ item.excerpt }}</p>
+    <a class="article-link" href="{% url item.route %}" tabindex="-1" aria-hidden="true">اقرأ المقال <span aria-hidden="true">←</span></a>
+  </div>
+</article>

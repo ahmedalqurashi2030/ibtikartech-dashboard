@@ -14,7 +14,8 @@ def test_lavender_registry_and_templates_cover_public_manifest(settings):
     assert {file.stem for file in directory.glob("*.html")} == expected
     for page in directory.glob("*.html"):
         source = page.read_text(encoding="utf-8")
-        assert source.startswith('{% extends "public_preview/lavender/base.html" %}')
+        parent = "families/article_detail.html" if page.stem.startswith("article-") else "base.html"
+        assert source.startswith('{% extends "public_preview/lavender/' + parent + '" %}')
         assert "/assets/css/" not in source
         assert "/foundation/" not in source
         assert "/dashboard/" not in source
