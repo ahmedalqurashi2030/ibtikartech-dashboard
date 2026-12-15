@@ -21,7 +21,9 @@ def service_title(slug):
     return _SERVICE_TITLES.get(slug, "")
 
 
-_ARTICLES = json.loads(Path(__file__).with_name("lavender_articles.json").read_text(encoding="utf-8"))
+_ARTICLES = json.loads(
+    Path(__file__).with_name("lavender_articles.json").read_text(encoding="utf-8")
+)
 _ARTICLE_BY_KEY = {article["key"]: article for article in _ARTICLES}
 _ARTICLE_CATEGORIES = (
     ("commerce", "التجارة الإلكترونية"),

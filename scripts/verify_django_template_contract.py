@@ -27,8 +27,21 @@ def verify() -> None:
         source = path.read_text(encoding="utf-8")
         combined += source
         if path.parent == ACTIVE / "pages":
-            assert source.startswith('{% extends "public_preview/lavender/base.html" %}'), path
-            assert source.count('id="main-content"') == 1, path
+            if path.stem.startswith("article-"):
+                family = ACTIVE / "families/article_detail.html"
+                family_source = family.read_text(encoding="utf-8")
+                assert source.startswith(
+                    '{% extends "public_preview/lavender/families/article_detail.html" %}'
+                ), path
+                assert family_source.startswith(
+                    '{% extends "public_preview/lavender/base.html" %}'
+                ), family
+                assert family_source.count('id="main-content"') == 1, family
+                assert 'id="main-content"' not in source, path
+                assert "{% block article_content %}" in source, path
+            else:
+                assert source.startswith('{% extends "public_preview/lavender/base.html" %}'), path
+                assert source.count('id="main-content"') == 1, path
         for marker in ("public_preview/assets/css/", "public_preview/assets/js/", "public_preview/dashboard/", "public_preview/foundation/", "ibtikar-tech-frontend-rc.dev-sakhr.chatgpt.site"):
             assert marker not in source, (path, marker)
         for target in re.findall(r"""\{%\s*(?:include|extends)\s+["']([^"']+)["']""", source):

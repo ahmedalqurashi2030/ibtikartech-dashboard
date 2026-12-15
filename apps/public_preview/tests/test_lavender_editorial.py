@@ -59,6 +59,7 @@ def test_article_catalog_uses_approved_hero_and_single_card_component(client):
         detail = client.get(reverse(item["route"]))
         assert detail.status_code == 200
         assert detail.context["article"]["key"] == item["key"]
-        assert "public_preview/lavender/families/article_detail.html" in {template.name for template in detail.templates}
+        template_names = {template.name for template in detail.templates}
+        assert "public_preview/lavender/families/article_detail.html" in template_names
         assert len(detail.context["related_articles"]) == 2
         assert b'class="article-cover"' in detail.content
