@@ -51,6 +51,8 @@ def test_article_catalog_uses_approved_hero_and_single_card_component(client):
     assert len(articles) == 6
     assert html.count("data-article-card") == len(articles)
     assert "editorial-art" in html and "data-article-search" in html
+    assert \'class="article-tools" inert\' in html
+    assert "عدد المقالات المعروضة: 6" in html
     assert "featured-article" not in html and "اختيار المحرر" not in html
     for item in articles:
         assert reverse(item["route"]) in html

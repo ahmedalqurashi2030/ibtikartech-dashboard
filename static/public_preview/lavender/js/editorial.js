@@ -23,8 +23,8 @@ if (tools && cards.length) {
   filters.forEach(button => button.addEventListener("click", () => { category = button.dataset.articleFilter; render(); }));
   search.addEventListener("input", render);
   empty.querySelector("[data-article-reset]").addEventListener("click", () => { category = "all"; search.value = ""; render(); search.focus(); });
-  tools.hidden = false;
   render();
+  tools.removeAttribute("inert");
 }
 if (navigator.clipboard?.writeText) {
   document.querySelectorAll("[data-copy-link]").forEach(button => {
