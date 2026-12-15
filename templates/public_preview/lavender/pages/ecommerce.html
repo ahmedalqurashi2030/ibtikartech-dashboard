@@ -5,6 +5,7 @@
 {% block hero_fade %}45{% endblock %}
 {% block preload %}
 <link rel="preload" as="image" fetchpriority="high"
+      href="{% static 'public_preview/lavender/visuals/hero-ecommerce-680.webp' %}"
       imagesrcset="{% static 'public_preview/lavender/visuals/hero-ecommerce-680.webp' %}  680w,
               {% static 'public_preview/lavender/visuals/hero-ecommerce.webp' %}     1100w"
       imagesizes="(max-width: 720px) 350px, 540px">
@@ -547,57 +548,7 @@
         ></div
       ></div
     ></section
-  ><section class="section" id="faq"
-    ><div class="wrap faq-grid"
-      ><div
-        ><div class="eyebrow">قبل أن تبدأ</div><h2>أسئلة تهم التاجر.</h2
-        ><p class="intro"
-          >إجابات مختصرة تساعدك في اختيار الخدمة المناسبة.</p
-        ></div
-      ><div class="faq-list"
-        ><details
-          ><summary>هل يمكن تطوير متجري دون تغيير الثيم؟</summary
-          ><p
-            >يعتمد ذلك على الثيم الحالي وباقة المتجر ونطاق التعديل. نراجع
-            الإمكانات أولًا ونوضح الخيار المناسب.</p
-          ></details
-        ><details
-          ><summary>هل أحتاج إلى متجر جديد إذا كانت واجهتي ضعيفة؟</summary
-          ><p
-            >ليس بالضرورة؛ قد يكون التخصيص أو إعادة ترتيب الواجهة كافيًا. نحدد
-            ذلك بعد مراجعة الوضع الحالي.</p
-          ></details
-        ><details
-          ><summary>هل تشمل الخدمة جميع المنتجات والبنرات؟</summary
-          ><p
-            >تُحدد هذه المخرجات في نطاق الخدمة قبل التنفيذ، بحسب احتياج المتجر
-            والمحتوى المتوفر.</p
-          ></details
-        ><details
-          ><summary>هل يمكن ضمان زيادة المبيعات؟</summary
-          ><p
-            >لا يمكن ضمان نتيجة مبيعات محددة. نركز على تحسين التجربة ووضوح العرض
-            والقياس وفق نطاق العمل، مع مراعاة عوامل النشاط والتسويق.</p
-          ></details
-        ></div
-      ></div
-    ></section
-  ><section class="final"
-    ><div class="wrap"
-      ><div class="cta"
-        ><div
-          ><h2>لنصنع تجربة تليق بمتجرك.</h2
-          ><p>أخبرنا عن نشاطك ومرحلة متجرك، لنحدد الخطوة المناسبة.</p></div
-        ><a
-          class="btn white"
-          data-analytics="quote_request"
-          data-analytics-label="اطلب خدمة ←"
-          href="{% url 'public_preview:request' %}?category=ecommerce"
-          >اطلب خدمة ←</a
-        ></div
-      ></div
-    ></section
-  ></main
+  >{% include "public_preview/lavender/components/category_faq.html" with faq=lavender_sections.faq only %}{% include "public_preview/lavender/components/category_cta.html" with cta=lavender_sections.cta category=page_key only %}</main
 >
 {% endblock %}
 

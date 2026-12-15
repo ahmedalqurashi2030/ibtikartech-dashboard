@@ -7,7 +7,7 @@
   <title>{% block title %}ابتكار تك{% endblock %}</title>
   <meta name="description" content="{{ meta_description }}">
   <link rel="canonical" href="{{ site_config.seo.canonical_url }}">
-  {% if page_key == 'request' %}<meta name="robots" content="noindex, follow">{% endif %}
+  {% if page_key == 'request' or page_key == '404' %}<meta name="robots" content="noindex, follow">{% endif %}
   <meta property="og:site_name" content="{{ site_config.brand.name }}">
   <meta property="og:description" content="{{ meta_description }}">
   <meta property="og:url" content="{{ site_config.seo.canonical_url }}">
@@ -26,30 +26,46 @@
     {% image site_config.brand.favicon width-64 as favicon_image %}
     <link rel="icon" href="{{ favicon_image.url }}" sizes="64x64">
   {% else %}
-    <link rel="icon" href="{% static 'public_preview/assets/images/ibtikar-favicon.svg' %}" type="image/svg+xml">
+    <link rel="icon" href="{% static 'public_preview/shared/images/ibtikar-favicon.svg' %}" type="image/svg+xml">
   {% endif %}
   {% include "public_preview/components/site_structured_data.html" %}
   {% include "public_preview/components/breadcrumb_structured_data.html" %}
   <link rel="preload" href="{% static 'public_preview/lavender/fonts/plex-bold.woff2' %}" as="font" type="font/woff2" crossorigin>
   {% block preload %}{% endblock %}
+  {% if page_key == 'index' or page_key == 'services' or page_key == 'ecommerce' or page_key == 'websites' or page_key == 'brand-content' or page_key == 'growth' or page_key == 'custom-systems' or page_key == 'tharaa' or page_key == 'about' or page_key == 'contact' or page_key == 'request' %}
+    <link rel="preload" as="image" media="(max-width: 720px)"
+          imagesrcset="{% static 'public_preview/lavender/visuals/img-804fd62dd456bd47-960.webp' %} 960w, {% static 'public_preview/lavender/visuals/img-804fd62dd456bd47.webp' %} 1400w"
+          imagesizes="75vw" fetchpriority="high">
+  {% endif %}
   <link rel="stylesheet" href="{% static 'public_preview/lavender/css/global.css' %}">
   {% if page_key != 'index' %}
     <link rel="stylesheet" href="{% static 'public_preview/lavender/css/interior.css' %}">
   {% endif %}
+  {% if page_key == 'services' or page_key == 'ecommerce' or page_key == 'websites' or page_key == 'brand-content' or page_key == 'growth' or page_key == 'custom-systems' %}
+    <link rel="stylesheet" href="{% static 'public_preview/lavender/css/service-family.css' %}">
+  {% elif page_key == 'contact' or page_key == 'request' %}
+    <link rel="stylesheet" href="{% static 'public_preview/lavender/css/inquiry-family.css' %}">
+  {% endif %}
   {% block styles %}{% endblock %}
+  {% block head_extra %}{% endblock %}
+  {% if page_key == 'contact' or page_key == 'request' %}
+    <noscript><style>.quote-form [data-step-panel][hidden]{display:block!important}.quote-form :is([data-step-next],[data-step-prev],.form-stepper){display:none}</style></noscript>
+  {% endif %}
 </head>
-<body data-page="{{ page_key }}" data-hero-fade="{% block hero_fade %}0{% endblock %}">
+<body data-frontend="lavender" data-page="{{ page_key }}" data-hero-fade="{% block hero_fade %}0{% endblock %}">
   <a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>
   {% include "public_preview/lavender/components/brand.html" %}
   {% include "public_preview/lavender/components/header.html" %}
   {% include "public_preview/lavender/components/menu.html" %}
   <div class="experience">
-    {% include "public_preview/lavender/components/atmosphere.html" %}
+    {% if page_key == 'index' or page_key == 'services' or page_key == 'ecommerce' or page_key == 'websites' or page_key == 'brand-content' or page_key == 'growth' or page_key == 'custom-systems' or page_key == 'tharaa' or page_key == 'about' or page_key == 'contact' or page_key == 'request' %}
+      {% include "public_preview/lavender/components/atmosphere.html" %}
+    {% endif %}
     {% block body %}{% endblock %}
     {% include "public_preview/lavender/components/footer.html" %}
   </div>
-  {% include "public_preview/components/runtime.html" with lavender_shell=True %}
-  <script src="{% static 'public_preview/assets/js/modules/analytics.js' %}" defer></script>
+  {% include "public_preview/components/runtime.html" %}
+  <script src="{% static 'public_preview/shared/js/analytics.js' %}" defer></script>
   <script type="module" src="{% static 'public_preview/lavender/js/site.js' %}"></script>
   {% block extras %}{% endblock %}
 </body>

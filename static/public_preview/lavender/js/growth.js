@@ -1,3 +1,5 @@
+import { bindVerticalChoices } from "./vertical-choices.js";
+
 (() => {
   "use strict";
   const $ = (s) => document.querySelector(s),
@@ -39,21 +41,6 @@
       g.classList.toggle("dim", !d.nodes.includes(g.dataset.node)),
     );
   }
-  buttons.forEach((b, i) => {
-    b.addEventListener("click", () => choose(b.dataset.growth));
-    b.addEventListener("keydown", (e) => {
-      if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
-      e.preventDefault();
-      const j =
-        e.key === "Home"
-          ? 0
-          : e.key === "End"
-            ? buttons.length - 1
-            : (i + (e.key === "ArrowDown" ? 1 : -1) + buttons.length) %
-              buttons.length;
-      buttons[j].focus();
-      choose(buttons[j].dataset.growth);
-    });
-  });
+  bindVerticalChoices(buttons, (button) => choose(button.dataset.growth));
   choose("reach");
 })();

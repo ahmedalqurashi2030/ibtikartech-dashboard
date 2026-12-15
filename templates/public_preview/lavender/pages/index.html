@@ -5,6 +5,7 @@
 {% block hero_fade %}0{% endblock %}
 {% block preload %}
 <link rel="preload" as="image" fetchpriority="high"
+      href="{% static 'public_preview/lavender/visuals/home-loop-440.webp' %}"
       imagesrcset="{% static 'public_preview/lavender/visuals/home-loop-440.webp' %} 440w, {% static 'public_preview/lavender/visuals/home-loop-880.webp' %} 880w"
       imagesizes="(max-width: 700px) calc(100vw - 40px), 45vw">
 {% endblock %}
@@ -139,7 +140,7 @@
                     {% static 'public_preview/lavender/visuals/hero-ecommerce-680.webp' %}  680w,
                     {% static 'public_preview/lavender/visuals/hero-ecommerce.webp' %}     1100w
                   "
-                  width="1100" /><img
+                  width="1100" /><img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%204%203%27/%3E"
                   alt="تصميم المواقع والمنصات المتجاوبة"
                   aria-hidden="true"
                   class="service-image"
@@ -148,12 +149,12 @@
                   height="825"
                   loading="lazy"
                   sizes="(max-width: 720px) 310px, 530px"
-                  src="{% static 'public_preview/lavender/visuals/hero-websites.webp' %}"
-                  srcset="
+                  data-src="{% static 'public_preview/lavender/visuals/hero-websites.webp' %}"
+                  data-srcset="
                     {% static 'public_preview/lavender/visuals/hero-websites-680.webp' %}  680w,
                     {% static 'public_preview/lavender/visuals/hero-websites.webp' %}     1100w
                   "
-                  width="1100" /><img
+                  width="1100" /><img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%204%203%27/%3E"
                   alt="تصميم الهوية البصرية وتطبيقاتها"
                   aria-hidden="true"
                   class="service-image"
@@ -162,12 +163,12 @@
                   height="825"
                   loading="lazy"
                   sizes="(max-width: 720px) 310px, 530px"
-                  src="{% static 'public_preview/lavender/visuals/hero-brand-content.webp' %}"
-                  srcset="
+                  data-src="{% static 'public_preview/lavender/visuals/hero-brand-content.webp' %}"
+                  data-srcset="
                     {% static 'public_preview/lavender/visuals/hero-brand-content-680.webp' %}  680w,
                     {% static 'public_preview/lavender/visuals/hero-brand-content.webp' %}     1100w
                   "
-                  width="1100" /><img
+                  width="1100" /><img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%204%203%27/%3E"
                   alt="التسويق وقياس الأداء والتحويل"
                   aria-hidden="true"
                   class="service-image"
@@ -176,12 +177,12 @@
                   height="825"
                   loading="lazy"
                   sizes="(max-width: 720px) 310px, 530px"
-                  src="{% static 'public_preview/lavender/visuals/hero-growth.webp' %}"
-                  srcset="
+                  data-src="{% static 'public_preview/lavender/visuals/hero-growth.webp' %}"
+                  data-srcset="
                     {% static 'public_preview/lavender/visuals/hero-growth-680.webp' %}  680w,
                     {% static 'public_preview/lavender/visuals/hero-growth.webp' %}     1100w
                   "
-                  width="1100" /><img
+                  width="1100" /><img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%204%203%27/%3E"
                   alt="ربط الأنظمة والأتمتة"
                   aria-hidden="true"
                   class="service-image"
@@ -190,8 +191,8 @@
                   height="825"
                   loading="lazy"
                   sizes="(max-width: 720px) 310px, 530px"
-                  src="{% static 'public_preview/lavender/visuals/hero-custom-systems.webp' %}"
-                  srcset="
+                  data-src="{% static 'public_preview/lavender/visuals/hero-custom-systems.webp' %}"
+                  data-srcset="
                     {% static 'public_preview/lavender/visuals/hero-custom-systems-680.webp' %}  680w,
                     {% static 'public_preview/lavender/visuals/hero-custom-systems.webp' %}     1100w
                   "

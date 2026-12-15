@@ -1,10 +1,9 @@
 import hashlib
 
-from django.conf import settings
 from django.core.cache import cache
 from django.db import transaction
 from django.http import HttpResponsePermanentRedirect, JsonResponse
-from django.shortcuts import redirect, render
+from django.shortcuts import render
 from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_safe
@@ -26,10 +25,10 @@ def render_public_page(request, template_name: str, page_key: str, **extra_conte
         "source_page_name": template_name,
         **extra_context,
     }
-    if settings.ENABLE_LAVENDER_FRONTEND and page_key in LAVENDER_PAGES:
-        context.update(catalog_context(page_key))
-        return render(request, f"public_preview/lavender/pages/{template_name}", context)
-    return render(request, f"public_preview/pages/{template_name}", context)
+    if page_key not in LAVENDER_PAGES:
+        raise ValueError(f"Public page is not registered: {page_key}")
+    context.update(catalog_context(page_key))
+    return render(request, f"public_preview/lavender/pages/{template_name}", context)
 
 
 def home(request):
@@ -112,7 +111,7 @@ def _inquiry_initial(request):
     service = request.GET.get("service", "")[:140]
     return {
         "service": service,
-        "service_title": service_title(service) if settings.ENABLE_LAVENDER_FRONTEND else "",
+        "service_title": service_title(service),
         "source": request.GET.get("source", "website")[:120],
         "goal": request.GET.get("goal", "")[:120],
     }
@@ -120,12 +119,6 @@ def _inquiry_initial(request):
 
 @require_safe
 def request_service(request):
-    if not settings.ENABLE_LAVENDER_FRONTEND:
-        response = redirect("public_preview:contact")
-        query = request.GET.urlencode()
-        if query:
-            response["Location"] += f"?{query}"
-        return response
     return render_public_page(
         request, "request.html", "request", inquiry_initial=_inquiry_initial(request)
     )
@@ -203,9 +196,7 @@ def contact(request):
             "platform": data["platform"],
             "timeline": data["timeline"],
         }
-        if settings.ENABLE_LAVENDER_FRONTEND and (
-            requested_service := service_title(data["service"])
-        ):
+        if requested_service := service_title(data["service"]):
             requirements["requested_service"] = requested_service
 
         inquiry = Inquiry.objects.create(

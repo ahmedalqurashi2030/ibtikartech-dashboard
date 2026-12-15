@@ -29,7 +29,6 @@ from .test_contact_submission import inquiry_payload
     ],
 )
 def test_review_renders_rtl_public_pages(client, settings, path):
-    settings.ENABLE_LAVENDER_FRONTEND = True
 
     response = client.get(path)
 
@@ -47,7 +46,6 @@ def test_review_renders_rtl_public_pages(client, settings, path):
 
 @pytest.mark.django_db
 def test_public_request_keeps_the_catalog_choice_and_writes_the_existing_inquiry(settings):
-    settings.ENABLE_LAVENDER_FRONTEND = True
     client = Client(enforce_csrf_checks=True, HTTP_USER_AGENT="Lavender inquiry integration test")
     service = Service.objects.create(
         category=ServiceCategory.objects.create(name="المتاجر", slug="ecommerce"),
@@ -75,7 +73,6 @@ def test_public_request_keeps_the_catalog_choice_and_writes_the_existing_inquiry
 
 @pytest.mark.django_db
 def test_review_preserves_indexed_knowledge_service_and_article_routes(client, settings):
-    settings.ENABLE_LAVENDER_FRONTEND = True
     for path in ("/knowledge/", "/knowledge/store-launch/", "/services/store-launch/"):
         response = client.get(path)
         assert response.status_code == 200
@@ -84,9 +81,7 @@ def test_review_preserves_indexed_knowledge_service_and_article_routes(client, s
 
 
 @pytest.mark.django_db
-def test_flag_defaults_to_established_site(client, settings):
+def test_environment_cannot_restore_retired_design(client, settings):
     settings.ENABLE_LAVENDER_FRONTEND = False
-    assert b"/lavender/css/global.css" not in client.get("/").content
-    assert client.get("/request/?service=store-launch")["Location"] == (
-        "/contact/?service=store-launch"
-    )
+    assert b'data-frontend="lavender"' in client.get("/").content
+    assert client.get("/request/?service=store-launch").status_code == 200

@@ -7,6 +7,27 @@ const more = dialog.querySelector(".spot-more");
 const visual = dialog.querySelector(".spot-visual");
 const cta = dialog.querySelector("#spot-cta");
 let trigger;
+let stylesReady;
+let opening = false;
+
+function prepareDialogStyles() {
+  if (!stylesReady) {
+    stylesReady = new Promise((resolve, reject) => {
+      const stylesheet = document.createElement("link");
+      stylesheet.rel = "stylesheet";
+      stylesheet.href = dialog.dataset.stylesheet;
+      stylesheet.addEventListener("load", resolve, { once: true });
+      stylesheet.addEventListener("error", () => {
+        stylesheet.remove();
+        stylesReady = undefined;
+        reject(new Error("Service preview stylesheet unavailable"));
+      }, { once: true });
+      document.head.append(stylesheet);
+    });
+  }
+  return stylesReady;
+}
+
 const triggers = document.querySelectorAll("[data-spot]");
 
 for (const link of triggers) {
@@ -16,6 +37,12 @@ for (const link of triggers) {
     "aria-label",
     "معاينة " + services.get(link.dataset.spot).title,
   );
+  // Prepare on interaction intent, without blocking the first page paint.
+  for (const eventName of ["pointerenter", "focus"]) {
+    link.addEventListener(eventName, () => {
+      prepareDialogStyles().catch(() => {});
+    }, { once: true });
+  }
   link.addEventListener("click", (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
       return;
@@ -32,9 +59,20 @@ for (const link of triggers) {
   });
 }
 
-function open(link) {
+async function open(link) {
   const service = services.get(link.dataset.spot);
-  if (!service || dialog.open) return;
+  if (!service || dialog.open || opening) return;
+  opening = true;
+  try {
+    await prepareDialogStyles();
+  } catch {
+    // The original request link remains usable if a preview asset fails.
+    window.location.assign(link.href);
+    return;
+  } finally {
+    opening = false;
+  }
+  if (dialog.open) return;
   trigger = link;
   title.textContent = service.title;
   dialog.querySelector("#spot-desc").textContent = service.desc;

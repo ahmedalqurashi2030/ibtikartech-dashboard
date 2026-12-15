@@ -2,24 +2,34 @@
   "use strict";
   const $ = (s) => document.querySelector(s),
     $$ = (s) => Array.from(document.querySelectorAll(s));
-  let device = innerWidth <= 700 ? "mobile" : "desktop";
+  const viewport = matchMedia("(max-width: 700px)");
+  let device = viewport.matches ? "mobile" : "desktop";
+  let manual = false;
   function preview() {
     $$("[data-device]").forEach((b) =>
       b.setAttribute("aria-pressed", String(b.dataset.device === device)),
     );
     const frame = $(".preview-device");
     frame.dataset.deviceView = device;
-    frame
-      .querySelectorAll("[data-screen]")
-      .forEach((image) => (image.hidden = image.dataset.screen !== device));
+    const source = frame.querySelector("[data-mobile-source]");
+    source.media = manual ? (device === "mobile" ? "all" : "not all") : "(max-width: 700px)";
+    const image = frame.querySelector("img");
+    image.alt = device === "mobile" ? "لقطة متجر ثراء التجريبي على الهاتف" : "لقطة متجر ثراء التجريبي على الكمبيوتر";
     frame.scrollTop = 0;
   }
   $$("[data-device]").forEach((b) =>
     b.addEventListener("click", () => {
+      manual = true;
       device = b.dataset.device;
       preview();
     }),
   );
+  viewport.addEventListener("change", () => {
+    if (!manual) {
+      device = viewport.matches ? "mobile" : "desktop";
+      preview();
+    }
+  });
   const galleryCards = $$(".component-card"),
     groupButtons = $$("[data-kind-filter]"),
     moreButton = $("#gallery-more"),

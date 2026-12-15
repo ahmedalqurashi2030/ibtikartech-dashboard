@@ -12,10 +12,9 @@ from apps.public_preview.content_contract import (
     WAGTAIL_PAGE_BINDING,
 )
 from apps.public_preview.manifest import REQUIRED_PAGES
-from apps.public_preview.template_contract import FAMILY_REQUIRED_BLOCKS
 
 ROOT = Path(settings.BASE_DIR)
-PAGES_DIR = ROOT / "templates" / "public_preview" / "pages"
+PAGES_DIR = ROOT / "templates" / "public_preview" / "lavender" / "pages"
 
 
 def test_public_content_has_one_declared_owner_without_wagtail_page_binding():
@@ -46,14 +45,14 @@ def test_explicit_public_views_do_not_query_or_import_wagtail_page_content():
         if path.name == "public_views.py":
             assert "from apps.public_preview.views import render_public_page" in source
         else:
-            assert "public_preview/pages/" in source
+            assert "public_preview/pages/" not in source
             assert "public_preview/lavender/pages/" in source
 
 
 def test_public_templates_do_not_silently_bind_to_wagtail_page_fields():
     sources = [
         *(PAGES_DIR / page_name for page_name in REQUIRED_PAGES),
-        *(ROOT / "templates" / parent for parent in FAMILY_REQUIRED_BLOCKS),
+        PAGES_DIR / "request.html",
     ]
     forbidden = ("{{ page.", "{% include_block", "{{ self.")
     for path in sources:

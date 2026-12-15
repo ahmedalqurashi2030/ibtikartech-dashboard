@@ -25,7 +25,10 @@ for (const file of files) {
   const cls = Number(audits['cumulative-layout-shift']?.numericValue ?? Infinity);
   const perfFloor = mobile ? 0.85 : 0.90;
 
-  rows.push({ file, perf, a11y, best, seo, lcp, cls });
+  const lcpDetails = Object.fromEntries(Object.entries(audits)
+    .filter(([id]) => /largest-contentful-paint-element|lcp-breakdown|lcp-discovery|render-blocking|font-display/.test(id))
+    .map(([id, audit]) => [id, { title: audit.title, displayValue: audit.displayValue, details: audit.details }]));
+  rows.push({ file, perf, a11y, best, seo, lcp, cls, lcpDetails });
 
   if (perf < perfFloor) failures.push(`${file}: performance ${perf.toFixed(2)} < ${perfFloor.toFixed(2)}`);
   if (a11y < 0.95) failures.push(`${file}: accessibility ${a11y.toFixed(2)} < 0.95`);
@@ -59,6 +62,9 @@ for (const row of rows) {
 if (failures.length) {
   console.error(`\nLighthouse release budgets failed with ${failures.length} issue(s):`);
   failures.forEach((failure) => console.error(`✗ ${failure}`));
+  for (const row of rows.filter(row => row.lcp > 2500)) {
+    console.error(`LCP diagnostics for ${row.file}: ${JSON.stringify(row.lcpDetails)}`);
+  }
   process.exitCode = 1;
 } else {
   console.log(`\n✓ Lighthouse release budgets passed for ${rows.length} representative audits.`);

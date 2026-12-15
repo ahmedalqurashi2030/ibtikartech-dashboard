@@ -1,0 +1,15 @@
+<section class="section" id="scope">
+  <div class="wrap deliver-grid">
+    <div>
+      <div class="eyebrow">{{ scope.eyebrow }}</div>
+      <h2>{{ scope.title }}</h2>
+      <p class="intro">{{ scope.intro }}</p>
+      <div class="scope-note">{{ scope.note }}</div>
+    </div>
+    <ul class="deliver-list">
+      {% for item in scope.items %}
+        <li><span{% if item.decorative %} aria-hidden="true"{% endif %}>✓</span><div><b>{{ item.title }}</b><p>{{ item.description }}</p></div></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

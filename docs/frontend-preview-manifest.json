@@ -43,5 +43,11 @@
   ],
   "public_content_owner": "django-templates",
   "shared_settings_owner": "wagtail-site-settings",
-  "wagtail_page_binding": false
+  "wagtail_page_binding": false,
+  "presentation_owner": "public_preview/lavender",
+  "additional_nonindexable_pages": [
+    "request.html"
+  ],
+  "retired_visual_shell": true,
+  "retired_static_assets": true
 }

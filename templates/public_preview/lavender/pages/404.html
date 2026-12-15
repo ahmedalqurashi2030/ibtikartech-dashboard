@@ -1,0 +1,8 @@
+{% extends "public_preview/lavender/base.html" %}
+{% load static %}
+{% block title %}الصفحة غير موجودة | ابتكار تك{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/editorial.css' %}">{% endblock %}
+{% block body %}
+<main id="main-content" class="editorial-page"><section class="notfound"><div><span class="platform-kicker" dir="ltr">404 / NOT FOUND</span><h1>الصفحة غير موجودة</h1><p>قد يكون الرابط قديمًا أو كُتب بصورة غير صحيحة. استخدم المسارات الرئيسية للعودة إلى التجربة.</p><div class="platform-actions"><a class="btn primary" href="{% url 'public_preview:home' %}">العودة للرئيسية</a><a class="btn btn-outline" href="{% url 'services:index' %}">استكشف الخدمات</a></div></div></section></main>
+{% endblock %}
+{% block extras %}<script type="module" src="{% static 'public_preview/lavender/js/editorial.js' %}"></script>{% endblock %}

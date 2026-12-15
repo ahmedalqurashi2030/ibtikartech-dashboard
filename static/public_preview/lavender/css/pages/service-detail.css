@@ -1,0 +1,91 @@
+/* Lavender service-detail family: independent of the retired page styles. */
+.experience:has(.lavender-service-detail){position:relative;isolation:isolate;background:#f5f3fc}
+.experience:has(.lavender-service-detail) .atmosphere{display:none}
+.experience:has(.lavender-service-detail)>.footer{background:var(--navy)}
+.lavender-service-detail{color:var(--ink);overflow:clip}
+.lavender-service-detail [hidden]{display:none!important}
+.lavender-service-detail .wrap{min-width:0}
+.lavender-service-detail img{max-width:100%;display:block}
+.lavender-service-detail p,.lavender-service-detail li{overflow-wrap:anywhere}
+.lavender-service-detail .service-breadcrumb-bar{background:var(--navy);color:#eee9ff;padding:20px 0}
+.lavender-service-detail .service-detail-breadcrumb{display:flex;gap:10px;flex-wrap:wrap;font-size:var(--type-small)}
+.lavender-service-detail .service-detail-breadcrumb a{text-decoration:underline;text-underline-offset:3px}
+.lavender-service-detail .service-commerce-hero{background:linear-gradient(155deg,var(--navy),#302455);color:#fff;padding:12px 0 clamp(36px,5vw,70px)}
+.lavender-service-detail .service-commerce-hero__card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,64px)}
+.lavender-service-detail .service-commerce-copy{grid-column:1;grid-row:1;min-width:0}
+.lavender-service-detail .service-gallery{grid-column:2;grid-row:1;min-width:0}
+.lavender-service-detail .service-commerce-copy h1{font-size:var(--type-h1);line-height:1.4}
+.lavender-service-detail .service-commerce-copy>p{color:#eee9ff;margin:16px 0;line-height:1.85;font-size:var(--type-body)}
+.lavender-service-detail .service-detail-badge{color:inherit;font-size:var(--type-small);font-weight:600;display:inline-block;margin-bottom:12px}
+.lavender-service-detail .service-gallery__stage{position:relative;display:grid;place-items:center;border-radius:20px;border:1px solid #ffffff30;background:#ffffff0c;aspect-ratio:4/3;padding:12px;overflow:hidden}
+.lavender-service-detail .service-gallery__main{width:100%;height:100%;object-fit:contain;max-height:400px}
+.lavender-service-detail .service-gallery__label{position:absolute;inset-inline-start:12px;bottom:12px;border-radius:6px;background:var(--navy);color:white;padding:4px var(--space-xs);font-size:var(--type-label)}
+.lavender-service-detail .service-gallery__thumbs{display:flex;gap:8px;overflow:auto;margin-top:12px;padding:4px}
+.lavender-service-detail .service-gallery__thumbs button{flex:0 0 76px;aspect-ratio:4/3;background:#ffffff12;border:1px solid #ffffff50;border-radius:var(--radius-xs);overflow:hidden;padding:4px}
+.lavender-service-detail .service-gallery__thumbs button.is-active{border:2px solid #d5c8ff}
+.lavender-service-detail .service-gallery__thumbs img{width:100%;height:100%;object-fit:contain}
+.lavender-service-detail .service-platform-chips{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin:16px 0}
+.lavender-service-detail .service-platform-chips span{padding:4px 10px;border:1px solid #ffffff55;border-radius:30px;font-size:var(--type-small)}
+.lavender-service-detail .service-purchase-box{display:grid;gap:12px;padding:var(--space-md);background:#ffffff0c;border:1px solid #ffffff25;border-radius:14px}
+.lavender-service-detail .service-purchase-box small,.lavender-service-detail .service-purchase-box strong{display:block}
+.lavender-service-detail .service-purchase-box small{color:#d5c8ff}
+.lavender-service-detail .service-assurance{padding-inline-start:22px;font-size:var(--type-small);color:#eee9ff;margin:16px 0}
+.lavender-service-detail .service-commerce-actions,.lavender-service-detail .cta-actions{display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center;margin-top:20px}
+.lavender-service-detail .service-text-link{text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+.lavender-service-detail .service-quick-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--space-sm);margin-top:24px;padding-top:20px;border-top:1px solid #ffffff30}
+.lavender-service-detail .service-quick-info span{min-width:0}
+.lavender-service-detail .service-quick-info strong,.lavender-service-detail .service-quick-info small{display:block;line-height:1.6}
+.lavender-service-detail .service-quick-info small{color:#eee9ff}
+.lavender-service-detail .service-decision-nav{background:#e9e2fa;padding:10px 0;scroll-margin-top:var(--head)}
+.lavender-service-detail .service-decision-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.lavender-service-detail .service-decision-tabs button,.lavender-service-detail .btn-outline{min-height:var(--size-touch);border:1px solid var(--line);background:var(--color-white);border-radius:9px;color:var(--ink);padding:8px 16px;font:inherit}
+.lavender-service-detail .service-decision-tabs button.is-active{background:var(--blue);color:white;border-color:var(--blue)}
+.lavender-service-detail :is(.service-detail-section,.product-anatomy-section,.product-requirements-section,.product-related-section,.product-faq-section,section.page-cta){padding:var(--section-space) 0}
+.lavender-service-detail :is(.service-detail-section--soft,.product-requirements-section){background:#ede8f8}
+.lavender-service-detail .service-detail-heading{margin-bottom:var(--space-lg);max-width:60ch}
+.lavender-service-detail .service-detail-heading>span{display:block;color:var(--blue);font-size:var(--type-small);font-weight:600;margin-bottom:8px}
+.lavender-service-detail :is(.service-problem-grid,.service-fit-grid,.service-scope-grid,.service-deliverable-grid,.req-grid,.related-grid,.faq-grid,.hotspot-cards,.service-process-journey__timeline){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lavender-service-detail .service-fit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lavender-service-detail :is(.service-problem-grid,.service-fit-grid,.service-scope-grid,.service-deliverable-grid,.req-grid,.related-grid,.hotspot-cards,.service-process-journey__timeline)>*{min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,24px)}
+.lavender-service-detail :is(.service-problem-grid,.service-fit-grid,.service-scope-grid,.service-deliverable-grid,.req-grid,.related-grid,.hotspot-cards) h3{font-size:clamp(1.1rem,1rem + .4vw,1.4rem);margin-bottom:8px}
+.lavender-service-detail :is(.service-problem-grid,.service-fit-grid,.service-scope-grid,.service-deliverable-grid,.req-grid,.related-grid,.hotspot-cards) p{color:var(--muted)}
+.lavender-service-detail ul,.lavender-service-detail ol{padding-inline-start:22px}
+.lavender-service-detail li+li{margin-top:6px}
+.lavender-service-detail :is(.service-exclusion-list,.service-requirements,.timeline,.service-note){padding:20px 28px;background:white;border:1px solid var(--line);border-radius:16px;margin-top:16px}
+.lavender-service-detail .timeline{display:grid;gap:12px}
+.lavender-service-detail .service-process-journey__number{display:block;color:var(--blue);font-weight:700}
+.lavender-service-detail .service-faq,.lavender-service-detail .faq-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.lavender-service-detail details{background:var(--color-white);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 18px}
+.lavender-service-detail summary{cursor:pointer;font-weight:600;min-height:var(--size-touch);padding-block:8px}
+.lavender-service-detail details p{color:var(--muted);margin-top:8px}
+.lavender-service-detail :is(.related-nav,.related-grid){display:flex;flex-wrap:wrap;gap:12px}
+.lavender-service-detail :is(.related-nav a,.related-grid a){display:inline-flex;align-items:center;min-height:var(--size-touch);color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.lavender-service-detail .related-grid img{max-height:160px;object-fit:contain}
+.lavender-service-detail .page-cta:not(section),.lavender-service-detail .cta{background:var(--brand-gradient);color:white;border-radius:var(--radius-panel);padding:clamp(24px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.lavender-service-detail .page-cta p{margin-top:var(--space-sm);line-height:1.8}
+.lavender-service-detail .page-cta .btn-outline{background:transparent;border-color:#ffffff80;color:white}
+.lavender-service-detail :is(.service-anatomy-layout,.hotspot-canvas){position:relative;max-width:780px;margin:20px auto;background:white;border-radius:16px;border:1px solid var(--line)}
+.lavender-service-detail :is(.service-anatomy-layout,.hotspot-canvas) img{width:100%;height:auto;border-radius:16px}
+.lavender-service-detail :is(.service-hotspot,.hotspot){position:absolute;z-index:1;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid white;background:var(--blue);color:var(--color-white);box-shadow:0 2px 12px #11132b55}
+.lavender-service-detail .hotspot[data-id="gallery"]{top:25%;left:32%}
+.lavender-service-detail .hotspot[data-id="options"]{top:40%;left:72%}
+.lavender-service-detail .hotspot[data-id="trust"]{top:65%;left:72%}
+.lavender-service-detail .hotspot[data-id="cta"]{top:80%;left:66%}
+.lavender-service-detail .service-hotspot-info{position:absolute;z-index:3;background:var(--navy);color:white;padding:var(--space-sm);border-radius:9px;max-width:min(240px,80%);overflow-wrap:anywhere;inset-inline-end:12px!important;left:auto!important;top:auto!important;bottom:12px}
+.lavender-service-detail .hotspot-info{background:var(--color-white);border:1px solid var(--line);padding:20px;border-radius:16px;margin:16px 0}
+.lavender-service-detail .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lavender-service-detail :is(.service-sticky-cta,.sticky-service-cta){display:none}
+@media(max-width:900px){.lavender-service-detail :is(.service-problem-grid,.service-scope-grid,.service-deliverable-grid,.req-grid,.hotspot-cards,.service-process-journey__timeline){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .lavender-service-detail .service-commerce-hero__card{grid-template-columns:minmax(0,1fr)}
+ .lavender-service-detail .service-commerce-copy,.lavender-service-detail .service-gallery{grid-column:1;grid-row:auto}
+ .lavender-service-detail .service-commerce-copy{grid-row:1}
+ .lavender-service-detail .service-gallery{grid-row:2}
+ .lavender-service-detail .service-gallery__stage{aspect-ratio:4/3}
+ .lavender-service-detail :is(.service-problem-grid,.service-fit-grid,.service-scope-grid,.service-deliverable-grid,.req-grid,.hotspot-cards,.service-process-journey__timeline){grid-template-columns:minmax(0,1fr)}
+ .lavender-service-detail .service-quick-info{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lavender-service-detail .page-cta:not(section),.lavender-service-detail .cta{align-items:start;flex-direction:column}
+ .lavender-service-detail :is(.service-sticky-cta,.sticky-service-cta).is-visible{display:block;position:fixed;z-index:8;bottom:0;inset-inline:0;background:#f5f3fc;padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+ .lavender-service-detail :is(.service-sticky-cta,.sticky-service-cta) .btn{width:100%}
+ body:is(.service-sticky-cta-visible,.product-sticky-cta-visible){padding-bottom:76px}
+}

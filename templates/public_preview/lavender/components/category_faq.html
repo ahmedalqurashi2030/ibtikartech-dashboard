@@ -1,0 +1,14 @@
+<section class="section" id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <div class="eyebrow">{{ faq.eyebrow }}</div>
+      <h2>{{ faq.title }}</h2>
+      {% if faq.intro %}<p class="intro">{{ faq.intro }}</p>{% endif %}
+    </div>
+    <div class="faq-list">
+      {% for item in faq.items %}
+        <details><summary>{{ item.question }}</summary><p>{{ item.answer }}</p></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -5,6 +5,8 @@ from django.shortcuts import render
 from django.views.decorators.cache import cache_control
 from django.views.decorators.http import require_GET
 
+from apps.public_preview.metadata import public_meta_description
+
 from .sitemaps import PUBLIC_SITE_ORIGIN, public_indexable_paths
 
 
@@ -30,9 +32,10 @@ def page_not_found(request, exception=None):
     """Render the public 404 design while preserving the real HTTP 404 status."""
     return render(
         request,
-        "public_preview/pages/404.html",
+        "public_preview/lavender/pages/404.html",
         {
             "page_key": "404",
+            "meta_description": public_meta_description("404"),
             "source_page_name": "404.html",
         },
         status=404,

@@ -14,13 +14,10 @@ const routes = [
   '/knowledge/store-launch/', '/knowledge/product-page/', '/knowledge/store-redesign/',
   '/about/', '/contact/', '/services/store-launch/', '/services/storefront-customization/',
   '/services/store-redesign/', '/services/product-page-optimization/',
-  '/services/ecommerce-growth/', '/services/ecommerce-support/', '/404/',
+  '/services/ecommerce-growth/', '/services/ecommerce-support/', '/services/seo/',
+  '/knowledge/ecommerce-cost-saudi/', '/knowledge/website-cost-saudi/',
+  '/knowledge/automation-first/', '/request/', '/404/',
 ];
-
-const criticalMobileRoutes = new Set([
-  '/', '/services/', '/ecommerce/', '/tharaa/', '/knowledge/', '/contact/',
-  '/services/product-page-optimization/',
-]);
 
 const desktop = { width: 1440, height: 960, mobile: false, deviceScaleFactor: 1 };
 const mobile = { width: 390, height: 844, mobile: true, deviceScaleFactor: 1 };
@@ -105,6 +102,8 @@ async function navigate(client, route, viewport) {
   await wait(450);
   const pathname = await evaluate(client, 'location.pathname');
   if (pathname !== route) throw new Error(`${route}: browser ended at ${pathname}`);
+  const frontend = await evaluate(client, "document.body.dataset.frontend");
+  if (frontend !== 'lavender') throw new Error(`${route}: expected active Lavender frontend`);
 }
 
 async function audit(client, route, viewportName, viewport) {
@@ -158,7 +157,7 @@ async function audit(client, route, viewportName, viewport) {
 
     for (const route of routes) {
       audits.push(await audit(client, route, 'desktop', desktop));
-      if (criticalMobileRoutes.has(route)) audits.push(await audit(client, route, 'mobile', mobile));
+      audits.push(await audit(client, route, 'mobile', mobile));
     }
 
     const blocking = audits.flatMap((entry) => entry.violations

@@ -96,6 +96,12 @@ function renderService(k, announce = false) {
       : 'مرّر لاكتشاف المزيد <span class="cap-scroll-arrow">↓</span>';
   $$("#cap [data-art]").forEach((g) => {
     const on = g.dataset.art === k;
+    if (on && g.dataset.src) {
+      g.srcset = g.dataset.srcset || "";
+      g.src = g.dataset.src;
+      delete g.dataset.srcset;
+      delete g.dataset.src;
+    }
     g.classList.toggle("active", on);
     g.setAttribute("aria-hidden", String(!on));
   });
