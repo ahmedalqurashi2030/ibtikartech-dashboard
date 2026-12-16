@@ -103,7 +103,7 @@ const routes = [
     assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'true');
     await page.locator('.menu-close').click();
     await page.locator('#site-menu[open]').waitFor({state:'hidden'});
-    assert.equal(await bottomToggle.getAttribute('aria-expanded'), 'false');
+    await page.waitForFunction(() => document.querySelector('.mobile-nav-menu').getAttribute('aria-expanded') === 'false');
     assert.equal(await bottomToggle.evaluate(el => el === document.activeElement), true);
     await page.evaluate(() => window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'}));
     const footerClear = await page.evaluate(() => document.querySelector('.footer').getBoundingClientRect().bottom <= document.querySelector('.mobile-nav').getBoundingClientRect().top + 1);
@@ -121,7 +121,7 @@ const routes = [
    const detailHref = await page.locator('#spot-details').getAttribute('href');
    assert.match(detailHref, /\/services\/[^/]+\/$/);
    assert.equal(await page.locator('#spot-details').isVisible(), true);
-   assert.equal((await page.request.get(base + detailHref)).status(), 200);
+   assert.equal((await page.request.get(new URL(detailHref, base).href)).status(), 200);
    await page.locator('.spot-close').click();
    await page.locator('#service-spotlight[open]').waitFor({state:'hidden'});
    // Verify consistent compact cards and both preview actions across every category.
@@ -134,8 +134,8 @@ const routes = [
     const detailsHref = await trigger.getAttribute('href');
     await trigger.click();
     await page.locator('#service-spotlight[open]').waitFor();
-    assert.equal(await page.locator('#spot-cta').getAttribute('href'), requestHref);
-    assert.equal(await page.locator('#spot-details').getAttribute('href'), detailsHref);
+    assert.equal(new URL(await page.locator('#spot-cta').getAttribute('href'), base).href, new URL(requestHref, base).href);
+    assert.equal(new URL(await page.locator('#spot-details').getAttribute('href'), base).href, new URL(detailsHref, base).href);
     assert.equal(await page.locator('#spot-details').isVisible(), true);
     await page.keyboard.press('Escape');
     await page.locator('#service-spotlight[open]').waitFor({state:'hidden'});

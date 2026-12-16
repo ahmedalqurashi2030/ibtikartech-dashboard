@@ -1,6 +1,6 @@
-from pathlib import Path
-from html.parser import HTMLParser
 import re
+from html.parser import HTMLParser
+from pathlib import Path
 
 import pytest
 from django.test import RequestFactory
@@ -59,7 +59,9 @@ def test_shared_footer_uses_configured_social_links_and_original_credential(clie
     assert contacts["phone_click"]["href"] == "tel:+966511111111"
     assert contacts["email_click"]["href"] == "mailto:hello@example.com"
     assert contacts["whatsapp_click"]["href"].startswith("https://wa.me/966500000000")
-    footer_html = response.content.decode().split('<footer class="footer">', 1)[1].split("</footer>", 1)[0]
+    footer_html = (
+        response.content.decode().split('<footer class="footer">', 1)[1].split("</footer>", 1)[0]
+    )
     for value in (config.phone_number, config.whatsapp_number, config.contact_email):
         assert f'<bdi dir="ltr">{value}</bdi>' in footer_html
     assert not any(a.get("data-analytics") == "quote_request" for a in parser.links)
