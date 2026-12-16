@@ -26,39 +26,11 @@
   outline: 2px solid var(--color-focus);
   outline-offset: 4px;
 }
-@media (hover: hover) {
-  .spot-card:hover .card-art svg,
-  .spot-card:hover .service-art svg {
-    transform: scale(1.035);
-  }
-}
 .spot-webcards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-md);
   margin-top: var(--space-lg);
-}
-.spot-webcards article {
-  border: 1px solid #e1d8ef;
-  background: #fff9;
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  min-width: 0;
-}
-.spot-webcards .card-copy {
-  padding: var(--space-md);
-}
-.spot-webcards h3 {
-  font-size: 1.1rem;
-  line-height: 1.5;
-}
-.spot-webcards p {
-  font-size: var(--type-small);
-  color: var(--muted);
-  margin-top: 6px;
-}
-.spot-webcards .spot-trigger {
-  margin-top: 5px;
 }
 @media (max-width: 680px) {
   .spot-webcards {
@@ -71,7 +43,40 @@
     padding: 4px 4px var(--space-sm);
     overscroll-behavior-inline: contain;
   }
-  .spot-webcards article {
-    scroll-snap-align: start;
-  }
 }
+
+/* Shared visual card across all five category pages; the catalog keeps its row layout. */
+.spot-card.service-card {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  background:var(--color-white);
+  scroll-snap-align:start;
+  transition:border-color var(--duration-ui),box-shadow var(--duration-ui);
+}
+.spot-card .card-copy {
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  align-items:stretch;
+  gap:var(--space-xs);
+  padding:var(--space-md);
+}
+.spot-card .card-copy h3 {font-size:clamp(1.08rem,1.15vw,1.25rem);line-height:1.5;text-wrap:balance}
+.spot-card .card-copy p {color:var(--muted);font-size:var(--type-control);line-height:1.75;flex:1}
+.spot-card .card-copy .spot-trigger {
+  margin-top:var(--space-xs);
+  border-top:1px solid var(--line);
+  padding-top:var(--space-xs);
+  justify-content:space-between;
+  width:100%;
+}
+.spot-card .card-copy .spot-trigger span {display:grid;place-items:center;width:32px;height:32px;border-radius:var(--radius-xs);background:var(--color-surface);font-size:1.15rem}
+@media(hover:hover) {
+  .spot-card.service-card:hover {border-color:var(--color-focus);box-shadow:0 8px 22px #24203d0c}
+  .spot-card .card-copy .spot-trigger:hover span {background:var(--blue);color:var(--color-white)}
+}
+@media(prefers-reduced-motion:reduce){.spot-card.service-card{transition:none}}

@@ -423,56 +423,10 @@ h3 {
   padding: 32px 0 clamp(72px, 9vw, 120px);
 }
 
-.footer {
-  color: var(--color-white);
-  position: relative;
-  padding: 48px 0 var(--space-lg);
-}
 
-.footgrid {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 0.8fr;
-  gap: var(--space-xl);
-}
 
-.footer p,
-.footer a:not(.logo) {
-  display: block;
-  color: #c9c1e0;
-  font-size: var(--type-small);
-  line-height: 1.7;
-  margin-top: 6px;
-}
 
-.footer h3 {
-  font-size: var(--type-base);
-  font-weight: 600;
-  margin-bottom: 10px;
-}
 
-.footer-wordmark {
-  font-size: clamp(3rem, 11vw, 9.25rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: normal;
-  color: #d6c9fa;
-  opacity: 0.19;
-  text-align: center;
-  margin-top: var(--space-lg);
-  white-space: nowrap;
-  overflow: hidden;
-  user-select: none;
-}
-.footbottom {
-  border-top: 1px solid #ffffff20;
-  color: #b8afd4;
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  font-size: var(--type-compact);
-  margin-top: var(--space-lg);
-  padding-top: var(--space-md);
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -488,7 +442,7 @@ h3 {
 }
 @media (max-width: 700px) {
   :root {
-    --head: 66px;
+    --head: 64px;
     --gutter: clamp(16px, 5vw, 20px);
     --section-space: 48px;
   }
@@ -555,17 +509,7 @@ h3 {
     align-items: start;
     flex-direction: column;
   }
-  .footgrid {
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
 
-  .footgrid > div:first-child {
-    grid-column: 1/-1;
-  }
-  .footbottom {
-    flex-wrap: wrap;
-  }
 }
 .experience {
   position: relative;
@@ -696,12 +640,6 @@ h3 {
   }
 }
 
-.header {
-  padding-bottom: 0;
-}
-.header .progress {
-  margin-bottom: 0;
-}
 #need {
   --journey: #5734c2;
   padding-block: clamp(32px, 4.5vw, 64px);
@@ -1450,15 +1388,6 @@ h3 {
   outline-offset: 3px;
   border-radius: 4px;
 }
-.footer a:not(.logo) {
-  min-height: var(--size-touch);
-  display: flex;
-  align-items: center;
-  width: fit-content;
-}
-.footer p {
-  max-width: 28ch;
-}
 .hero-foot a {
   display: inline-flex;
   align-items: center;
@@ -1467,8 +1396,7 @@ h3 {
 .hero-foot a:focus-visible {
   outline-color: #cdbbff;
 }
-.hero-foot span[dir="ltr"],
-.footbottom span[dir="ltr"] {
+.hero-foot span[dir="ltr"] {
   font-variant-numeric: tabular-nums;
 }
 .journey-track li b {

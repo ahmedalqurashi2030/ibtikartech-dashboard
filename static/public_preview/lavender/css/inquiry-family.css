@@ -280,14 +280,6 @@ legend {
   color: var(--color-white);
   border-bottom: 2px solid var(--color-accent-light);
 }
-.footer a:hover {
-  color: var(--color-white);
-}
-.footer a[aria-current="page"] {
-  color: var(--color-white);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 .final {
   padding: var(--space-lg) 0 80px;
 }
@@ -377,9 +369,6 @@ body:has(.review-dialog[open]) {
   }
   .final {
       padding: var(--space-sm) 0 48px;
-  }
-  .footer {
-      padding-top: var(--space-xl);
   }
   .review-dialog {
       padding: 17px;

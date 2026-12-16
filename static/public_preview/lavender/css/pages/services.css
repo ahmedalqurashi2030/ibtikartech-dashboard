@@ -377,10 +377,6 @@
   margin-top: 12px;
 }
 
-.footer {
-  background: transparent;
-  padding: 48px 0 24px;
-}
 
 @media (max-width: 980px) {
   .domain-commerce,
@@ -544,9 +540,6 @@
   .final {
     padding: 12px 0 44px;
   }
-  .footer {
-    padding-top: 32px;
-  }
 }
 @media (max-width: 360px) {
   .domain-commerce {
@@ -624,9 +617,8 @@
     grid-template-columns: 72px minmax(0, 1fr);
     align-items: start;
   }
-  .row-action {
+  .service-row > .spot-trigger {
     grid-column: 2;
     justify-self: start;
-    margin-top: 2px;
   }
 }

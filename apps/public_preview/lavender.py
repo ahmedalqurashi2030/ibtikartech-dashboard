@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from django.templatetags.static import static
+from django.urls import reverse
 
 from .manifest import REQUIRED_PAGES
 
@@ -45,20 +46,34 @@ def article_context(page):
     return {}
 
 
+def _public_service(service):
+    return {
+        **service,
+        "detail_url": reverse(f"services:{service['id']}"),
+        "image": {
+            **service["image"],
+            "src": static(f"public_preview/lavender{service['image']['src']}"),
+        },
+    }
+
+
+def catalog_detail_context(slug):
+    for group in _CATALOG:
+        for service in group["services"]:
+            if service["id"] == slug:
+                return {
+                    "selected_service": _public_service(service),
+                    "category_title": group["title"],
+                    "category_url": reverse(f"public_preview:{group['slug']}"),
+                }
+    return None
+
+
 def catalog_context(page):
     groups = [
         {
             **group,
-            "services": [
-                {
-                    **service,
-                    "image": {
-                        **service["image"],
-                        "src": static(f"public_preview/lavender{service['image']['src']}"),
-                    },
-                }
-                for service in group["services"]
-            ],
+            "services": [_public_service(service) for service in group["services"]],
         }
         for group in _CATALOG
         if page in {"services", "contact", "request", group["slug"]}

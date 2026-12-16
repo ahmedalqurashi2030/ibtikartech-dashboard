@@ -1,20 +1,26 @@
 const header = document.querySelector(".header");
 const footer = document.querySelector(".footer");
-const progress = header.querySelector(".progress i");
 const menu = document.querySelector("#site-menu");
 const toggle = header.querySelector(".menu-toggle");
+const mobileNav = document.querySelector(".mobile-nav");
+const menuTriggers = [...document.querySelectorAll('button[aria-controls="site-menu"]')];
+let menuOpener = toggle;
 
-toggle.addEventListener("click", () => {
-  if (menu.open) return;
-  menu.showModal();
-  toggle.setAttribute("aria-expanded", "true");
-});
+for (const trigger of menuTriggers) {
+  trigger.addEventListener("click", () => {
+    if (menu.open) return;
+    menuOpener = trigger;
+    menu.showModal();
+    for (const control of menuTriggers) control.setAttribute("aria-expanded", "true");
+  });
+}
 menu
   .querySelector(".menu-close")
   ?.addEventListener("click", () => menu.close());
 menu.addEventListener("close", () => {
-  toggle.setAttribute("aria-expanded", "false");
-  toggle.focus({ preventScroll: true });
+  for (const control of menuTriggers) control.setAttribute("aria-expanded", "false");
+  const focusTarget = menuOpener.getClientRects().length ? menuOpener : toggle;
+  focusTarget.focus({ preventScroll: true });
 });
 menu.addEventListener("click", (event) => {
   const link = event.target.closest("a");
@@ -39,21 +45,31 @@ const hero = main.querySelector(
   ".services-hero, .contact-hero, .request-hero, .legal-hero",
 );
 const closeSection = main.querySelector(".cta");
+const visualHero = main.querySelector(
+  ".hero, .services-hero, .contact-hero, .request-hero, .legal-hero, .platform-hero, .articles-hero, .article-hero, .notfound, .service-commerce-hero",
+);
 
-function updateProgress() {
-  const range = document.documentElement.scrollHeight - window.innerHeight;
-  const fraction =
-    range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
-  progress.style.width = 100 * fraction + "%";
+function updateHeaderSurface() {
+  // Preserve the real hero backdrop until its lower fade approaches the header.
+  const pastHero = visualHero
+    ? visualHero.getBoundingClientRect().bottom <= header.offsetHeight + 120
+    : window.scrollY > 0;
+  header.classList.toggle("is-past-hero", window.scrollY > 0 && pastHero);
 }
 
 function updateLayout() {
+  const navHeight = mobileNav?.offsetHeight || 0;
+  if (navHeight) {
+    document.documentElement.style.setProperty("--mobile-nav-measured", navHeight + "px");
+  } else {
+    document.documentElement.style.removeProperty("--mobile-nav-measured");
+  }
   document.documentElement.style.setProperty(
     "--head",
     header.offsetHeight + "px",
   );
   if (experience && hero && closeSection && page !== "index") {
-    const height = hero.offsetHeight;
+    const height = hero.offsetHeight + header.offsetHeight;
     const origin = experience.getBoundingClientRect().top;
     experience.style.setProperty("--hero-height", height + "px");
     experience.style.setProperty(
@@ -83,7 +99,7 @@ function updateLayout() {
       Math.round(footer.getBoundingClientRect().top - origin) + "px",
     );
   }
-  updateProgress();
+  updateHeaderSurface();
 }
 
 let frame = 0;
@@ -93,7 +109,7 @@ window.addEventListener(
     if (frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
-      updateProgress();
+      updateHeaderSurface();
     });
   },
   { passive: true },
@@ -101,6 +117,9 @@ window.addEventListener(
 const observer = new ResizeObserver(updateLayout);
 observer.observe(header);
 observer.observe(main);
+if (mobileNav) observer.observe(mobileNav);
 if (hero) observer.observe(hero);
+if (visualHero && visualHero !== hero) observer.observe(visualHero);
+window.addEventListener("pageshow", updateLayout);
 updateLayout();
 window.IBTIKAR_ANALYTICS?.init();

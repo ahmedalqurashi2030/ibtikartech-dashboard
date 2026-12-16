@@ -6,7 +6,6 @@
   overflow: clip;
 }
 .experience:has(.editorial-page) .atmosphere { display: none; }
-.experience:has(.editorial-page) > .footer { background: var(--navy); }
 .editorial-page { color: var(--ink); }
 .editorial-page [hidden] { display: none !important; }
 .editorial-page .wrap { min-width: 0; }
@@ -14,7 +13,7 @@
 .editorial-page :is(.platform-hero,.notfound) {
   color: var(--color-white);
   background: radial-gradient(ellipse at 14% 18%, #5734c255, transparent 55%), linear-gradient(145deg, var(--navy), #302455);
-  padding: clamp(40px, 6vw, 78px) 0 clamp(48px, 8vw, 96px);
+  padding: calc(var(--head) + clamp(40px, 6vw, 78px)) 0 clamp(48px, 8vw, 96px);
 }
 .editorial-page :is(.platform-hero__grid,.split-layout) {
   display: grid;
@@ -105,7 +104,7 @@
 .editorial-page :is(.articles-hero,.article-hero) {
  color: var(--color-white);
  background: radial-gradient(ellipse at 15% 20%,#5734c24a,transparent 55%),linear-gradient(180deg,var(--navy) 0%,#201c46 calc(100% - 68px),#8881aa calc(100% - 28px),var(--color-surface) 100%);
- padding:24px 0 76px;
+ padding:calc(var(--head) + 24px) 0 76px;
 }
 .editorial-page .articles-hero__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:var(--space-lg);padding-bottom:var(--space-sm)}
 .editorial-page .articles-hero h1{font-size:var(--type-h1);line-height:1.22;max-width:none}
@@ -178,13 +177,13 @@
  .editorial-page .articles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:700px){
- .editorial-page .articles-hero{padding:18px 0 62px}
+ .editorial-page .articles-hero{padding:calc(var(--head) + 18px) 0 62px}
  .editorial-page .articles-hero__grid{grid-template-columns:minmax(0,1fr);gap:var(--space-xs);padding-bottom:6px}
  .editorial-page .editorial-art{max-height:165px;width:min(100%,350px);margin-inline:auto}
  .editorial-page .article-filters{flex-wrap:nowrap;overflow-x:auto;padding:4px;scrollbar-width:thin}
  .editorial-page .article-filter{white-space:nowrap;flex:none}
  .editorial-page .articles-grid,.editorial-page .related-articles .articles-grid,.editorial-page .article-steps{grid-template-columns:minmax(0,1fr);gap:var(--space-lg)}
- .editorial-page .article-hero{padding:18px 0 82px}
+ .editorial-page .article-hero{padding:calc(var(--head) + 18px) 0 82px}
  .editorial-page .article-cover{margin-top:-42px;border-radius:var(--radius-sm)}
  .editorial-page .article-content-section{padding-top:var(--space-lg)}
  .editorial-page .article-body{line-height:1.9}

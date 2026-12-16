@@ -1,33 +1,19 @@
 {% for group in lavender_groups %}
   {% for service in group.services %}
-    <article
-      class="spot-card {% if page_key == 'services' %}service-row{% else %}service-card{% endif %}{% if page_key == 'websites' %} spot-webcard{% endif %}"
+    <article class="spot-card {% if page_key == 'services' %}service-row{% else %}service-card{% endif %}"
       {% if page_key == 'services' %}data-category="{{ group.domain }}" data-goal="{{ service.goal }}"{% endif %}
-      {% if page_key == 'ecommerce' %}data-stage="{{ service.stage|default:'improve' }}"{% endif %}
-    >
-      <div class="{% if page_key == 'services' %}row-thumb thumb-{{ group.domain }}{% elif page_key == 'ecommerce' or page_key == 'websites' %}card-art{% else %}service-art{% endif %}">
+      {% if page_key == 'ecommerce' %}data-stage="{{ service.stage|default:'improve' }}"{% endif %}>
+      <div class="{% if page_key == 'services' %}row-thumb thumb-{{ group.domain }}{% else %}card-art{% endif %}">
         <img src="{{ service.image.src }}" width="{{ service.image.width }}" height="{{ service.image.height }}"
              class="service-image" alt="" decoding="async" loading="lazy">
       </div>
-      {% if page_key == 'services' %}
-        <div class="service-text">
-          <span class="service-cat">{{ group.title }}</span>
-          <h3>{{ service.title }}</h3>
-          <p>{{ service.desc }}</p>
-        </div>
-      {% elif page_key == 'ecommerce' or page_key == 'websites' %}
-        <div class="card-copy">
-          <h3>{{ service.title }}</h3>
-          <p>{{ service.desc }}</p>
-          {% include "public_preview/lavender/components/service_action.html" %}
-        </div>
-      {% else %}
+      <div class="{% if page_key == 'services' %}service-text{% else %}card-copy{% endif %}">
+        {% if page_key == 'services' %}<span class="service-cat">{{ group.title }}</span>{% endif %}
         <h3>{{ service.title }}</h3>
         <p>{{ service.desc }}</p>
-      {% endif %}
-      {% if page_key != 'ecommerce' and page_key != 'websites' %}
-        {% include "public_preview/lavender/components/service_action.html" %}
-      {% endif %}
+        {% if page_key != 'services' %}{% include "public_preview/lavender/components/service_action.html" %}{% endif %}
+      </div>
+      {% if page_key == 'services' %}{% include "public_preview/lavender/components/service_action.html" %}{% endif %}
     </article>
   {% endfor %}
 {% endfor %}

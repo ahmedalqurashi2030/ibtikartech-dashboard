@@ -1,0 +1,22 @@
+<nav class="mobile-nav" aria-label="التنقل السفلي">
+  <a href="{% url 'public_preview:home' %}"{% if page_key == 'index' %} aria-current="page"{% endif %}>
+    <span class="mobile-nav-icon"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></span>
+    <span>الرئيسية</span>
+  </a>
+  <a href="{% url 'services:index' %}"{% if page_key == 'services' %} aria-current="page"{% elif request.resolver_match.namespace == 'services' or page_key == 'ecommerce' or page_key == 'websites' or page_key == 'brand-content' or page_key == 'growth' or page_key == 'custom-systems' %} aria-current="location"{% endif %}>
+    <span class="mobile-nav-icon"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span>
+    <span>الخدمات</span>
+  </a>
+  <button class="mobile-nav-menu" type="button" aria-controls="site-menu" aria-expanded="false" aria-haspopup="dialog" aria-label="فتح القائمة الرئيسية">
+    <span class="mobile-nav-icon"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#menu-four-dots"></use></svg></span>
+    <span>القائمة</span>
+  </button>
+  <a href="{% url 'public_preview:tharaa' %}"{% if page_key == 'tharaa' %} aria-current="page"{% endif %}>
+    <span class="mobile-nav-icon"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7h14l2 14H3L5 7ZM8 8V6a4 4 0 0 1 8 0v2"/></svg></span>
+    <span>ثراء</span>
+  </a>
+  <a href="{% url 'public_preview:contact' %}"{% if page_key == 'contact' %} aria-current="page"{% elif page_key == 'request' %} aria-current="location"{% endif %}>
+    <span class="mobile-nav-icon"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a9 9 0 0 1-9 9 9 9 0 0 1-4-.9L3 21l1.4-4.8a9 9 0 1 1 16.6-4.7Z"/></svg></span>
+    <span>تواصل</span>
+  </a>
+</nav>

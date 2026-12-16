@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const base = process.env.BASE_URL || 'http://127.0.0.1:8000';
+const catalogDetailSlugs = ['corporate','landing','platform','brand-new','brand-refresh','brand-content','analytics','conversion','api','automation','custom-dashboard'];
 const routes = [
  '/', '/services/', '/ecommerce/', '/websites/', '/brand-content/', '/growth/',
  '/custom-systems/', '/tharaa/', '/portfolio/', '/knowledge/', '/about/', '/contact/',
@@ -9,7 +10,8 @@ const routes = [
  '/knowledge/website-cost-saudi/', '/knowledge/automation-first/',
  '/services/store-launch/', '/services/storefront-customization/',
  '/services/store-redesign/', '/services/product-page-optimization/',
- '/services/ecommerce-growth/', '/services/ecommerce-support/', '/services/seo/', '/404/'
+ '/services/ecommerce-growth/', '/services/ecommerce-support/', '/services/seo/',
+ ...catalogDetailSlugs.map(slug => `/services/${slug}/`), '/404/'
 ];
 (async () => {
  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] });
@@ -29,6 +31,29 @@ const routes = [
     assert.equal(await page.locator('main#main-content').count(), 1, route);
     assert.equal(await page.locator('html').getAttribute('dir'), 'rtl', route);
     assert.equal(await page.locator('link[rel=canonical]').count(), 1, route);
+    const bottomNav = page.locator('.mobile-nav');
+    assert.equal(await bottomNav.count(), 1, route);
+    assert.equal(await bottomNav.isVisible(), width <= 700, route);
+    assert.equal(await bottomNav.locator(':scope > a, :scope > button').count(), 5, route);
+    const activeHref = route === '/' ? '/' : route === '/tharaa/' ? '/tharaa/' : ['/contact/', '/request/'].includes(route) ? '/contact/' : (route.startsWith('/services/') || ['/ecommerce/', '/websites/', '/brand-content/', '/growth/', '/custom-systems/'].includes(route)) ? '/services/' : null;
+    const current = bottomNav.locator('[aria-current]');
+    assert.equal(await current.count(), activeHref ? 1 : 0, route);
+    if (activeHref) assert.equal(await current.getAttribute('href'), activeHref, route);
+    if (width <= 700) {
+     assert.equal(await bottomNav.evaluate(el => getComputedStyle(el).position), 'fixed', route);
+     await page.waitForFunction(() => {
+      const nav = document.querySelector('.mobile-nav');
+      return parseFloat(getComputedStyle(document.body).paddingBottom) >= nav.offsetHeight;
+     });
+    }
+    assert.equal(await page.locator('.header .progress').count(), 0, route);
+    const headerSurface = await page.locator('.header').evaluate(el => {
+     const style = getComputedStyle(el);
+     return { background: style.backgroundColor, border: style.borderBottomWidth, height: el.offsetHeight };
+    });
+    assert.equal(headerSurface.background, 'rgba(0, 0, 0, 0)', route);
+    assert.equal(headerSurface.border, '0px', route);
+    assert.equal(await page.locator('.experience').evaluate(el => Math.round(el.getBoundingClientRect().top)), 0, route);
     const tokens = await page.evaluate(() => {
      const style = getComputedStyle(document.documentElement);
      return ['--color-white', '--radius-dialog', '--size-control', '--shadow-dialog', '--duration-ui'].map(name => style.getPropertyValue(name).trim());
@@ -60,20 +85,62 @@ const routes = [
    await page.locator('#cap [data-tab="web"]').click();
    assert.equal(await page.locator('#cap [data-art="web"]').getAttribute('data-src'), null);
    await page.waitForFunction(() => document.querySelector('#cap [data-art="web"]').currentSrc.includes('hero-websites'));
+   await page.evaluate(() => window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'}));
+   await page.waitForFunction(() => document.querySelector('.header').classList.contains('is-past-hero'));
+   assert.equal(await page.locator('.header').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(17, 19, 43)');
+   await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
+   await page.waitForFunction(() => !document.querySelector('.header').classList.contains('is-past-hero'));
    await page.locator('.menu-toggle').click();
    await page.locator('#site-menu[open]').waitFor();
    await page.keyboard.press('Escape');
    await page.locator('#site-menu[open]').waitFor({state:'hidden'});
    assert.equal(await page.locator('.menu-toggle').evaluate(el => el === document.activeElement), true);
+   if (width <= 700) {
+    const bottomToggle = page.locator('.mobile-nav-menu');
+    await bottomToggle.click();
+    await page.locator('#site-menu[open]').waitFor();
+    assert.equal(await bottomToggle.getAttribute('aria-expanded'), 'true');
+    assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'true');
+    await page.locator('.menu-close').click();
+    await page.locator('#site-menu[open]').waitFor({state:'hidden'});
+    await page.waitForFunction(() => document.querySelector('.mobile-nav-menu').getAttribute('aria-expanded') === 'false');
+    assert.equal(await bottomToggle.evaluate(el => el === document.activeElement), true);
+    await page.evaluate(() => window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'}));
+    const footerClear = await page.evaluate(() => document.querySelector('.footer').getBoundingClientRect().bottom <= document.querySelector('.mobile-nav').getBoundingClientRect().top + 1);
+    assert.equal(footerClear, true, 'Footer must clear the fixed mobile navigation');
+    await page.locator('.mobile-nav a[href="/services/"]').click();
+    await page.waitForURL(base + '/services/');
+   }
    await page.goto(base + '/services/');
    assert.equal(await page.locator('[data-spot]').count(), 18);
    await page.locator('[data-spot]').first().click();
    await page.locator('#service-spotlight[open]').waitFor();
    assert.equal(await page.locator('link[href*="spotlight-dialog.css"]').count(), 1);
    assert.equal(await page.locator('#service-spotlight').evaluate(el => getComputedStyle(el).display), 'flex');
-   assert.match(await page.locator('#spot-cta').getAttribute('href'), /\/request\/\?service=/);
+   assert.match(await page.locator('#spot-cta').getAttribute('href'), /(?:\/request\/\?service=|https:\/\/wa\.me\/)/);
+   const detailHref = await page.locator('#spot-details').getAttribute('href');
+   assert.match(detailHref, /\/services\/[^/]+\/$/);
+   assert.equal(await page.locator('#spot-details').isVisible(), true);
+   assert.equal((await page.request.get(new URL(detailHref, base).href)).status(), 200);
    await page.locator('.spot-close').click();
    await page.locator('#service-spotlight[open]').waitFor({state:'hidden'});
+   // Verify consistent compact cards and both preview actions across every category.
+   for (const route of ['/ecommerce/', '/websites/', '/brand-content/', '/growth/', '/custom-systems/']) {
+    await page.goto(base + route);
+    const card = page.locator('.spot-card.service-card').first();
+    assert.equal(await card.evaluate(el => getComputedStyle(el).borderTopLeftRadius), '12px');
+    const trigger = card.locator('[data-spot]');
+    const requestHref = await trigger.getAttribute('data-request-href');
+    const detailsHref = await trigger.getAttribute('href');
+    await trigger.click();
+    await page.locator('#service-spotlight[open]').waitFor();
+    assert.equal(new URL(await page.locator('#spot-cta').getAttribute('href'), base).href, new URL(requestHref, base).href);
+    assert.equal(new URL(await page.locator('#spot-details').getAttribute('href'), base).href, new URL(detailsHref, base).href);
+    assert.equal(await page.locator('#spot-details').isVisible(), true);
+    await page.keyboard.press('Escape');
+    await page.locator('#service-spotlight[open]').waitFor({state:'hidden'});
+    assert.equal(await trigger.evaluate(el => el === document.activeElement), true);
+   }
    // The same vertical interaction is used by the three similar service labs.
    for (const [route, selector] of [
     ['/brand-content/', '[data-brand]'],
@@ -162,6 +229,6 @@ const routes = [
    assert.deepEqual(errors, []);
    await page.close();
   }
-  console.log('Verified 27 active routes at both viewport widths and key interactions.');
+  console.log(`Verified ${routes.length} active routes at both viewport widths and key interactions.`);
  } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -426,15 +426,6 @@
   outline: 2px solid var(--blue);
   outline-offset: 4px;
 }
-.footer a:not(.logo) {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  width: fit-content;
-}
-.footer p {
-  max-width: 30ch;
-}
 
 .hero-explore {
   display: inline-flex;
@@ -615,9 +606,6 @@
   }
   .final {
     padding: 18px 0 62px;
-  }
-  .footer {
-    padding-top: 32px;
   }
 }
 @media (max-width: 360px) {

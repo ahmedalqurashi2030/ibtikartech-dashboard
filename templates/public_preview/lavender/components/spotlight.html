@@ -1,31 +1,21 @@
 {% load static %}
-<dialog
-  aria-describedby="spot-desc"
-  aria-labelledby="spot-title"
-  class="spotlight"
-  id="service-spotlight"
-  data-stylesheet="{% static 'public_preview/lavender/css/spotlight-dialog.css' %}"
-  ><div class="spot-head"
-    ><span>معاينة الخدمة</span
-    ><button aria-label="إغلاق معاينة الخدمة" class="spot-close" type="button"
-      >×</button
-    ></div
-  ><div class="spot-body"
-    ><div aria-hidden="true" class="spot-visual"></div
-    ><div class="spot-info"
-      ><h2 id="spot-title" tabindex="-1"></h2><p id="spot-desc"></p
-      ><h3>نطاق مقترح للخدمة</h3><ul class="spot-items"></ul
-      ><details class="spot-more"
-        ><summary><span>عرض المزيد عن الخدمة</span></summary
-        ><p></p></details></div></div
-  ><div class="spot-footer"
-    ><a
-      data-analytics="quote_request"
-      data-analytics-label="اطلب عرض سعر ←"
-      href="{% url 'public_preview:request' %}"
-      id="spot-cta"
-      >اطلب عرض سعر <span aria-hidden="true">←</span></a
-    ><small>يُحدد النطاق والسعر بعد مراجعة احتياجك.</small></div
-  ></dialog
->
+<dialog aria-describedby="spot-desc" aria-labelledby="spot-title" class="spotlight" id="service-spotlight"
+        data-stylesheet="{% static 'public_preview/lavender/css/spotlight-dialog.css' %}">
+  <div class="spot-head"><span>معاينة الخدمة</span><button aria-label="إغلاق معاينة الخدمة" class="spot-close" type="button">×</button></div>
+  <div class="spot-body">
+    <div aria-hidden="true" class="spot-visual"></div>
+    <div class="spot-info">
+      <h2 id="spot-title" tabindex="-1"></h2><p id="spot-desc"></p>
+      <h3>نطاق مقترح للخدمة</h3><ul class="spot-items"></ul>
+      <details class="spot-more"><summary><span>عرض المزيد عن الخدمة</span></summary><p></p></details>
+    </div>
+  </div>
+  <div class="spot-footer">
+    <div class="spot-actions">
+      <a class="btn primary" id="spot-cta" href="{% url 'public_preview:request' %}" data-analytics="quote_request"><span id="spot-cta-label">اطلب الخدمة</span><span aria-hidden="true">←</span></a>
+      <a class="btn spot-details" id="spot-details" href="{% url 'services:index' %}">تفاصيل الخدمة <span aria-hidden="true">←</span></a>
+    </div>
+    <small>يُحدد النطاق والسعر بعد مراجعة احتياجك.</small>
+  </div>
+</dialog>
 {{ lavender_services|json_script:"spot-data" }}

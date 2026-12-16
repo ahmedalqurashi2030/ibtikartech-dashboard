@@ -34,7 +34,7 @@
           <li>اختبار Desktop وTablet وMobile</li>
         </ul>
         <div class="service-commerce-actions">
-          <a class="btn primary" href="{% url 'public_preview:request' %}?service=store-launch&source=service-hero" data-analytics="quote_request" data-analytics-label="store launch hero">ابدأ تشخيص وإطلاق متجرك</a>
+          {% include "public_preview/lavender/components/service_request_button.html" with slug="store-launch" source="service-hero" classes="btn primary" analytics_label="store launch hero" %}
           <a class="service-text-link" href="#decision-center">لماذا نفشل في الإطلاق؟ ←</a>
         </div>
       </div>
@@ -253,14 +253,14 @@
         <p>أرسل الفكرة وحالة المحتوى لكي نحدد النطاق بشكل أدق مع خبرائنا.</p>
       </div>
       <div class="cta-actions">
-        <a class="btn white" href="{% url 'public_preview:request' %}?service=store-launch&source=service-final" data-analytics="quote_request" data-analytics-label="store launch final">ابدأ التشخيص</a>
+        {% include "public_preview/lavender/components/service_request_button.html" with slug="store-launch" source="service-final" classes="btn white" analytics_label="store launch final" %}
       </div>
     </div>
   </div>
 </section>
 <!-- Sticky Mobile CTA -->
 <div class="service-sticky-cta" aria-hidden="true" inert>
-  <a class="btn primary" href="{% url 'public_preview:request' %}?service=store-launch&source=service-sticky" data-analytics="quote_request" data-analytics-label="store launch sticky">بدء إطلاق المتجر</a>
+  {% include "public_preview/lavender/components/service_request_button.html" with slug="store-launch" source="service-sticky" classes="btn primary" analytics_label="store launch sticky" %}
 </div>
 </main>
 {% endblock %}

@@ -1,0 +1,3 @@
+{% load lavender_service_actions %}
+{% service_request slug source as action %}
+<a class="{{ classes }}" href="{{ action.href }}" data-analytics="{{ action.event }}" data-analytics-label="{{ analytics_label }}">{{ action.label }} <span aria-hidden="true">←</span></a>
