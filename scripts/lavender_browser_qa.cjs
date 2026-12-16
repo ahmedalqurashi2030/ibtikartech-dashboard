@@ -71,7 +71,11 @@ const routes = [
    await page.locator('#service-spotlight[open]').waitFor();
    assert.equal(await page.locator('link[href*="spotlight-dialog.css"]').count(), 1);
    assert.equal(await page.locator('#service-spotlight').evaluate(el => getComputedStyle(el).display), 'flex');
-   assert.match(await page.locator('#spot-cta').getAttribute('href'), /\/request\/\?service=/);
+   assert.match(await page.locator('#spot-cta').getAttribute('href'), /(?:\/request\/\?service=|https:\/\/wa\.me\/)/);
+   const detailHref = await page.locator('#spot-details').getAttribute('href');
+   assert.match(detailHref, /\/services\/[^/]+\/$/);
+   assert.equal(await page.locator('#spot-details').isVisible(), true);
+   assert.equal((await page.request.get(base + detailHref)).status(), 200);
    await page.locator('.spot-close').click();
    await page.locator('#service-spotlight[open]').waitFor({state:'hidden'});
    // The same vertical interaction is used by the three similar service labs.

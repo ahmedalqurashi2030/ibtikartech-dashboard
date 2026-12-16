@@ -6,6 +6,8 @@ const body = dialog.querySelector(".spot-body");
 const more = dialog.querySelector(".spot-more");
 const visual = dialog.querySelector(".spot-visual");
 const cta = dialog.querySelector("#spot-cta");
+const details = dialog.querySelector("#spot-details");
+const ctaLabel = dialog.querySelector("#spot-cta-label");
 let trigger;
 let stylesReady;
 let opening = false;
@@ -66,7 +68,7 @@ async function open(link) {
   try {
     await prepareDialogStyles();
   } catch {
-    // The original request link remains usable if a preview asset fails.
+    // The canonical service detail remains usable if a preview asset fails.
     window.location.assign(link.href);
     return;
   } finally {
@@ -90,7 +92,12 @@ async function open(link) {
   image.className = "service-image";
   image.src = service.image.src;
   visual.replaceChildren(image);
-  cta.href = link.href;
+  details.href = link.href;
+  cta.href = link.dataset.requestHref;
+  ctaLabel.textContent = link.dataset.requestLabel;
+  cta.dataset.analytics = link.dataset.requestEvent;
+  cta.dataset.analyticsLabel = service.title;
+  cta.dataset.serviceId = service.id;
   dialog.showModal();
   body.scrollTop = 0;
   title.focus({ preventScroll: true });

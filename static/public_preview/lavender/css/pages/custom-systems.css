@@ -76,9 +76,6 @@
   margin-top: 6px;
 }
 
-.service-card h3 {
-  font-size: 1.25rem;
-}
 
 @media (max-width: 700px) {
   .services-hero {
@@ -279,12 +276,6 @@
 .live-status {
   font-size: 0.8125rem !important;
   min-height: 1.75em;
-}
-.service-card .text-action {
-  margin-top: auto;
-}
-.service-card h3 {
-  line-height: 1.5;
 }
 .section-head .intro {
   max-width: 34rem;
