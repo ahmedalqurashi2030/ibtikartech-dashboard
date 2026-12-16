@@ -8,6 +8,7 @@
       "items": [
         {
           "kind": "platform",
+          "brands": "سلة · زد · Shopify · WooCommerce (WordPress)",
           "title": "المنصة المناسبة لنشاطك",
           "description": "نوازن بين احتياجاتك والتكلفة والمرونة قبل اختيار منصة المتجر."
         },
@@ -23,6 +24,7 @@
         },
         {
           "kind": "connect",
+          "brands": "Facebook · Instagram · TikTok · Snapchat · Google Search Console · Google Analytics",
           "title": "متجر متصل بقنوات النمو",
           "description": "تهيئة قنوات الإعلان والقياس والتتبع وفق الأدوات المتاحة والنطاق المتفق عليه."
         },

@@ -375,6 +375,8 @@
 .delivery-art { display: block; width: 100%; height: auto; max-width: 360px; aspect-ratio: 320 / 176; overflow: visible; }
 .delivery-item--connect .delivery-art { max-width: 430px; aspect-ratio: 320 / 196; }
 .delivery-item--launch .delivery-art { max-width: 320px; }
+.delivery-brands { font-size: var(--type-small); line-height: 1.6; color: var(--muted); text-align: center; overflow-wrap: anywhere; }
+.delivery-item--connect .delivery-brands { color: var(--color-hero-copy); }
 .delivery-note { margin-block-start: var(--space-lg); padding-block-start: var(--space-md); border-block-start: 1px solid var(--line); color: var(--muted); font-size: var(--type-small); line-height: 1.8; }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .delivery-art { transition: transform var(--duration-preview) var(--ease-standard); }

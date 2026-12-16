@@ -17,6 +17,9 @@
             <p>{{ item.description }}</p>
           </div>
           {% include "public_preview/lavender/components/delivery_scene.html" with kind=item.kind only %}
+          {% if item.brands %}
+            <p class="delivery-brands">{{ item.brands }}</p>
+          {% endif %}
         </li>
       {% endfor %}
     </ol>
