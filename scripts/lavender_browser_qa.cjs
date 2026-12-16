@@ -141,6 +141,18 @@ const routes = [
     await page.locator('#service-spotlight[open]').waitFor({state:'hidden'});
     assert.equal(await trigger.evaluate(el => el === document.activeElement), true);
    }
+   await page.goto(base + '/ecommerce/');
+   const delivery = page.locator('#scope.delivery-section');
+   assert.equal(await delivery.count(), 1);
+   assert.equal(await delivery.locator('.delivery-item').count(), 8);
+   assert.equal(await delivery.locator('.delivery-art').count(), 8);
+   assert.equal(await delivery.locator('h3').count(), 8);
+   assert.equal(await delivery.locator('.delivery-note').count(), 1);
+   assert.equal(await page.locator('.scope-grid').count(), 0);
+   assert.ok(await delivery.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+   const wide = await delivery.locator('.delivery-item--platform').boundingBox();
+   const small = await delivery.locator('.delivery-item--payment').boundingBox();
+   assert.ok(wide && small && (width <= 700 ? Math.abs(wide.width-small.width) < 2 : wide.width > small.width));
    // The same vertical interaction is used by the three similar service labs.
    for (const [route, selector] of [
     ['/brand-content/', '[data-brand]'],

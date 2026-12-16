@@ -1,0 +1,26 @@
+{% if delivery.items %}
+<section class="section delivery-section" id="scope" aria-labelledby="delivery-heading">
+  <div class="wrap">
+    <div class="delivery-heading">
+      <div>
+        <div class="eyebrow">{{ delivery.eyebrow }}</div>
+        <h2 id="delivery-heading">{{ delivery.title }}</h2>
+      </div>
+      <p class="intro">{{ delivery.intro }}</p>
+    </div>
+    <ol class="delivery-grid" role="list">
+      {% for item in delivery.items %}
+        <li class="delivery-item delivery-item--{{ item.kind }}">
+          <div class="delivery-copy">
+            <span class="delivery-number" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+          </div>
+          {% include "public_preview/lavender/components/delivery_scene.html" with kind=item.kind only %}
+        </li>
+      {% endfor %}
+    </ol>
+    <p class="delivery-note">{{ delivery.note }}</p>
+  </div>
+</section>
+{% endif %}
