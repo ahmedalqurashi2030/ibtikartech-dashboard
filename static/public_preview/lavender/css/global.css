@@ -680,24 +680,6 @@ body:has(.site-menu[open]) {
 .footer a:focus-visible {
   outline-color: var(--color-accent-light);
 }
-.footer .footer-request {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  width: fit-content;
-  min-height: var(--size-touch);
-  max-width: 100%;
-  margin-block-start: var(--space-sm);
-  padding: var(--space-xs) var(--space-md);
-  border-radius: var(--radius-button);
-  background: var(--color-accent-light);
-  color: var(--navy);
-  font-size: var(--type-small);
-  font-weight: 700;
-}
-.footer-request:hover {
-  background: var(--color-white);
-}
 .footbottom {
   display: flex;
   flex-wrap: wrap;

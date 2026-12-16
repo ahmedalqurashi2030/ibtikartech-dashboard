@@ -62,7 +62,7 @@ def test_shared_footer_uses_configured_social_links_and_original_credential(clie
     footer_html = response.content.decode().split('<footer class="footer">', 1)[1].split("</footer>", 1)[0]
     for value in (config.phone_number, config.whatsapp_number, config.contact_email):
         assert f'<bdi dir="ltr">{value}</bdi>' in footer_html
-    assert any(a.get("data-analytics") == "quote_request" for a in parser.links)
+    assert not any(a.get("data-analytics") == "quote_request" for a in parser.links)
     assert len(parser.images) == 1
     assert "freelance-logo" in parser.images[0]["src"]
     assert parser.images[0]["src"].endswith(".png")
