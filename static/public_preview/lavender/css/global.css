@@ -658,7 +658,7 @@ body:has(.site-menu[open]) {
   width: var(--size-touch);
   height: var(--size-touch);
   border: 1px solid var(--color-crumb);
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-pill);
   color: var(--color-hero-copy);
 }
 .footer-social a:hover,
