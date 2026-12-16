@@ -140,3 +140,19 @@ LEGACY_PAGE_URL_NAMES = {
         "404.html",
     )
 }
+
+
+# Named, allowlisted catalog details share one template; they are not Wagtail slug routes.
+CATALOG_DETAIL_SLUGS = (
+    "corporate",
+    "landing",
+    "platform",
+    "brand-new",
+    "brand-refresh",
+    "brand-content",
+    "analytics",
+    "conversion",
+    "api",
+    "automation",
+    "custom-dashboard",
+)

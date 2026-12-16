@@ -30,7 +30,7 @@ body:has(.spotlight[open]) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px var(--space-lg);
+  padding: var(--space-sm) var(--space-lg);
   border-bottom: 1px solid #ece6f5;
   gap: var(--space-sm);
 }
@@ -45,7 +45,7 @@ body:has(.spotlight[open]) {
   display: grid;
   place-items: center;
   border: 1px solid #e4dcef;
-  border-radius: 50%;
+  border-radius: var(--radius-xs);
   background: var(--color-white);
   color: #38245e;
   font-size: 25px;
@@ -61,12 +61,12 @@ body:has(.spotlight[open]) {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: start;
-  gap: 30px;
-  padding: 28px;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
 }
 .spot-visual {
   min-width: 0;
-  border-radius: var(--radius-dialog);
+  border-radius: var(--radius-xs);
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -149,37 +149,17 @@ body:has(.spotlight[open]) {
   margin: 0 0 var(--space-xs);
 }
 .spot-footer {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
-  padding: 14px var(--space-lg);
-  border-top: 1px solid #ece6f5;
-  background: var(--color-white);
+  flex:none;
+  padding:var(--space-md) var(--space-lg);
+  border-top:1px solid var(--line);
+  background:var(--color-white);
 }
-.spot-footer a {
-  min-height: var(--size-control);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-sm);
-  background: var(--blue);
-  color: var(--color-white);
-  font-weight: 600;
-  border-radius: var(--radius-control);
-  padding: 10px 20px;
-  text-align: center;
-  flex: 1;
-}
-.spot-footer a:hover {
-  background: #4526a8;
-}
-.spot-footer small {
-  font-size: 0.78rem;
-  color: var(--muted);
-  flex: 1;
-  line-height: 1.6;
-}
+.spot-actions {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--space-sm)}
+.spot-actions .btn {width:100%;min-width:0;white-space:normal;text-align:center}
+.spot-details {border:1px solid var(--blue);color:var(--blue);background:var(--color-white)}
+.spot-details:hover {background:var(--color-surface)}
+.spot-footer small {display:block;text-align:center;margin-top:var(--space-xs);font-size:var(--type-small);color:var(--muted);line-height:1.6}
+
 @keyframes spot-in {
   from {
     opacity: 0;
@@ -196,7 +176,7 @@ body:has(.spotlight[open]) {
     width: 100%;
     max-height: 92dvh;
     margin: 0;
-    border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+    border-radius: var(--radius-spotlight) var(--radius-spotlight) 0 0;
   }
   .spotlight[open] {
     animation-name: spot-sheet;
@@ -212,7 +192,7 @@ body:has(.spotlight[open]) {
     position: relative;
     top: auto;
     margin-bottom: var(--space-md);
-    border-radius: 15px;
+    border-radius: var(--radius-xs);
     background: transparent;
     aspect-ratio: auto;
   }
@@ -225,15 +205,10 @@ body:has(.spotlight[open]) {
   .spot-info h3 {
     margin-top: 14px;
   }
-  .spot-footer {
-    display: block;
-    padding: 12px 16px max(12px, env(safe-area-inset-bottom));
-  }
-  .spot-footer small {
-    display: block;
-    margin-top: 6px;
-    text-align: center;
-  }
+  .spot-footer {padding:var(--space-sm) var(--space-md) max(12px,env(safe-area-inset-bottom))}
+  .spot-actions {gap:var(--space-xs)}
+  .spot-actions .btn {padding:8px;font-size:var(--type-small)}
+  .spot-footer small {font-size:var(--type-compact)}
 }
 @keyframes spot-sheet {
   from {

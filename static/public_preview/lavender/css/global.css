@@ -82,7 +82,7 @@
   --radius-dialog: 20px;
   --radius-dialog-mobile: 17px;
   --radius-panel: 24px;
-  --radius-spotlight: 26px;
+  --radius-spotlight: var(--radius-sm);
   --radius-pill: 999px;
   --size-touch: 44px;
   --size-control: 48px;

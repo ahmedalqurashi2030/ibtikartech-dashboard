@@ -30,7 +30,7 @@
           <li>قياس وتوثيق للتغييرات بدل التعديلات العشوائية</li>
         </ul>
         <div class="service-commerce-actions">
-          <a class="btn primary" href="{% url 'public_preview:request' %}?service=seo&source=service-hero" data-analytics="quote_request" data-analytics-label="seo hero">اطلب تدقيق SEO</a>
+          {% include "public_preview/lavender/components/service_request_button.html" with slug="seo" source="service-hero" classes="btn primary" analytics_label="seo hero" %}
           <a class="service-text-link" href="#decision-center" data-open-service-tab="problems">ما الذي نراجعه؟ ←</a>
         </div>
       </div>
@@ -187,7 +187,7 @@
   <div class="wrap">
     <div class="cta">
       <div><span class="section-kicker">SEO AUDIT</span><h2>ابدأ من المشكلة التي تمنع موقعك من التقاط الطلب الصحيح.</h2><p>شاركنا الموقع وأهم الخدمات أو المنتجات والسوق المستهدف لنحدد نقطة البداية.</p></div>
-      <div class="cta-actions"><a class="btn white" href="{% url 'public_preview:request' %}?service=seo&source=service-final" data-analytics="quote_request" data-analytics-label="seo final">اطلب تدقيق SEO</a><a class="btn btn-outline" href="{% url 'public_preview:growth' %}">القياس والنمو الأوسع</a></div>
+      <div class="cta-actions">{% include "public_preview/lavender/components/service_request_button.html" with slug="seo" source="service-final" classes="btn white" analytics_label="seo final" %}<a class="btn btn-outline" href="{% url 'public_preview:growth' %}">القياس والنمو الأوسع</a></div>
     </div>
   </div>
 </section>

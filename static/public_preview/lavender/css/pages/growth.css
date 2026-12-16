@@ -102,9 +102,6 @@
   margin-top: 6px;
 }
 
-.service-card h3 {
-  font-size: 1.25rem;
-}
 
 @media (max-width: 700px) {
   .services-hero {
@@ -232,12 +229,6 @@
 }
 .growth-lab .growth-options button:hover {
   background: #fff7;
-}
-.service-card .text-action {
-  margin-top: auto;
-}
-.service-card h3 {
-  line-height: 1.5;
 }
 .growth-proof {
   color: #e8e2f7;

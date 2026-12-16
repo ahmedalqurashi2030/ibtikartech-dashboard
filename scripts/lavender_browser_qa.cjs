@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const base = process.env.BASE_URL || 'http://127.0.0.1:8000';
+const catalogDetailSlugs = ['corporate','landing','platform','brand-new','brand-refresh','brand-content','analytics','conversion','api','automation','custom-dashboard'];
 const routes = [
  '/', '/services/', '/ecommerce/', '/websites/', '/brand-content/', '/growth/',
  '/custom-systems/', '/tharaa/', '/portfolio/', '/knowledge/', '/about/', '/contact/',
@@ -9,7 +10,8 @@ const routes = [
  '/knowledge/website-cost-saudi/', '/knowledge/automation-first/',
  '/services/store-launch/', '/services/storefront-customization/',
  '/services/store-redesign/', '/services/product-page-optimization/',
- '/services/ecommerce-growth/', '/services/ecommerce-support/', '/services/seo/', '/404/'
+ '/services/ecommerce-growth/', '/services/ecommerce-support/', '/services/seo/',
+ ...catalogDetailSlugs.map(slug => `/services/${slug}/`), '/404/'
 ];
 (async () => {
  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] });
@@ -115,9 +117,30 @@ const routes = [
    await page.locator('#service-spotlight[open]').waitFor();
    assert.equal(await page.locator('link[href*="spotlight-dialog.css"]').count(), 1);
    assert.equal(await page.locator('#service-spotlight').evaluate(el => getComputedStyle(el).display), 'flex');
-   assert.match(await page.locator('#spot-cta').getAttribute('href'), /\/request\/\?service=/);
+   assert.match(await page.locator('#spot-cta').getAttribute('href'), /(?:\/request\/\?service=|https:\/\/wa\.me\/)/);
+   const detailHref = await page.locator('#spot-details').getAttribute('href');
+   assert.match(detailHref, /\/services\/[^/]+\/$/);
+   assert.equal(await page.locator('#spot-details').isVisible(), true);
+   assert.equal((await page.request.get(base + detailHref)).status(), 200);
    await page.locator('.spot-close').click();
    await page.locator('#service-spotlight[open]').waitFor({state:'hidden'});
+   // Verify consistent compact cards and both preview actions across every category.
+   for (const route of ['/ecommerce/', '/websites/', '/brand-content/', '/growth/', '/custom-systems/']) {
+    await page.goto(base + route);
+    const card = page.locator('.spot-card.service-card').first();
+    assert.equal(await card.evaluate(el => getComputedStyle(el).borderTopLeftRadius), '12px');
+    const trigger = card.locator('[data-spot]');
+    const requestHref = await trigger.getAttribute('data-request-href');
+    const detailsHref = await trigger.getAttribute('href');
+    await trigger.click();
+    await page.locator('#service-spotlight[open]').waitFor();
+    assert.equal(await page.locator('#spot-cta').getAttribute('href'), requestHref);
+    assert.equal(await page.locator('#spot-details').getAttribute('href'), detailsHref);
+    assert.equal(await page.locator('#spot-details').isVisible(), true);
+    await page.keyboard.press('Escape');
+    await page.locator('#service-spotlight[open]').waitFor({state:'hidden'});
+    assert.equal(await trigger.evaluate(el => el === document.activeElement), true);
+   }
    // The same vertical interaction is used by the three similar service labs.
    for (const [route, selector] of [
     ['/brand-content/', '[data-brand]'],
@@ -206,6 +229,6 @@ const routes = [
    assert.deepEqual(errors, []);
    await page.close();
   }
-  console.log('Verified 27 active routes at both viewport widths and key interactions.');
+  console.log(`Verified ${routes.length} active routes at both viewport widths and key interactions.`);
  } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

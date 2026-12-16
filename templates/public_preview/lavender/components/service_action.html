@@ -1,5 +1,8 @@
-<a href="{% url 'public_preview:request' %}?service={{ service.id|urlencode }}"
-   class="spot-trigger" data-spot="{{ service.id }}">
+{% load lavender_service_actions %}
+{% service_request service.id "spotlight" as action %}
+<a href="{{ service.detail_url }}" class="spot-trigger" data-spot="{{ service.id }}"
+   data-request-href="{{ action.href }}" data-request-label="{{ action.label }}"
+   data-request-event="{{ action.event }}">
   {% if page_key == 'services' %}معاينة{% else %}معاينة الخدمة{% endif %}
-  <span aria-hidden="true">↗</span>
+  <span aria-hidden="true">←</span>
 </a>

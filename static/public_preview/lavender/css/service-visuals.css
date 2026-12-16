@@ -51,16 +51,14 @@
   display: block;
   transition: transform var(--duration-preview) var(--ease-standard);
 }
-.spot-card .card-art,
-.spot-card .service-art {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4/3;
-  min-height: 0;
-  padding: 0;
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  background: #eeebf8;
+.spot-card .card-art {
+  display:grid;
+  place-items:center;
+  aspect-ratio:16/10;
+  min-height:0;
+  padding:var(--space-xs);
+  overflow:hidden;
+  background:#eeebf8;
 }
 .spot-card .service-image {
   display: block;
@@ -75,7 +73,7 @@
   place-items: center;
   width: 84px;
   height: 64px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
   overflow: hidden;
   background: #eeebf8;
 }
@@ -91,7 +89,7 @@
   height: auto;
   max-height: 340px;
   object-fit: contain;
-  border-radius: var(--radius-dialog);
+  border-radius: var(--radius-xs);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .domain:hover .service-image,
@@ -111,8 +109,7 @@
     height: 58px;
   }
   .spot-visual .service-image {
-    max-height: 200px;
-    border-radius: 15px;
+    max-height: 170px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

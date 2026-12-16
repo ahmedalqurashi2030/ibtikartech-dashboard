@@ -117,9 +117,6 @@
   margin-top: 6px;
 }
 
-.service-card h3 {
-  font-size: 1.25rem;
-}
 
 @media (max-width: 700px) {
   .services-hero {
