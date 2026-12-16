@@ -243,15 +243,13 @@ svg {
   align-items: center;
   justify-content: center;
   gap: var(--space-xs);
-  border: 1px solid #c5b7f455;
-  background: #ffffff08;
+  border: 0;
+  background: transparent;
   color: var(--color-white);
   border-radius: var(--radius-control);
   padding: var(--space-xs) 13px;
   white-space: nowrap;
-  transition:
-    background var(--duration-ui),
-    border-color var(--duration-ui);
+  transition: background var(--duration-ui);
   font-size: var(--type-small);
   min-height: var(--size-control);
   min-width: var(--size-control);
@@ -259,7 +257,6 @@ svg {
 
 .menu-toggle:hover {
   background: #ffffff18;
-  border-color: #c5b7f4aa;
 }
 .menu-toggle .menu-icon {
   width: 21px;
