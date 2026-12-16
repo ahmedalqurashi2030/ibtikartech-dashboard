@@ -6,7 +6,7 @@
 .lavender-service-detail .wrap{min-width:0}
 .lavender-service-detail img{max-width:100%;display:block}
 .lavender-service-detail p,.lavender-service-detail li{overflow-wrap:anywhere}
-.lavender-service-detail .service-breadcrumb-bar{background:var(--navy);color:#eee9ff;padding:20px 0}
+.lavender-service-detail .service-breadcrumb-bar{background:var(--navy);color:#eee9ff;padding:calc(var(--head) + 20px) 0 20px}
 .lavender-service-detail .service-detail-breadcrumb{display:flex;gap:10px;flex-wrap:wrap;font-size:var(--type-small)}
 .lavender-service-detail .service-detail-breadcrumb a{text-decoration:underline;text-underline-offset:3px}
 .lavender-service-detail .service-commerce-hero{background:linear-gradient(155deg,var(--navy),#302455);color:#fff;padding:12px 0 clamp(36px,5vw,70px)}

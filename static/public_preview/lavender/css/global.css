@@ -41,7 +41,7 @@
   --navy: #11132b;
   color: var(--ink);
   background: var(--color-surface);
-  --head: 74px;
+  --head: 72px;
   --font-ui:
     "IBM Plex Sans Arabic", "Noto Sans Arabic UI", "Noto Sans Arabic", Tahoma,
     Arial, sans-serif;
@@ -146,9 +146,16 @@ svg {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: #15142ef5;
+  margin-block-end: calc(0px - var(--head));
+  background: transparent;
   color: var(--color-white);
-  backdrop-filter: blur(16px);
+}
+.header.is-past-hero {
+  background: var(--navy);
+}
+/* One continuous atmosphere extends behind the header at the top of the page. */
+.experience:has(> .atmosphere) {
+  padding-block-start: var(--head);
 }
 .nav {
   display: flex;
@@ -561,17 +568,6 @@ body:has(.site-menu[open]) {
     width: 100%;
   }
 }
-.progress {
-  height: 2px;
-  background: #ffffff15;
-}
-.progress i {
-  display: block;
-  background: linear-gradient(90deg, #b49cf9, #d69be7);
-  height: 100%;
-  width: 0;
-}
-
 .atmosphere .fold {
   height: auto;
 }

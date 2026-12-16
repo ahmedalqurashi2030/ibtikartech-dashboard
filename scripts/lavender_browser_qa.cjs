@@ -44,6 +44,14 @@ const routes = [
       return parseFloat(getComputedStyle(document.body).paddingBottom) >= nav.offsetHeight;
      });
     }
+    assert.equal(await page.locator('.header .progress').count(), 0, route);
+    const headerSurface = await page.locator('.header').evaluate(el => {
+     const style = getComputedStyle(el);
+     return { background: style.backgroundColor, border: style.borderBottomWidth, height: el.offsetHeight };
+    });
+    assert.equal(headerSurface.background, 'rgba(0, 0, 0, 0)', route);
+    assert.equal(headerSurface.border, '0px', route);
+    assert.equal(await page.locator('.experience').evaluate(el => Math.round(el.getBoundingClientRect().top)), 0, route);
     const tokens = await page.evaluate(() => {
      const style = getComputedStyle(document.documentElement);
      return ['--color-white', '--radius-dialog', '--size-control', '--shadow-dialog', '--duration-ui'].map(name => style.getPropertyValue(name).trim());
@@ -75,6 +83,11 @@ const routes = [
    await page.locator('#cap [data-tab="web"]').click();
    assert.equal(await page.locator('#cap [data-art="web"]').getAttribute('data-src'), null);
    await page.waitForFunction(() => document.querySelector('#cap [data-art="web"]').currentSrc.includes('hero-websites'));
+   await page.evaluate(() => window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'}));
+   await page.waitForFunction(() => document.querySelector('.header').classList.contains('is-past-hero'));
+   assert.equal(await page.locator('.header').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(17, 19, 43)');
+   await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
+   await page.waitForFunction(() => !document.querySelector('.header').classList.contains('is-past-hero'));
    await page.locator('.menu-toggle').click();
    await page.locator('#site-menu[open]').waitFor();
    await page.keyboard.press('Escape');

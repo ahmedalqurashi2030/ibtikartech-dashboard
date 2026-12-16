@@ -442,7 +442,7 @@ h3 {
 }
 @media (max-width: 700px) {
   :root {
-    --head: 66px;
+    --head: 64px;
     --gutter: clamp(16px, 5vw, 20px);
     --section-space: 48px;
   }
@@ -640,12 +640,6 @@ h3 {
   }
 }
 
-.header {
-  padding-bottom: 0;
-}
-.header .progress {
-  margin-bottom: 0;
-}
 #need {
   --journey: #5734c2;
   padding-block: clamp(32px, 4.5vw, 64px);
