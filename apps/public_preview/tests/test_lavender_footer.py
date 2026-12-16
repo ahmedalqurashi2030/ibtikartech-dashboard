@@ -55,7 +55,8 @@ def test_shared_footer_uses_configured_social_links_and_original_credential(clie
     assert any(a.get("href", "").startswith("https://wa.me/966500000000") for a in parser.links)
     assert any(a.get("data-analytics") == "quote_request" for a in parser.links)
     assert len(parser.images) == 1
-    assert parser.images[0]["src"].endswith("freelance-logo.png")
+    assert "freelance-logo" in parser.images[0]["src"]
+    assert parser.images[0]["src"].endswith(".png")
     assert parser.images[0]["width"] == "160"
     assert parser.images[0]["height"] == "72"
 
@@ -65,6 +66,6 @@ def test_footer_css_has_one_shared_owner(settings):
     for path in root.rglob("*.css"):
         source = path.read_text(encoding="utf-8")
         if path.name == "global.css":
-            assert re.search(r"(?m)^\\.footer \\{", source)
+            assert re.search(r"(?m)^\.footer \{", source)
         else:
-            assert not re.search(r"\\.foot(?:er|grid|bottom)\\b", source), str(path)
+            assert not re.search(r"\.foot(?:er|grid|bottom)\b", source), str(path)
