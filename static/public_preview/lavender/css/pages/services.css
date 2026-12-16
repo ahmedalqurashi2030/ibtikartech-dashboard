@@ -624,9 +624,8 @@
     grid-template-columns: 72px minmax(0, 1fr);
     align-items: start;
   }
-  .row-action {
+  .service-row > .spot-trigger {
     grid-column: 2;
     justify-self: start;
-    margin-top: 2px;
   }
 }
