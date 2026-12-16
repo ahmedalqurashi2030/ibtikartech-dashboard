@@ -626,6 +626,22 @@ body:has(.site-menu[open]) {
   color: var(--color-hero-copy);
   overflow-wrap: anywhere;
 }
+.footer-links .footer-contact-link {
+  padding-block: var(--space-xs);
+}
+.footer-contact-link > span {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+.footer-contact-link > span > span {
+  font-size: var(--type-compact);
+}
+.footer-contact-link bdi {
+  color: var(--color-white);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
 .footer-links a:hover,
 .footer-links a[aria-current="page"] {
   color: var(--color-white);
