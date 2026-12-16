@@ -43,9 +43,6 @@
     padding: 4px 4px var(--space-sm);
     overscroll-behavior-inline: contain;
   }
-  .spot-webcards article {
-    scroll-snap-align: start;
-  }
 }
 
 /* Shared visual card across all five category pages; the catalog keeps its row layout. */

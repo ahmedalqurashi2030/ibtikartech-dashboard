@@ -33,13 +33,20 @@ def test_whatsapp_is_managed_and_carries_the_selected_service(client):
     config.whatsapp_default_message = "مرحبًا"
     config.save()
     response = client.get(reverse("services:index"))
-    action = service_request(response.context, "store-launch", "spotlight")
+    action = service_request(
+        {"site_config": response.context["site_config"]}, "store-launch", "spotlight"
+    )
     parsed = urlsplit(action["href"])
     assert parsed.netloc == "wa.me"
     assert parsed.path == "/966500000000"
     assert "إطلاق متجر إلكتروني" in parse_qs(parsed.query)["text"][0]
     assert action["event"] == "whatsapp_click"
     assert b"https://wa.me/966500000000" in response.content
+    for slug in ("store-launch", "corporate"):
+        detail = client.get(reverse(f"services:{slug}"))
+        assert detail.status_code == 200
+        assert b"https://wa.me/966500000000" in detail.content
+        assert b'data-analytics="whatsapp_click"' in detail.content
     assert service_request({}, "store-launch")["href"].startswith("/request/?service=")
 
 

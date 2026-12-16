@@ -29,7 +29,7 @@
           <div class="service-platform-chips"><span>سلة</span><span>زد</span><span>Shopify</span><span>WooCommerce</span></div>
           <div class="service-purchase-box"><div><small>طريقة التسعير</small><strong>عرض مخصص بعد التقييم</strong></div><div><small>نقطة البداية</small><strong>مراجعة صفحة المنتج والمحتوى وإمكانات المنصة</strong></div></div>
           <ul class="service-assurance"><li><i class="ph-duotone ph-check-circle" aria-hidden="true"></i> نطاق مكتوب قبل التنفيذ</li><li><i class="ph-duotone ph-check-circle" aria-hidden="true"></i> مراجعة Desktop وMobile</li><li><i class="ph-duotone ph-check-circle" aria-hidden="true"></i> دعم وفق العرض المعتمد</li></ul>
-          <div class="service-commerce-actions"><a class="button btn primary" href="{% url 'public_preview:request' %}?service=product-page-optimization&source=service-hero" data-analytics="quote_request" data-analytics-label="product-page-optimization-hero">ابدأ تقييم صفحة المنتج</a><a class="service-text-link" href="#decision-center" data-open-service-tab="problems">افهم تفاصيل الخدمة ←</a></div>
+          <div class="service-commerce-actions">{% include "public_preview/lavender/components/service_request_button.html" with slug="product-page-optimization" source="service-hero" classes="button btn primary" analytics_label="product-page-optimization-hero" %}<a class="service-text-link" href="#decision-center" data-open-service-tab="problems">افهم تفاصيل الخدمة ←</a></div>
         </div>
       </div>
 
@@ -105,11 +105,11 @@
     <div class="wrap">
       <div class="cta">
         <div class="product-service-cta-copy"><h2>ابدأ بتحسين صفحة المنتج الأكثر أهمية في متجرك</h2><p>أرسل رابط الصفحة، وسنراجع حالتها ونحدد نطاق التحسين المناسب قبل إعداد العرض.</p></div>
-        <div class="cta-actions"><a class="button btn white" href="{% url 'public_preview:request' %}?service=product-page-optimization&source=service-final" data-analytics="quote_request" data-analytics-label="product-page-optimization-final">ابدأ تقييم صفحة المنتج</a><a class="service-text-link btn btn-outline" href="{% url 'public_preview:ecommerce' %}#subservices">استعرض خدمات المتاجر</a></div>
+        <div class="cta-actions">{% include "public_preview/lavender/components/service_request_button.html" with slug="product-page-optimization" source="service-final" classes="button btn white" analytics_label="product-page-optimization-final" %}<a class="service-text-link btn btn-outline" href="{% url 'public_preview:ecommerce' %}#subservices">استعرض خدمات المتاجر</a></div>
       </div>
     </div>
   </section>
-<div class="sticky-service-cta" aria-hidden="true" inert><a class="button btn primary" href="{% url 'public_preview:request' %}?service=product-page-optimization&source=service-sticky" data-analytics="quote_request" data-analytics-label="product-page-optimization-sticky">ابدأ تقييم صفحة المنتج</a></div>
+<div class="sticky-service-cta" aria-hidden="true" inert>{% include "public_preview/lavender/components/service_request_button.html" with slug="product-page-optimization" source="service-sticky" classes="button btn primary" analytics_label="product-page-optimization-sticky" %}</div>
 </main>
 {% endblock %}
 {% block extras %}<script type="module" src="{% static 'public_preview/lavender/js/service-detail.js' %}"></script>{% endblock %}

@@ -2,7 +2,7 @@
 .spotlight {
   padding: 0;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-spotlight);
   width: min(900px, calc(100% - 40px));
   max-width: none;
   max-height: calc(100dvh - 40px);
@@ -176,7 +176,7 @@ body:has(.spotlight[open]) {
     width: 100%;
     max-height: 92dvh;
     margin: 0;
-    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    border-radius: var(--radius-spotlight) var(--radius-spotlight) 0 0;
   }
   .spotlight[open] {
     animation-name: spot-sheet;

@@ -1,10 +1,9 @@
 {% extends "public_preview/lavender/base.html" %}
-{% load static lavender_service_actions %}
+{% load static %}
 {% block title %}{{ selected_service.title }} | ابتكار تك{% endblock %}
 {% block head_extra %}<meta name="robots" content="noindex, follow">{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/service-detail.css' %}">{% endblock %}
 {% block body %}
-{% service_request selected_service.id "service-detail" as action %}
 <main id="main-content" class="lavender-service-detail">
   <div class="service-breadcrumb-bar"><div class="wrap"><nav class="service-detail-breadcrumb" aria-label="مسار التنقل">
     <a href="{% url 'public_preview:home' %}">الرئيسية</a><span aria-hidden="true">/</span>
@@ -17,13 +16,13 @@
     </div></div>
     <div class="service-commerce-copy">
       <span class="service-detail-badge">{{ category_title }}</span><h1>{{ selected_service.title }}</h1><p>{{ selected_service.desc }}</p>
-      <div class="service-commerce-actions"><a class="btn primary" href="{{ action.href }}" data-analytics="{{ action.event }}" data-analytics-label="{{ selected_service.title }}">{{ action.label }} ←</a><a class="service-text-link" href="#service-scope">نطاق الخدمة ←</a></div>
+      <div class="service-commerce-actions">{% include "public_preview/lavender/components/service_request_button.html" with slug=selected_service.id source="service-hero" classes="btn primary" analytics_label=selected_service.title %}<a class="service-text-link" href="#service-scope">نطاق الخدمة ←</a></div>
     </div>
   </div></div></section>
   <section class="service-detail-section" id="service-scope"><div class="wrap">
-    <div class="service-detail-heading"><span>نطاق مقترح</span><h2>ما الذي تشمل عليه الخدمة؟</h2><p>{{ selected_service.more }}</p></div>
+    <div class="service-detail-heading"><span>نطاق مقترح</span><h2>ماذا تشمل الخدمة؟</h2><p>{{ selected_service.more }}</p></div>
     <div class="service-scope-grid">{% for item in selected_service.items %}<article><h3>{{ item }}</h3></article>{% endfor %}</div>
   </div></section>
-  <section class="page-cta"><div class="wrap"><div class="cta"><div><h2>ناقش احتياج مشروعك</h2><p>يُحدد النطاق والسعر بعد مراجعة احتياجك.</p></div><div class="cta-actions"><a class="btn white" href="{{ action.href }}" data-analytics="{{ action.event }}" data-analytics-label="{{ selected_service.title }}">{{ action.label }}</a><a class="btn btn-outline" href="{{ category_url }}">جميع خدمات المجال</a></div></div></div></section>
+  <section class="page-cta"><div class="wrap"><div class="cta"><div><h2>ناقش احتياج مشروعك</h2><p>يُحدد النطاق والسعر بعد مراجعة احتياجك.</p></div><div class="cta-actions">{% include "public_preview/lavender/components/service_request_button.html" with slug=selected_service.id source="service-final" classes="btn white" analytics_label=selected_service.title %}<a class="btn btn-outline" href="{{ category_url }}">جميع خدمات المجال</a></div></div></div></section>
 </main>
 {% endblock %}

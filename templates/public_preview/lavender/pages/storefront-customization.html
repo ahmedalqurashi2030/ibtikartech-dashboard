@@ -39,7 +39,7 @@
           <li>لا نعد بوظيفة لا تدعمها المنصة أو الثيم</li>
         </ul>
         <div class="service-commerce-actions">
-          <a class="btn primary" href="{% url 'public_preview:request' %}?service=storefront-customization&source=service-hero" data-analytics="quote_request" data-analytics-label="storefront customization hero">ابدأ تقييم واجهة متجرك</a>
+          {% include "public_preview/lavender/components/service_request_button.html" with slug="storefront-customization" source="service-hero" classes="btn primary" analytics_label="storefront customization hero" %}
           <a class="service-text-link" href="#decision-center">افهم تفاصيل الخدمة ←</a>
         </div>
       </div>
@@ -272,13 +272,13 @@
         <p>شارِكنا رابط المتجر والاحتياج لتحديد أولويات التخصيص الفعالة مع الخبراء.</p>
       </div>
       <div class="cta-actions">
-        <a class="btn white" href="{% url 'public_preview:request' %}?service=storefront-customization&source=service-final" data-analytics="quote_request" data-analytics-label="storefront customization final">طلب مراجعة الواجهة</a>
+        {% include "public_preview/lavender/components/service_request_button.html" with slug="storefront-customization" source="service-final" classes="btn white" analytics_label="storefront customization final" %}
       </div>
     </div>
   </div>
 </section>
 <div class="service-sticky-cta" aria-hidden="true" inert>
-  <a class="btn primary" href="{% url 'public_preview:request' %}?service=storefront-customization&source=service-sticky" data-analytics="quote_request" data-analytics-label="storefront customization sticky">ابدأ تقييم الواجهة</a>
+  {% include "public_preview/lavender/components/service_request_button.html" with slug="storefront-customization" source="service-sticky" classes="btn primary" analytics_label="storefront customization sticky" %}
 </div>
 </main>
 {% endblock %}
