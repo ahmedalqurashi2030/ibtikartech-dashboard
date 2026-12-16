@@ -31,6 +31,9 @@ def test_all_public_routes_use_only_active_lavender_shell(client, settings, name
     assert 'data-frontend="lavender"' in html
     assert html.count('id="main-content"') == 1
     assert html.count('rel="canonical"') == 1
+    assert html.count('class="mobile-nav"') == 1
+    assert html.count('id="site-menu"') == 1
+    assert html.count('aria-controls="site-menu"') == 2
     assert 'id="ibtikarSiteHeader"' not in html
     assert 'class="ibt-shell-footer"' not in html
     assert "public_preview/assets/css/" not in html

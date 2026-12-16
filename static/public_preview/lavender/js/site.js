@@ -3,18 +3,25 @@ const footer = document.querySelector(".footer");
 const progress = header.querySelector(".progress i");
 const menu = document.querySelector("#site-menu");
 const toggle = header.querySelector(".menu-toggle");
+const mobileNav = document.querySelector(".mobile-nav");
+const menuTriggers = [...document.querySelectorAll('button[aria-controls="site-menu"]')];
+let menuOpener = toggle;
 
-toggle.addEventListener("click", () => {
-  if (menu.open) return;
-  menu.showModal();
-  toggle.setAttribute("aria-expanded", "true");
-});
+for (const trigger of menuTriggers) {
+  trigger.addEventListener("click", () => {
+    if (menu.open) return;
+    menuOpener = trigger;
+    menu.showModal();
+    for (const control of menuTriggers) control.setAttribute("aria-expanded", "true");
+  });
+}
 menu
   .querySelector(".menu-close")
   ?.addEventListener("click", () => menu.close());
 menu.addEventListener("close", () => {
-  toggle.setAttribute("aria-expanded", "false");
-  toggle.focus({ preventScroll: true });
+  for (const control of menuTriggers) control.setAttribute("aria-expanded", "false");
+  const focusTarget = menuOpener.getClientRects().length ? menuOpener : toggle;
+  focusTarget.focus({ preventScroll: true });
 });
 menu.addEventListener("click", (event) => {
   const link = event.target.closest("a");
@@ -48,6 +55,12 @@ function updateProgress() {
 }
 
 function updateLayout() {
+  const navHeight = mobileNav?.offsetHeight || 0;
+  if (navHeight) {
+    document.documentElement.style.setProperty("--mobile-nav-measured", navHeight + "px");
+  } else {
+    document.documentElement.style.removeProperty("--mobile-nav-measured");
+  }
   document.documentElement.style.setProperty(
     "--head",
     header.offsetHeight + "px",
@@ -101,6 +114,7 @@ window.addEventListener(
 const observer = new ResizeObserver(updateLayout);
 observer.observe(header);
 observer.observe(main);
+if (mobileNav) observer.observe(mobileNav);
 if (hero) observer.observe(hero);
 updateLayout();
 window.IBTIKAR_ANALYTICS?.init();

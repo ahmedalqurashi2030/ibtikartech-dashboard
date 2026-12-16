@@ -720,3 +720,85 @@ body:has(.site-menu[open]) {
     align-items: flex-start;
   }
 }
+
+/* Mobile navigation shares the public shell and the existing menu dialog. */
+.mobile-nav {
+  display: none;
+}
+@media (max-width: 700px) {
+  :root {
+    --mobile-nav-space: var(--mobile-nav-measured, calc(76px + env(safe-area-inset-bottom, 0px)));
+    scroll-padding-block-end: var(--mobile-nav-space);
+  }
+  body[data-frontend="lavender"] {
+    padding-block-end: var(--mobile-nav-space);
+  }
+  .mobile-nav {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 9;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    min-height: 76px;
+    padding-block: 4px calc(4px + env(safe-area-inset-bottom, 0px));
+    padding-inline: max(var(--space-xs), env(safe-area-inset-right, 0px)) max(var(--space-xs), env(safe-area-inset-left, 0px));
+    background: var(--navy);
+    color: var(--color-crumb);
+    border-block-start: 1px solid #ffffff30;
+    box-shadow: 0 -8px 24px #11132b20;
+  }
+  .mobile-nav > :is(a, button) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    min-height: var(--size-touch);
+    min-width: 0;
+    padding: 2px 0 5px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--type-label);
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: anywhere;
+    touch-action: manipulation;
+  }
+  .mobile-nav-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+  }
+  .mobile-nav .menu-icon {
+    width: 23px;
+    height: 23px;
+  }
+  .mobile-nav-menu .mobile-nav-icon {
+    border-radius: var(--radius-pill);
+    background: var(--color-accent-light);
+    color: var(--navy);
+  }
+  .mobile-nav > :is([aria-current], [aria-expanded="true"]) {
+    color: var(--color-accent-light);
+    font-weight: 700;
+  }
+  .mobile-nav > :is([aria-current], [aria-expanded="true"])::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 0;
+    width: 16px;
+    height: 3px;
+    border-radius: var(--radius-pill);
+    background: currentColor;
+  }
+  .mobile-nav > :is(a, button):focus-visible {
+    outline-color: var(--color-accent-light);
+    outline-offset: -3px;
+  }
+}

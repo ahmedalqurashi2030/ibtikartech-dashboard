@@ -29,6 +29,21 @@ const routes = [
     assert.equal(await page.locator('main#main-content').count(), 1, route);
     assert.equal(await page.locator('html').getAttribute('dir'), 'rtl', route);
     assert.equal(await page.locator('link[rel=canonical]').count(), 1, route);
+    const bottomNav = page.locator('.mobile-nav');
+    assert.equal(await bottomNav.count(), 1, route);
+    assert.equal(await bottomNav.isVisible(), width <= 700, route);
+    assert.equal(await bottomNav.locator(':scope > a, :scope > button').count(), 5, route);
+    const activeHref = route === '/' ? '/' : route === '/tharaa/' ? '/tharaa/' : ['/contact/', '/request/'].includes(route) ? '/contact/' : (route.startsWith('/services/') || ['/ecommerce/', '/websites/', '/brand-content/', '/growth/', '/custom-systems/'].includes(route)) ? '/services/' : null;
+    const current = bottomNav.locator('[aria-current]');
+    assert.equal(await current.count(), activeHref ? 1 : 0, route);
+    if (activeHref) assert.equal(await current.getAttribute('href'), activeHref, route);
+    if (width <= 700) {
+     assert.equal(await bottomNav.evaluate(el => getComputedStyle(el).position), 'fixed', route);
+     await page.waitForFunction(() => {
+      const nav = document.querySelector('.mobile-nav');
+      return parseFloat(getComputedStyle(document.body).paddingBottom) >= nav.offsetHeight;
+     });
+    }
     const tokens = await page.evaluate(() => {
      const style = getComputedStyle(document.documentElement);
      return ['--color-white', '--radius-dialog', '--size-control', '--shadow-dialog', '--duration-ui'].map(name => style.getPropertyValue(name).trim());
@@ -65,6 +80,22 @@ const routes = [
    await page.keyboard.press('Escape');
    await page.locator('#site-menu[open]').waitFor({state:'hidden'});
    assert.equal(await page.locator('.menu-toggle').evaluate(el => el === document.activeElement), true);
+   if (width <= 700) {
+    const bottomToggle = page.locator('.mobile-nav-menu');
+    await bottomToggle.click();
+    await page.locator('#site-menu[open]').waitFor();
+    assert.equal(await bottomToggle.getAttribute('aria-expanded'), 'true');
+    assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'true');
+    await page.locator('.menu-close').click();
+    await page.locator('#site-menu[open]').waitFor({state:'hidden'});
+    assert.equal(await bottomToggle.getAttribute('aria-expanded'), 'false');
+    assert.equal(await bottomToggle.evaluate(el => el === document.activeElement), true);
+    await page.evaluate(() => window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'}));
+    const footerClear = await page.evaluate(() => document.querySelector('.footer').getBoundingClientRect().bottom <= document.querySelector('.mobile-nav').getBoundingClientRect().top + 1);
+    assert.equal(footerClear, true, 'Footer must clear the fixed mobile navigation');
+    await page.locator('.mobile-nav a[href="/services/"]').click();
+    await page.waitForURL(base + '/services/');
+   }
    await page.goto(base + '/services/');
    assert.equal(await page.locator('[data-spot]').count(), 18);
    await page.locator('[data-spot]').first().click();
