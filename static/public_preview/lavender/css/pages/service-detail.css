@@ -1,7 +1,6 @@
 /* Lavender service-detail family: independent of the retired page styles. */
 .experience:has(.lavender-service-detail){position:relative;isolation:isolate;background:#f5f3fc}
 .experience:has(.lavender-service-detail) .atmosphere{display:none}
-.experience:has(.lavender-service-detail)>.footer{background:var(--navy)}
 .lavender-service-detail{color:var(--ink);overflow:clip}
 .lavender-service-detail [hidden]{display:none!important}
 .lavender-service-detail .wrap{min-width:0}

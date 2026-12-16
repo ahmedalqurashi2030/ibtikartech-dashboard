@@ -168,9 +168,6 @@
   .final {
     padding: 12px 0 48px;
   }
-  .footer {
-    padding-top: 32px;
-  }
 }
 @media (max-width: 360px) {
   .nav .btn {

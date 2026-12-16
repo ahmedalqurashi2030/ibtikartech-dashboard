@@ -127,19 +127,7 @@
   --service-hero-midpoint: max(300px, calc(var(--hero-height, 520px) - 85px));
 }
 
-/* Shared FAQ, footer and responsive atmosphere. */
-.footer a:not(.logo) {
-  min-height: var(--size-touch);
-  display: flex;
-  align-items: center;
-  width: fit-content;
-}
-.footer p {
-  max-width: 30ch;
-}
-.footer a:hover {
-  color: var(--color-white);
-}
+/* Shared FAQ and responsive atmosphere. */
 .final {
   padding: var(--space-lg) 0 72px;
 }

@@ -418,15 +418,6 @@
   color: var(--muted);
   margin-top: 16px;
 }
-.footer a:not(.logo) {
-  min-height: 36px;
-  display: flex;
-  align-items: center;
-  width: fit-content;
-}
-.footer a:hover {
-  color: white;
-}
 .links a[aria-current="page"] {
   color: #fff;
   border-bottom: 2px solid #c3b4fc;
@@ -532,9 +523,6 @@
   }
   .final {
     padding: 12px 0 48px;
-  }
-  .footer {
-    padding-top: 32px;
   }
 }
 @media (max-width: 360px) {

@@ -410,9 +410,6 @@
   padding: 0 0 8px;
 }
 
-.footer {
-  background: transparent;
-}
 
 @media (max-width: 980px) {
   .service-rail {
@@ -510,9 +507,6 @@
   }
   .final {
     padding: 12px 0 48px;
-  }
-  .footer {
-    padding-top: 32px;
   }
 }
 @media (max-width: 360px) {

@@ -1,38 +1,75 @@
 {% load static %}
-<footer class="footer"
-  ><div class="wrap"
-    ><div class="footgrid"
-      ><div
-        ><a class="logo" href="{% url 'public_preview:home' %}"
-          ><svg aria-hidden="true"><use href="#mark"></use></svg
-          ><span>ابتكار تك.<small>IBTIKAR TECH</small></span></a
-        ><p>حلول ومنتجات رقمية، من الفكرة إلى تجربة قابلة للاستخدام.</p></div
-      ><div
-        ><h3>إمكاناتنا</h3
-        ><a href="{% url 'public_preview:ecommerce' %}">التجارة الإلكترونية</a
-        ><a href="{% url 'public_preview:websites' %}">المواقع والمنصات</a
-        ><a href="{% url 'public_preview:brand-content' %}">التصميم والهوية</a
-        ><a href="{% url 'public_preview:growth' %}">التسويق والنمو</a
-        ><a href="{% url 'public_preview:custom-systems' %}"
-          >الأنظمة والأتمتة</a
-        ></div
-      ><div
-        ><h3>ابتكار تك</h3
-        ><a href="{% url 'public_preview:tharaa' %}">ثيم ثراء</a
-        ><a href="{% url 'public_preview:about' %}">عن ابتكار تك</a
-        ><a href="{% url 'public_preview:contact' %}">التواصل</a
-        ><a
-          data-analytics="quote_request"
-          data-analytics-label="طلب خدمة"
-          href="{% url 'public_preview:request' %}"
-          >طلب خدمة</a
-        ><a href="{% url 'public_preview:knowledge' %}">المعرفة</a
-        ><a href="{% url 'public_preview:portfolio' %}">أعمالنا</a></div
-      ></div
-    ><div aria-hidden="true" class="footer-wordmark">ابتكار تك.</div
-    ><div class="footbottom"
-      ><span>© 2026 ابتكار تك</span
-      ><span dir="ltr">الإبداع · التقنية · التكامل</span></div
-    ></div
-  ></footer
->
+<footer class="footer">
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <symbol id="footer-social-x" viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22H17l-4.9-7.4L5.6 22H2.4l8.1-9.3L.8 2h6.4l4.4 6.8L18.9 2ZM17.8 20h1.7L6.1 3.9H4.3L17.8 20Z"/></symbol>
+      <symbol id="footer-social-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/></symbol>
+      <symbol id="footer-social-linkedin" viewBox="0 0 24 24"><path d="M5.2 3.2a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.3 9h3.8v12H3.3V9ZM9.6 9h3.6v1.6h.1a4 4 0 0 1 3.6-2c3.9 0 4.6 2.5 4.6 5.7V21h-3.8v-6c0-1.5-.1-3.3-2.1-3.3s-2.2 1.6-2.2 3.2V21H9.6V9Z"/></symbol>
+      <symbol id="footer-social-youtube" viewBox="0 0 24 24"><path d="M22 7.1a3 3 0 0 0-2.1-2.2C18 4.4 12 4.4 12 4.4s-6 0-7.9.5A3 3 0 0 0 2 7.1a32 32 0 0 0 0 9.8 3 3 0 0 0 2.1 2.2c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.2 32 32 0 0 0 0-9.8ZM10 15.5v-7l6 3.5-6 3.5Z" fill-rule="evenodd"/></symbol>
+      <symbol id="footer-social-tiktok" viewBox="0 0 24 24"><path d="M16 3c.4 2.9 2 4.6 5 4.8v3.4a9 9 0 0 1-5-1.5v6.1a6.3 6.3 0 1 1-6.3-6.3h1.1V13a3 3 0 1 0 1.8 2.8V3H16Z"/></symbol>
+      <symbol id="footer-social-snapchat" viewBox="0 0 24 24"><path d="M12 3c-3.2 0-5 2.5-5 5.4v2c-.8.3-1.3-.4-2-.2-1.6.5 0 1.8 1.3 2.2.4.2.8.5.5 1.1-.8 1.7-2.3 2.8-4 3.3-.6.2-.4.8.1 1.1.8.4 1.7.5 2.5.7.4.1.3 1 .8 1.1 1 .2 1.7-.2 2.7.3 1 .5 1.8 1 3.1 1s2.1-.5 3.1-1c1-.5 1.7-.1 2.7-.3.5-.1.4-1 .8-1.1.8-.2 1.7-.3 2.5-.7.5-.3.7-.9.1-1.1-1.7-.5-3.2-1.6-4-3.3-.3-.6.1-.9.5-1.1 1.3-.4 2.9-1.7 1.3-2.2-.7-.2-1.2.5-2 .2v-2C17 5.5 15.2 3 12 3Z"/></symbol>
+      <symbol id="footer-social-whatsapp" viewBox="0 0 24 24"><path d="M12 2a9.8 9.8 0 0 0-8.6 14.6L2 22l5.5-1.4A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 0 1 0 16.4c-1.5 0-3-.4-4.2-1.2l-3.3.8.9-3.2a8.2 8.2 0 0 1 6.6-12.8Zm-3.7 4c-.3 0-.6.1-.8.4-.7.8-.9 1.8-.5 2.8.7 2.3 2.9 4.5 5.3 5.5 1.1.5 2.3.5 3.3-.1.5-.3.9-1 .9-1.5 0-.2-.1-.3-.4-.5l-1.8-.9c-.3-.1-.5-.1-.7.1l-.7.9c-.1.2-.3.2-.6.1-1.6-.7-2.8-1.8-3.5-3.3-.1-.2-.1-.4.1-.6l.5-.6c.2-.2.2-.4.1-.6l-.8-1.8c-.1-.3-.3-.4-.4-.4Z" fill-rule="evenodd"/></symbol>
+    </defs>
+  </svg>
+  <div class="wrap">
+    <div class="footgrid">
+      <div class="footer-brand">
+        <a class="logo" href="{% url 'public_preview:home' %}">
+          <svg aria-hidden="true"><use href="#mark"></use></svg>
+          <span>{{ site_config.brand.name_ar }}<small>{{ site_config.brand.name_en }}</small></span>
+        </a>
+        <p class="footer-intro">{{ site_config.footer_description }}</p>
+        {% if site_config.social_links %}
+          <nav class="footer-social" aria-label="حسابات التواصل الاجتماعي">
+            {% for social in site_config.social_links %}
+              <a href="{{ social.url }}" aria-label="{{ social.label }}" title="{{ social.label }}" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" focusable="false"><use href="#footer-social-{{ social.key }}"></use></svg>
+              </a>
+            {% endfor %}
+          </nav>
+        {% endif %}
+      </div>
+      <nav aria-label="إمكاناتنا">
+        <h2>إمكاناتنا</h2>
+        <ul class="footer-links">
+          <li><a href="{% url 'public_preview:ecommerce' %}">التجارة الإلكترونية</a></li>
+          <li><a href="{% url 'public_preview:websites' %}">المواقع والمنصات</a></li>
+          <li><a href="{% url 'public_preview:brand-content' %}">التصميم والهوية</a></li>
+          <li><a href="{% url 'public_preview:growth' %}">التسويق والنمو</a></li>
+          <li><a href="{% url 'public_preview:custom-systems' %}">الأنظمة والأتمتة</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="ابتكار تك">
+        <h2>ابتكار تك</h2>
+        <ul class="footer-links">
+          <li><a href="{% url 'public_preview:about' %}">عن ابتكار تك</a></li>
+          <li><a href="{% url 'public_preview:tharaa' %}">ثيم ثراء</a></li>
+          <li><a href="{% url 'public_preview:portfolio' %}">أعمالنا</a></li>
+          <li><a href="{% url 'public_preview:knowledge' %}">المعرفة</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <h2>لنتواصل</h2>
+        <ul class="footer-links">
+          {% if site_config.contact.whatsapp_url %}
+            <li><a href="{{ site_config.contact.whatsapp_url }}" target="_blank" rel="noopener noreferrer" data-analytics="whatsapp_click" data-analytics-label="واتساب الفوتر">
+              <svg aria-hidden="true" focusable="false"><use href="#footer-social-whatsapp"></use></svg> واتساب
+            </a></li>
+          {% endif %}
+          {% if site_config.contact.email %}
+            <li><a href="mailto:{{ site_config.contact.email }}" data-analytics="email_click" data-analytics-label="بريد الفوتر"><bdi>{{ site_config.contact.email }}</bdi></a></li>
+          {% endif %}
+          <li><a href="{% url 'public_preview:contact' %}">تواصل معنا</a></li>
+        </ul>
+        <a class="footer-request" data-analytics="quote_request" data-analytics-label="طلب خدمة" href="{% url 'public_preview:request' %}">طلب خدمة <span aria-hidden="true">←</span></a>
+      </div>
+    </div>
+    <div class="footbottom">
+      <div class="footer-credential">
+        <img src="{% static 'public_preview/shared/images/freelance-logo.png' %}" width="160" height="72" loading="lazy" decoding="async" alt="شعار العمل الحر">
+        <span>وثيقة العمل الحر</span>
+      </div>
+      <span>© {% now "Y" %} {{ site_config.brand.name_ar }}. {{ site_config.copyright_text }}</span>
+    </div>
+  </div>
+</footer>

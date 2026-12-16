@@ -6,7 +6,6 @@
   overflow: clip;
 }
 .experience:has(.editorial-page) .atmosphere { display: none; }
-.experience:has(.editorial-page) > .footer { background: var(--navy); }
 .editorial-page { color: var(--ink); }
 .editorial-page [hidden] { display: none !important; }
 .editorial-page .wrap { min-width: 0; }
