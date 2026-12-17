@@ -96,7 +96,39 @@
         ></div
       ></div
     ></section
-  ><section class="section journey" id="journey"
+  ><section class="section" id="catalog"
+    ><div class="wrap"
+      ><div class="section-head service-header"
+        ><div
+          ><div class="eyebrow">خدمات المتاجر</div><h2>حلول لكل مرحلة.</h2></div
+        ><div
+          aria-label="التنقل بين الخدمات"
+          class="carousel-controls"
+          role="group"
+          ><button aria-label="الخدمة السابقة" disabled="" id="prev">→</button
+          ><button aria-label="الخدمة التالية" id="next">←</button></div
+        ></div
+      ><div
+        aria-label="بطاقات الخدمات، قابلة للتمرير الأفقي"
+        class="service-rail"
+        id="service-rail"
+        tabindex="0"
+        >{% include "public_preview/lavender/components/service_cards.html" %}</div
+      ><div class="rail-meta"
+        ><span id="rail-count" role="status">6 خدمات</span
+        ><div aria-hidden="true" class="rail-dots"></div
+        ><button
+          class="text-action"
+          hidden=""
+          id="all-services"
+          style="border: 0; background: transparent; padding: 0"
+          type="button"
+          >عرض جميع الخدمات</button
+        ></div
+      ></div
+    ></section
+  >{% include "public_preview/lavender/components/service_deliverables.html" with delivery=lavender_sections.deliverables only %}
+  <section class="section journey" id="journey"
     ><div class="wrap journey-panel"
       ><div class="journey-content"
         ><div class="eyebrow">تجربة التسوق</div
@@ -377,37 +409,6 @@
         ></div
       ></div
     ></section
-  ><section class="section" id="catalog"
-    ><div class="wrap"
-      ><div class="section-head service-header"
-        ><div
-          ><div class="eyebrow">خدمات المتاجر</div><h2>حلول لكل مرحلة.</h2></div
-        ><div
-          aria-label="التنقل بين الخدمات"
-          class="carousel-controls"
-          role="group"
-          ><button aria-label="الخدمة السابقة" disabled="" id="prev">→</button
-          ><button aria-label="الخدمة التالية" id="next">←</button></div
-        ></div
-      ><div
-        aria-label="بطاقات الخدمات، قابلة للتمرير الأفقي"
-        class="service-rail"
-        id="service-rail"
-        tabindex="0"
-        >{% include "public_preview/lavender/components/service_cards.html" %}</div
-      ><div class="rail-meta"
-        ><span id="rail-count" role="status">6 خدمات</span
-        ><div aria-hidden="true" class="rail-dots"></div
-        ><button
-          class="text-action"
-          hidden=""
-          id="all-services"
-          style="border: 0; background: transparent; padding: 0"
-          type="button"
-          >عرض جميع الخدمات</button
-        ></div
-      ></div
-    ></section
   ><section class="section platform-section" id="platform"
     ><div class="wrap platform-grid"
       ><div class="platform-copy"
@@ -525,29 +526,6 @@
             x="201"
             y="125"
           ></rect></svg></article></div></section
-  ><section class="section" id="scope"
-    ><div class="wrap scope-grid"
-      ><div
-        ><div class="eyebrow">نطاق العمل</div><h2>وضوح قبل التنفيذ.</h2
-        ><p class="intro"
-          >نحدد معك ما يحتاجه المتجر، ثم نتفق على المخرجات وفق الخدمة
-          المختارة.</p
-        ><ul class="scope-list"
-          ><li>فهم النشاط والجمهور وأولويات تجربة الشراء.</li
-          ><li>تحديد الواجهات والمكونات المطلوب تنفيذها.</li
-          ><li>مراجعة التجاوب والوظائف المشمولة في النطاق.</li></ul
-        ></div
-      ><div class="scope-note"
-        ><h3>ما يُحدد بحسب الطلب</h3
-        ><p
-          >تصميم البنرات، كتابة المحتوى، إدخال المنتجات، إعداد الشحن والدفع، أو
-          التكاملات الخاصة؛ ليست مشمولة تلقائيًا في كل خدمة.</p
-        ><p
-          >السعر والمدة والصلاحيات المطلوبة تُحدد بعد مراجعة الاحتياج وإمكانات
-          المنصة.</p
-        ></div
-      ></div
-    ></section
   >{% include "public_preview/lavender/components/category_faq.html" with faq=lavender_sections.faq only %}{% include "public_preview/lavender/components/category_cta.html" with cta=lavender_sections.cta category=page_key only %}</main
 >
 {% endblock %}

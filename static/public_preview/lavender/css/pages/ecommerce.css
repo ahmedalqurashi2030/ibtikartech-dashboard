@@ -307,47 +307,6 @@
   width: 100%;
   height: auto;
 }
-.scope-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(24px, 5vw, 64px);
-  align-items: start;
-}
-.scope-list {
-  padding: 0;
-  margin: 15px 0 0;
-  list-style: none;
-}
-.scope-list li {
-  display: flex;
-  gap: 10px;
-  align-items: start;
-  border-bottom: 1px solid #ddd3ec;
-  padding: 10px 0;
-  font-size: 0.9375rem;
-  color: var(--muted);
-}
-.scope-list li:before {
-  content: "✓";
-  color: var(--blue);
-  font-weight: 700;
-}
-.scope-note {
-  padding: 20px;
-  border-inline-start: 2px solid #9578e6;
-  background: #ffffff65;
-}
-.scope-note h3 {
-  font-size: 1.125rem;
-}
-.scope-note p {
-  color: var(--muted);
-  font-size: 0.9375rem;
-  margin-top: 8px;
-}
-.scope-note p + p {
-  margin-top: 14px;
-}
 
 .faq-list details {
   border-bottom: 1px solid #d8cee9;
@@ -429,7 +388,6 @@
   }
   .journey-panel,
   .platform-grid,
-  .scope-grid,
   .faq-grid {
     grid-template-columns: 1fr;
     gap: 20px;
