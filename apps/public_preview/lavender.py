@@ -22,30 +22,6 @@ def service_title(slug):
     return _SERVICE_TITLES.get(slug, "")
 
 
-_ARTICLES = json.loads(
-    Path(__file__).with_name("lavender_articles.json").read_text(encoding="utf-8")
-)
-_ARTICLE_BY_KEY = {article["key"]: article for article in _ARTICLES}
-_ARTICLE_CATEGORIES = (
-    ("commerce", "التجارة الإلكترونية"),
-    ("web", "المواقع والمنصات"),
-    ("brand", "التصميم والهوية"),
-    ("growth", "التسويق والنمو"),
-    ("systems", "الأنظمة والأتمتة"),
-)
-
-
-def article_context(page):
-    if page == "knowledge":
-        return {"articles": _ARTICLES, "article_categories": _ARTICLE_CATEGORIES}
-    if article := _ARTICLE_BY_KEY.get(page):
-        return {
-            "article": article,
-            "related_articles": [_ARTICLE_BY_KEY[key] for key in article["related"]],
-        }
-    return {}
-
-
 def _public_service(service):
     return {
         **service,
@@ -80,7 +56,6 @@ def catalog_context(page):
     ]
     return {
         "lavender_sections": _SECTIONS.get(page, {}),
-        **article_context(page),
         "lavender_groups": groups,
         "lavender_services": [service for group in groups for service in group["services"]],
     }

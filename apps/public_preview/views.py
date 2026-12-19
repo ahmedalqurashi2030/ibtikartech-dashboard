@@ -12,6 +12,7 @@ from apps.crm.models import Contact
 from apps.sales.models import Inquiry
 from apps.services.models import Service
 
+from .editorial import article_detail_context, catalog_editorial_context, load_public_article
 from .forms import PublicInquiryForm
 from .lavender import LAVENDER_PAGES, catalog_context, service_title
 from .metadata import public_meta_description
@@ -64,43 +65,47 @@ def portfolio(request):
 
 
 def knowledge(request):
-    return render_public_page(request, "knowledge.html", "knowledge")
+    return render_public_page(request, "knowledge.html", "knowledge", **catalog_editorial_context())
+
+
+def _editorial_detail(request, slug, template=None):
+    record = load_public_article(slug)
+    context = article_detail_context(record)
+    if template is not None:
+        return render_public_page(request, template, f"article-{slug}", **context)
+    return render(
+        request,
+        "public_preview/lavender/families/article_detail.html",
+        {"page_key": f"article-{slug}", **context},
+    )
+
+
+def article_by_slug(request, slug):
+    return _editorial_detail(request, slug)
 
 
 def article_product_page(request):
-    return render_public_page(request, "article-product-page.html", "article-product-page")
+    return _editorial_detail(request, "product-page", "article-product-page.html")
 
 
 def article_store_launch(request):
-    return render_public_page(request, "article-store-launch.html", "article-store-launch")
+    return _editorial_detail(request, "store-launch", "article-store-launch.html")
 
 
 def article_store_redesign(request):
-    return render_public_page(request, "article-store-redesign.html", "article-store-redesign")
+    return _editorial_detail(request, "store-redesign", "article-store-redesign.html")
 
 
 def article_ecommerce_cost_saudi(request):
-    return render_public_page(
-        request,
-        "article-ecommerce-cost-saudi.html",
-        "article-ecommerce-cost-saudi",
-    )
+    return _editorial_detail(request, "ecommerce-cost-saudi", "article-ecommerce-cost-saudi.html")
 
 
 def article_website_cost_saudi(request):
-    return render_public_page(
-        request,
-        "article-website-cost-saudi.html",
-        "article-website-cost-saudi",
-    )
+    return _editorial_detail(request, "website-cost-saudi", "article-website-cost-saudi.html")
 
 
 def article_automation_first(request):
-    return render_public_page(
-        request,
-        "article-automation-first.html",
-        "article-automation-first",
-    )
+    return _editorial_detail(request, "automation-first", "article-automation-first.html")
 
 
 def about(request):

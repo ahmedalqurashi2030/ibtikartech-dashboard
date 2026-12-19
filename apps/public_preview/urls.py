@@ -46,6 +46,7 @@ urlpatterns = [
         views.article_automation_first,
         name="article-automation-first",
     ),
+    path("knowledge/<slug:slug>/", views.article_by_slug, name="article"),
     path("about/", views.about, name="about"),
     path("contact/", views.contact, name="contact"),
     path("request/", views.request_service, name="request"),
