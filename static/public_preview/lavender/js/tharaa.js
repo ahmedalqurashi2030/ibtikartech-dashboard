@@ -15,7 +15,7 @@
     source.media = manual ? (device === "mobile" ? "all" : "not all") : "(max-width: 700px)";
     const image = frame.querySelector("img");
     image.alt = device === "mobile" ? "لقطة متجر ثراء التجريبي على الهاتف" : "لقطة متجر ثراء التجريبي على الكمبيوتر";
-    frame.scrollTop = 0;
+    frame.scrollTo({ top: 0, behavior: "instant" });
   }
   $$("[data-device]").forEach((b) =>
     b.addEventListener("click", () => {
