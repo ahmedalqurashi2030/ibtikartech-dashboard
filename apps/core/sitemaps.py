@@ -36,4 +36,10 @@ PUBLIC_INDEXABLE_ROUTE_NAMES = (
 
 def public_indexable_paths():
     """Resolve approved route names to path-only canonical URLs."""
-    return tuple(reverse(route_name) for route_name in PUBLIC_INDEXABLE_ROUTE_NAMES)
+    from apps.public_preview.articles import article_path, published_articles
+
+    static_paths = [
+        reverse(route_name) for route_name in PUBLIC_INDEXABLE_ROUTE_NAMES
+        if not route_name.startswith("public_preview:article-")
+    ]
+    return tuple(static_paths + [article_path(page.slug) for page in published_articles()])

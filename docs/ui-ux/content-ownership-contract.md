@@ -2,13 +2,17 @@
 
 ## القرار الحالي
 
+**استثناء المقالات:** تم اعتماد ترحيل المقالات الستة إلى Wagtail ArticlePage بناءً على طلب المالك. بعد نجاح الترحيل يكون نموذج المقال هو المالك الوحيد للمحتوى التحريري، وتظل قوالب Lavender مسؤولة عن العرض فقط. راجع [خطة الترحيل](article-editorial-cutover.md).
+
+### القرار السابق للصفحات الأخرى
+
 المسارات العامة المنشورة تملك محتواها قوالب Django داخل
 `templates/public_preview/pages/`. إعدادات Wagtail المشتركة فقط هي النشطة في
 هذه الواجهة: `SiteSettings` و`TrackingSettings` عبر
 `apps/content/site_config.py`.
 
 نماذج Wagtail من نوع `HomePage` و`SolutionPage` و`PlatformPage` و
-`TharaaPage` و`ArticlePage` و`CaseStudyPage` و`PortfolioPage` و
+`TharaaPage` و`CaseStudyPage` و`PortfolioPage` و
 `AboutPage` و`LegalPage` و`LandingPage` موجودة كقدرات تحريرية، لكنها
 ليست مصدر محتوى المسارات العامة الحالية.
 

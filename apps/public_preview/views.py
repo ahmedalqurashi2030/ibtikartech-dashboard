@@ -103,6 +103,12 @@ def article_automation_first(request):
     )
 
 
+def article_detail(request, slug):
+    from .articles import find_article, render_article
+
+    return render_article(request, find_article(slug))
+
+
 def about(request):
     return render_public_page(request, "about.html", "about")
 
