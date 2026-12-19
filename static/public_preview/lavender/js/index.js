@@ -190,13 +190,37 @@ journeyButtons.forEach((button) =>
     schedule();
   }),
 );
-$$("[data-device]").forEach(
-  (b) =>
-    (b.onclick = () => {
-      select("[data-device]", b);
-      $(".device").classList.toggle("mobile", b.dataset.device === "mobile");
-    }),
+const previewViewport = matchMedia("(max-width: 700px)");
+const previewFrame = $("#home-tharaa-device");
+const previewSource = previewFrame.querySelector("[data-mobile-source]");
+const previewImage = previewFrame.querySelector("img");
+const previewButtons = $$("#product [data-device]");
+let previewManual = false;
+function renderPreview(device) {
+  const mobile = device === "mobile";
+  previewFrame.dataset.deviceView = device;
+  previewFrame.classList.toggle("mobile", mobile);
+  previewSource.media = previewManual
+    ? (mobile ? "all" : "not all")
+    : "(max-width: 700px)";
+  previewImage.alt = mobile
+    ? "لقطة متجر ثراء التجريبي على الهاتف"
+    : "لقطة متجر ثراء التجريبي على الكمبيوتر";
+  previewButtons.forEach((button) =>
+    button.setAttribute("aria-pressed", String(button.dataset.device === device)),
+  );
+}
+previewButtons.forEach((button) =>
+  button.addEventListener("click", () => {
+    previewManual = true;
+    renderPreview(button.dataset.device);
+  }),
 );
+function syncPreviewViewport() {
+  if (!previewManual) renderPreview(previewViewport.matches ? "mobile" : "desktop");
+}
+previewViewport.addEventListener("change", syncPreviewViewport);
+syncPreviewViewport();
 update();
 
 // The full page shares a single, layout-aware atmospheric field.

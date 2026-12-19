@@ -222,7 +222,7 @@ h3 {
   align-items: center;
   justify-content: center;
   height: auto;
-  min-height: 310px;
+  min-height: 380px;
   padding: 12px 0;
 }
 
@@ -234,12 +234,9 @@ h3 {
   overflow: hidden;
   background: #fffdf8;
   box-shadow: 0 24px 45px #59432e3b;
-  transition:
-    width 0.4s,
-    border-radius 0.4s;
 }
 .device.mobile {
-  width: 160px;
+  width: min(100%, 160px);
   border-radius: 22px;
 }
 .devicebar {
@@ -256,92 +253,17 @@ h3 {
   border-radius: 50%;
   background: #ad9c85;
 }
-.shop {
-  padding: 10px;
-  color: #594734;
-  line-height: 1.4;
-}
-
-.shopnav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 8px;
-  margin-bottom: 8px;
-  line-height: 1.3;
-}
-
-.shopnav b {
-  font-size: 18px;
-}
-.banner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  background: linear-gradient(125deg, #d7c3a7, #f1e8d7);
-  border-radius: 5px;
-  padding: 13px;
-  min-height: 100px;
-}
-.banner strong {
-  font-size: 18px;
-  line-height: 1.5;
-}
-.banner svg {
-  height: 104px;
+.device-screenshot,
+.device-screenshot img {
+  display: block;
   width: 100%;
+  height: auto;
 }
-.shopgrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 5px;
-  margin-top: 8px;
-}
-.shopgrid div {
-  background: #f1e8da;
-  border-radius: 4px;
-  padding: 4px;
-  text-align: center;
-  font-size: 8px;
-  line-height: 1.4;
-}
-
-.shopgrid svg {
-  height: 50px;
-  width: 100%;
-}
-.mobile .shop {
-  padding: 6px;
-}
-.mobile .shopnav {
-  justify-content: center;
-}
-.mobile .shopnav span {
-  display: none;
-}
-.mobile .banner {
-  grid-template-columns: 1fr;
-  text-align: center;
-  padding: 6px;
-}
-.mobile .banner strong {
-  font-size: 12px;
-}
-.mobile .banner svg {
-  height: 55px;
-}
-.mobile .shopgrid {
-  grid-template-columns: 1fr 1fr;
-}
-.mobile .shopgrid svg {
-  height: 31px;
-}
-.preview-note {
-  text-align: center;
-  color: #78664e;
-  font-size: 0.8125rem;
-  line-height: 1.65;
-  margin-top: 8px;
+@media (max-width: 700px) {
+  .device[data-device-view="auto"] {
+    width: min(100%, 160px);
+    border-radius: 22px;
+  }
 }
 
 .method details {
@@ -501,7 +423,7 @@ h3 {
 
   .device-stage {
     height: auto;
-    min-height: 270px;
+    min-height: 380px;
     padding: 8px 0;
   }
 
