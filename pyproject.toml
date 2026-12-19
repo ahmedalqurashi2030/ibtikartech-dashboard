@@ -9,7 +9,7 @@ description = "Ibtikar Tech platform backend, CRM, customer portal, and operatio
 requires-python = ">=3.12,<3.15"
 dependencies = [
   "Django>=5.2,<5.3",
-  "wagtail>=7.4,<7.5",
+  "wagtail==8.1.1",
   "django-allauth>=65,<66",
   "psycopg[binary]>=3.2,<4",
   "django-storages[s3]>=1.14.6,<2",
