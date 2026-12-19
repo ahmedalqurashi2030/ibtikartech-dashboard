@@ -85,6 +85,40 @@ const routes = [
    await page.locator('#cap [data-tab="web"]').click();
    assert.equal(await page.locator('#cap [data-art="web"]').getAttribute('data-src'), null);
    await page.waitForFunction(() => document.querySelector('#cap [data-art="web"]').currentSrc.includes('hero-websites'));
+   // The homepage must render the real Tharaa screenshots, not the old SVG shop.
+   const homeFrame = page.locator('#home-tharaa-device');
+   const homeImage = homeFrame.locator('img');
+   async function assertHomePreview(device) {
+    await homeImage.scrollIntoViewIfNeeded();
+    await page.waitForFunction(expected => {
+     const image = document.querySelector('#home-tharaa-device img');
+     return image.complete && image.naturalWidth > 0 && image.currentSrc.includes(expected);
+    }, device === 'mobile' ? 'tharaa-mobile-640.webp' : 'tharaa-desktop-');
+    assert.equal(await homeFrame.getAttribute('data-device-view'), device);
+    assert.equal(await page.locator(`#product [data-device="${device}"]`).getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#product [data-device][aria-pressed="true"]').count(), 1);
+    assert.equal(await homeFrame.evaluate(el => el.classList.contains('mobile')), device === 'mobile');
+    assert.ok(await homeFrame.evaluate(el => {
+     const image = el.querySelector('img');
+     return el.scrollWidth <= el.clientWidth + 1 && image.getBoundingClientRect().width <= el.clientWidth + 1;
+    }), 'Screenshot must fit its device frame');
+    assert.ok(await page.locator('#product').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+   }
+   assert.equal(await page.locator('#product .shopgrid, #product .preview-note').count(), 0);
+   await assertHomePreview(width <= 700 ? 'mobile' : 'desktop');
+   await page.setViewportSize({width: width <= 700 ? 1440 : 390, height: 900});
+   await assertHomePreview(width <= 700 ? 'desktop' : 'mobile');
+   await page.setViewportSize({width, height: 900});
+   await assertHomePreview(width <= 700 ? 'mobile' : 'desktop');
+   await page.locator('#product [data-device="mobile"]').click();
+   await assertHomePreview('mobile');
+   await page.locator('#product [data-device="desktop"]').press('Enter');
+   await assertHomePreview('desktop');
+   await page.setViewportSize({width: width <= 700 ? 1440 : 390, height: 900});
+   await assertHomePreview('desktop');
+   await page.setViewportSize({width, height: 900});
+   await assertHomePreview('desktop');
+   await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
    await page.evaluate(() => window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'}));
    await page.waitForFunction(() => document.querySelector('.header').classList.contains('is-past-hero'));
    assert.equal(await page.locator('.header').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(17, 19, 43)');

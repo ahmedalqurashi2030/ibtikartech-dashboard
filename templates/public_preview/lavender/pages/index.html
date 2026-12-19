@@ -450,45 +450,32 @@
         ></div
       ><div
         ><div aria-label="جهاز العرض" class="device-tabs" role="group"
-          ><button aria-pressed="true" data-device="desktop"
+          ><button type="button" aria-controls="home-tharaa-device" aria-pressed="true" data-device="desktop"
             ><svg aria-hidden="true" viewBox="0 0 24 24">
               <rect height="14" rx="2" width="18" x="3" y="3"></rect>
               <path d="M12 17v4m-4 0h8"></path></svg
             >الكمبيوتر</button
-          ><button aria-pressed="false" data-device="mobile"
+          ><button type="button" aria-controls="home-tharaa-device" aria-pressed="false" data-device="mobile"
             ><svg aria-hidden="true" viewBox="0 0 24 24">
               <rect height="20" rx="3" width="12" x="6" y="2"></rect>
               <path d="M10 18h4"></path></svg
             >الجوال</button
           ></div
         ><div class="device-stage"
-          ><div class="device"
+          ><div class="device" id="home-tharaa-device" data-device-view="auto"
             ><div class="devicebar"><i></i><i></i><i></i></div
-            ><div class="shop"
-              ><div class="shopnav"
-                ><b>ثراء</b><span>الرئيسية　 العطور　 العناية</span></div
-              ><div class="banner"
-                ><strong>أناقة تليق<br />بتفاصيلك.</strong
-                ><svg viewBox="0 0 90 120"><use href="#bottle"></use></svg></div
-              ><div class="shopgrid"
-                ><div
-                  ><svg viewBox="0 0 90 120"><use href="#bottle"></use></svg>عطر
-                  مختار</div
-                ><div
-                  ><svg viewBox="0 0 90 120"><use href="#bottle"></use></svg
-                  >لمسة أناقة</div
-                ><div
-                  ><svg viewBox="0 0 90 120"><use href="#bottle"></use></svg
-                  >تشكيلة مميزة</div
-                ><div
-                  ><svg viewBox="0 0 90 120"><use href="#bottle"></use></svg
-                  >اختيارك</div
-                ></div
-              ></div
-            ></div
+            ><picture class="device-screenshot">
+              <source data-mobile-source media="(max-width: 700px)"
+                srcset="{% static 'public_preview/lavender/images/tharaa-mobile-640.webp' %}"
+                width="390" height="844">
+              <img alt="لقطة متجر ثراء التجريبي"
+                loading="lazy" decoding="async"
+                width="1280" height="889"
+                src="{% static 'public_preview/lavender/images/tharaa-desktop-1280.webp' %}"
+                srcset="{% static 'public_preview/lavender/images/tharaa-desktop-640.webp' %} 640w, {% static 'public_preview/lavender/images/tharaa-desktop-1280.webp' %} 1280w"
+                sizes="(max-width: 700px) calc(100vw - 50px), 440px">
+            </picture></div
           ></div
-        ><div class="preview-note"
-          >تصور توضيحي للعرض المتجاوب — المعاينة الفعلية في صفحة ثراء</div
         ></div
       ></div
     ></section
