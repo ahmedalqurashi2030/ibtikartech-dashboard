@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from apps.public_preview.content_contract import (  # noqa: E402
-    PUBLIC_CONTENT_OWNER, SHARED_SETTINGS_OWNER, WAGTAIL_PAGE_BINDING,
+    PUBLIC_CONTENT_OWNER, PUBLIC_EDITORIAL_CONTENT_OWNER, SHARED_SETTINGS_OWNER, WAGTAIL_PAGE_BINDING,
 )
 from apps.public_preview.manifest import REQUIRED_PAGES, RETIRED_PLATFORM_PAGES  # noqa: E402
 from verify_django_template_contract import verify  # noqa: E402
@@ -20,6 +20,8 @@ def main():
     assert data["mode"] == "dashboard-authoritative"
     assert data["external_frontend_import"] is False
     assert data["public_content_owner"] == PUBLIC_CONTENT_OWNER
+    assert data["public_editorial_content_owner"] == PUBLIC_EDITORIAL_CONTENT_OWNER
+    assert not (ROOT / "apps/public_preview/lavender_articles.json").exists()
     assert data["shared_settings_owner"] == SHARED_SETTINGS_OWNER
     assert data["wagtail_page_binding"] is WAGTAIL_PAGE_BINDING
     assert data["required_pages"] == list(REQUIRED_PAGES)

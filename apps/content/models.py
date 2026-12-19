@@ -535,3 +535,7 @@ class LandingPage(Page):
         FieldPanel("cta_url"),
     ]
 
+
+
+# Registered separately to keep the editorial publishing model focused.
+from .editorial import EditorialArticle  # noqa: E402, F401

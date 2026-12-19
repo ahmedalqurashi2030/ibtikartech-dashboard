@@ -1,5 +1,14 @@
 {% extends "public_preview/lavender/base.html" %}
-{% load static %}
+{% load static wagtailimages_tags %}
+{% block title %}{{ editorial_title }}{% endblock %}
+{% block head_extra %}
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ article.title }}">
+<meta property="article:published_time" content="{{ article.date }}">
+{% if editorial_preview %}<meta name="robots" content="noindex, nofollow">{% else %}
+<script type="application/ld+json">{{ article_structured_data }}</script>
+{% endif %}
+{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/editorial.css' %}">{% endblock %}
 {% block body %}
 <main id="main-content" class="editorial-page editorial-article">
@@ -10,13 +19,15 @@
       <h1>{{ article.heading }}</h1><p class="article-deck">{{ article.deck }}</p>
       <div class="article-meta"><span>{{ article.reading }}</span><span><time datetime="{{ article.date }}">{{ article.date_label }}</time></span><span>{{ article.author }}</span></div>
     </div></header>
-    <div class="wrap"><img class="article-cover" src="{% static article.cover %}" alt="" width="1100" height="825" fetchpriority="high" decoding="async"></div>
+    <div class="wrap">{% if article.cover_image %}{% image article.cover_image fill-1100x825 class="article-cover" alt="" fetchpriority="high" decoding="async" %}{% else %}<img class="article-cover" src="{% static article.cover %}" alt="" width="1100" height="825" fetchpriority="high" decoding="async">{% endif %}</div>
     <section class="article-content-section"><div class="wrap article-layout">
       <aside class="article-aside" aria-label="أدوات المقال">
-        <details class="article-toc"><summary>في هذا المقال</summary>{% block article_toc %}{% endblock %}</details>
+        {% if article_toc %}<details class="article-toc"><summary>في هذا المقال</summary><nav>
+          {% for anchor, label in article_toc %}<a href="#{{ anchor }}">{{ label }}</a>{% endfor %}
+        </nav></details>{% endif %}
         <div class="article-share" hidden><button class="copy-link" type="button" data-copy-link hidden>نسخ رابط المقال</button></div>
       </aside>
-      <div class="article-body">{% block article_content %}{% endblock %}</div>
+      <div class="article-body">{{ article_body }}</div>
     </div></section>
   </article>
   <section class="related-articles" aria-labelledby="related-heading"><div class="wrap"><div class="articles-heading"><h2 id="related-heading">تابع القراءة</h2></div><div class="articles-grid">{% for item in related_articles %}{% include "public_preview/lavender/components/article_card.html" %}{% endfor %}</div><a class="article-link" href="{% url 'public_preview:knowledge' %}">جميع المقالات ←</a></div></section>

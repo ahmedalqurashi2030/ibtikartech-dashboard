@@ -42,6 +42,7 @@
     "wordpress.html"
   ],
   "public_content_owner": "django-templates",
+  "public_editorial_content_owner": "wagtail-editorial-articles",
   "shared_settings_owner": "wagtail-site-settings",
   "wagtail_page_binding": false,
   "presentation_owner": "public_preview/lavender",
