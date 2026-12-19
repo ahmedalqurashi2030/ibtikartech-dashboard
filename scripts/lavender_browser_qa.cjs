@@ -193,13 +193,26 @@ const routes = [
    await thumb.click();
    await page.waitForFunction(src => document.querySelector('[data-service-gallery-main]').getAttribute('src') === src, await thumb.getAttribute('data-service-gallery-src'));
    await page.goto(base + '/tharaa/');
-   await page.waitForFunction(expected => document.querySelector('#tharaa-device img').currentSrc.includes(expected), width <= 700 ? 'tharaa-mobile-640.webp' : 'tharaa-desktop-');
+   const frame = page.locator('#tharaa-device');
+   const assertFullPreview = async (device) => {
+    const expected = device === 'mobile' ? 'tharaa-full-mobile-' : 'tharaa-full-desktop-';
+    await page.waitForFunction(prefix => {
+     const image = document.querySelector('#tharaa-device img');
+     return image.currentSrc.includes(prefix) && image.complete && image.naturalWidth > 0 &&
+      image.naturalHeight / image.naturalWidth > 4;
+    }, expected);
+    assert.equal(await frame.getAttribute('data-device-view'), device);
+    assert.ok(await frame.evaluate(el => el.scrollHeight > el.clientHeight + 100));
+   };
+   await assertFullPreview(width <= 700 ? 'mobile' : 'desktop');
    await page.locator('[data-device="mobile"]').click();
-   assert.equal(await page.locator('#tharaa-device').getAttribute('data-device-view'), 'mobile');
-   await page.waitForFunction(() => document.querySelector('#tharaa-device img').currentSrc.includes('tharaa-mobile-640.webp'));
+   await assertFullPreview('mobile');
+   await frame.focus();
+   await frame.press('PageDown');
+   await page.waitForFunction(() => document.querySelector('#tharaa-device').scrollTop > 0);
    await page.locator('[data-device="desktop"]').click();
-   assert.equal(await page.locator('#tharaa-device').getAttribute('data-device-view'), 'desktop');
-   await page.waitForFunction(() => document.querySelector('#tharaa-device img').currentSrc.includes('tharaa-desktop-'));
+   await assertFullPreview('desktop');
+   assert.equal(await frame.evaluate(el => el.scrollTop), 0);
    // Exercise the component gallery itself, not only the device preview.
    const cards = page.locator('.component-card');
    const total = await cards.count();
