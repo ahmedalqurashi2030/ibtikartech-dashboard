@@ -1160,3 +1160,23 @@
     border-radius: 26px;
   }
 }
+
+.th-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .75rem;
+  margin-block: .5rem;
+}
+.th-price strong {
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  line-height: 1.4;
+  color: inherit;
+}
+.th-price small {
+  font-size: .875rem;
+  font-weight: 500;
+}
+.hero-copy .th-price strong {
+  color: #f4d9b4;
+}

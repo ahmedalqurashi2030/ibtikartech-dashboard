@@ -28,7 +28,8 @@
             >صُمم ثراء ليمنح متجرك واجهة أجمل، وتنظيمًا أوضح، وتجربة شراء أكثر
             سلاسة على الجوال والكمبيوتر، مع مكونات مرنة تساعدك على بناء صفحة
             رئيسية تخدم نوع نشاطك.</p
-          ><div class="actions"
+          >{% include "public_preview/lavender/components/tharaa_price.html" %}
+          <div class="actions"
             ><a
               class="btn th-buy"
               data-analytics="tharaa_marketplace_click"
@@ -786,10 +787,10 @@
         ></div
       ><div class="purchase-grid"
         ><article class="purchase-product"
-          ><small>ترخيص الثيم</small><h3>ثراء من سوق سلة</h3
-          ><p
-            >أكمل شراء الثيم من سوق سلة الرسمي. يظهر المبلغ النهائي شامل الضريبة
-            وشروط الترخيص والدعم عند الشراء.</p
+          ><small>ترخيص الثيم</small><h3>ثراء من سوق سلة</h3>
+          {% include "public_preview/lavender/components/tharaa_price.html" %}
+          <p
+            >السعر المعروض في سوق سلة. يُعرض المبلغ النهائي وتفاصيل الضريبة عند إتمام الشراء.</p
           ><a
             class="btn th-buy"
             data-analytics="tharaa_marketplace_click"
