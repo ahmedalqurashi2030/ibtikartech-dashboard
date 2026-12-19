@@ -4,8 +4,8 @@
 {% block title %}ثيم ثراء لمتاجر سلة | معاينة وسعر ومزايا الثيم{% endblock %}
 {% block hero_fade %}35{% endblock %}
 {% block preload %}
-<link rel="preload" as="image" media="(max-width: 700px)" href="{% static 'public_preview/lavender/images/tharaa-mobile-640.webp' %}" fetchpriority="high">
-<link rel="preload" as="image" media="(min-width: 701px)" href="{% static 'public_preview/lavender/images/tharaa-desktop-1280.webp' %}" imagesrcset="{% static 'public_preview/lavender/images/tharaa-desktop-640.webp' %} 640w, {% static 'public_preview/lavender/images/tharaa-desktop-1280.webp' %} 1280w" imagesizes="550px" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 700px)" href="{% static 'public_preview/lavender/images/tharaa-full-mobile-430.webp' %}" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 701px)" href="{% static 'public_preview/lavender/images/tharaa-full-desktop-1348.webp' %}" imagesrcset="{% static 'public_preview/lavender/images/tharaa-full-desktop-640.webp' %} 640w, {% static 'public_preview/lavender/images/tharaa-full-desktop-1348.webp' %} 1348w" imagesizes="550px" fetchpriority="high">
 {% endblock %}
 {% block styles %}
 <link rel="stylesheet" href="{% static 'public_preview/lavender/css/pages/tharaa.css' %}">
@@ -64,7 +64,7 @@
                   <path d="M10 5h4m-3 14h2"></path></svg></button></div></div
           ><div class="preview-canvas"
             ><div
-              aria-label="معاينة صفحة المتجر، قابلة للتمرير"
+              aria-label="معاينة الصفحة الرئيسية كاملة، قابلة للتمرير"
               class="preview-device"
               data-device-view="auto"
               id="tharaa-device"
@@ -72,13 +72,13 @@
               tabindex="0"
               ><picture class="responsive-preview">
                 <source data-mobile-source media="(max-width: 700px)"
-                  srcset="{% static 'public_preview/lavender/images/tharaa-mobile-640.webp' %}"
-                  width="390" height="844">
-                <img alt="معاينة متجر ثراء التجريبي"
+                  srcset="{% static 'public_preview/lavender/images/tharaa-full-mobile-430.webp' %}"
+                  width="430" height="6109">
+                <img alt="لقطة كاملة للصفحة الرئيسية لمتجر ثراء التجريبي"
                   fetchpriority="high" loading="eager" decoding="async"
-                  height="889" width="1280" sizes="550px"
-                  src="{% static 'public_preview/lavender/images/tharaa-desktop-1280.webp' %}"
-                  srcset="{% static 'public_preview/lavender/images/tharaa-desktop-640.webp' %} 640w, {% static 'public_preview/lavender/images/tharaa-desktop-1280.webp' %} 1280w">
+                  height="6975" width="1348" sizes="550px"
+                  src="{% static 'public_preview/lavender/images/tharaa-full-desktop-1348.webp' %}"
+                  srcset="{% static 'public_preview/lavender/images/tharaa-full-desktop-640.webp' %} 640w, {% static 'public_preview/lavender/images/tharaa-full-desktop-1348.webp' %} 1348w">
               </picture></div></div
           ><div aria-label="استكشف ثراء" class="preview-foot"
             ><a
@@ -140,19 +140,19 @@
         ><div
           ><b>مرجع بصري من المشروع</b
           ><small
-            >لقطات مرجعية من المشروع · افتح المعاينة بالحجم الكامل.</small
+            >الصفحة الرئيسية كاملة من الهيدر إلى الفوتر على الكمبيوتر والجوال.</small
           ></div
         ><div class="archive-links"
           ><a
-            href="{% static 'public_preview/lavender/images/tharaa-desktop-1280.webp' %}"
+            href="{% static 'public_preview/lavender/images/tharaa-full-desktop-1348.webp' %}"
             rel="noopener noreferrer"
             target="_blank"
-            >الكمبيوتر ↗</a
+            >لقطة الكمبيوتر كاملة ↗</a
           ><a
-            href="{% static 'public_preview/lavender/images/tharaa-mobile-640.webp' %}"
+            href="{% static 'public_preview/lavender/images/tharaa-full-mobile-430.webp' %}"
             rel="noopener noreferrer"
             target="_blank"
-            >الهاتف ↗</a
+            >لقطة الجوال كاملة ↗</a
           ><a
             href="{% static 'public_preview/lavender/images/tharaa-product-640.webp' %}"
             rel="noopener noreferrer"
