@@ -65,6 +65,17 @@
     {% include "public_preview/lavender/components/footer.html" %}
   </div>
   {% include "public_preview/lavender/components/mobile_navigation.html" %}
+  {% if site_config.contact.whatsapp_url %}
+    <a class="site-whatsapp" href="{{ site_config.contact.whatsapp_url }}"
+       aria-label="تواصل مع ابتكار تك عبر واتساب (يفتح في نافذة جديدة)"
+       target="_blank" rel="noopener noreferrer"
+       data-analytics="whatsapp_click" data-analytics-label="زر واتساب الثابت">
+      <svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24">
+        <use href="#footer-social-whatsapp"></use>
+      </svg>
+      <span aria-hidden="true">تواصل عبر واتساب</span>
+    </a>
+  {% endif %}
   {% include "public_preview/components/runtime.html" %}
   <script src="{% static 'public_preview/shared/js/analytics.js' %}" defer></script>
   <script type="module" src="{% static 'public_preview/lavender/js/site.js' %}"></script>

@@ -717,6 +717,58 @@ body:has(.site-menu[open]) {
   }
 }
 
+/* Shared contact action sits below the header and above mobile navigation in position. */
+.site-whatsapp {
+  position: fixed;
+  left: max(24px, env(safe-area-inset-left, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 8px 15px;
+  border: 1px solid #ffffff50;
+  border-radius: 999px;
+  background: #126b49;
+  color: #fff;
+  box-shadow: 0 8px 26px #101c2540;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.site-whatsapp svg {
+  flex: none;
+  fill: currentColor;
+}
+.site-whatsapp:hover {
+  background: #0b5439;
+  color: #fff;
+}
+.site-whatsapp:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #123a2d, 0 8px 26px #101c2540;
+}
+@media (max-width: 700px) {
+  .site-whatsapp {
+    left: max(12px, env(safe-area-inset-left, 0px));
+    bottom: calc(var(--mobile-nav-space, 76px) + 12px);
+    width: 52px;
+    height: 52px;
+    padding: 0;
+  }
+  .site-whatsapp span {
+    display: none;
+  }
+  body:has(:is(input, textarea, select, [contenteditable="true"]):focus) .site-whatsapp {
+    visibility: hidden;
+  }
+}
+
 /* Mobile navigation shares the public shell and the existing menu dialog. */
 .mobile-nav {
   display: none;
