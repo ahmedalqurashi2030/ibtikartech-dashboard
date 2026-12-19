@@ -78,7 +78,10 @@
     <div class="footbottom">
       <div class="footer-credential">
         <img src="{% static 'public_preview/shared/images/freelance-logo.png' %}" width="160" height="72" loading="lazy" decoding="async" alt="شعار العمل الحر">
-        <span>وثيقة العمل الحر</span>
+        <div class="footer-credential-copy">
+          <span>وثيقة العمل الحر</span>
+          <bdi dir="ltr">FL-389398534</bdi>
+        </div>
       </div>
       <span>© {% now "Y" %} {{ site_config.brand.name_ar }}. {{ site_config.copyright_text }}</span>
     </div>
