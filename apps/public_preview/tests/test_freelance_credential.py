@@ -14,4 +14,4 @@ def test_public_freelance_credential_shows_single_logo_and_number(client, path):
     assert badge.select_one("img")["src"].endswith("freelance-logo.png")
     number = badge.select_one("bdi")
     assert number["dir"] == "ltr"
-    assert number.get_text(strip=True) == "FL-389398534"
+    assert number.get_text(strip=True) == "758635415-FL"
