@@ -691,6 +691,16 @@ body:has(.site-menu[open]) {
   gap: var(--space-sm);
   max-width: 100%;
 }
+.footer-credential-copy {
+  display: grid;
+  gap: 2px;
+}
+.footer-credential-copy bdi {
+  justify-self: start;
+  color: var(--color-white);
+  font-weight: 700;
+  white-space: nowrap;
+}
 .footer-credential img {
   display: block;
   width: 112px;
