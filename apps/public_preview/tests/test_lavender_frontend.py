@@ -39,7 +39,9 @@ def test_review_renders_rtl_public_pages(client, settings, path):
     assert b'href="/knowledge/"' in response.content
     if path == "/services/":
         assert response.content.count(b"data-spot=") == 18
+    assert response.content.count(b'data-back-to-top') == 1
     if path == "/tharaa/":
+        assert response.content.decode().count("٢٩٩ ريال سعودي") == 2
         assert b"https://salla.com/themes/1609470678" in response.content
         assert b'data-device="desktop"' in response.content
 

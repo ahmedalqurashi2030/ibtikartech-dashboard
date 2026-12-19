@@ -88,7 +88,17 @@ const routes = [
    await page.evaluate(() => window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'}));
    await page.waitForFunction(() => document.querySelector('.header').classList.contains('is-past-hero'));
    assert.equal(await page.locator('.header').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(17, 19, 43)');
-   await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
+   const backTop = page.getByRole('button', {name: 'الرجوع إلى الأعلى'});
+   await backTop.waitFor();
+   assert.equal(await backTop.evaluate(el => getComputedStyle(el).position), 'fixed');
+   if (width <= 700) {
+    assert.ok(await backTop.evaluate(el =>
+     el.getBoundingClientRect().bottom < document.querySelector('.mobile-nav').getBoundingClientRect().top
+    ));
+   }
+   await backTop.click();
+   await page.waitForFunction(() => window.scrollY === 0);
+   await backTop.waitFor({state: 'hidden'});
    await page.waitForFunction(() => !document.querySelector('.header').classList.contains('is-past-hero'));
    await page.locator('.menu-toggle').click();
    await page.locator('#site-menu[open]').waitFor();

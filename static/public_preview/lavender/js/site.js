@@ -3,6 +3,12 @@ const footer = document.querySelector(".footer");
 const menu = document.querySelector("#site-menu");
 const toggle = header.querySelector(".menu-toggle");
 const mobileNav = document.querySelector(".mobile-nav");
+const backTop = document.querySelector("[data-back-to-top]");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+backTop?.addEventListener("click", () => {
+  document.getElementById("site-top")?.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
+});
 const menuTriggers = [...document.querySelectorAll('button[aria-controls="site-menu"]')];
 let menuOpener = toggle;
 
@@ -55,6 +61,7 @@ function updateHeaderSurface() {
     ? visualHero.getBoundingClientRect().bottom <= header.offsetHeight + 120
     : window.scrollY > 0;
   header.classList.toggle("is-past-hero", window.scrollY > 0 && pastHero);
+  if (backTop) backTop.hidden = window.scrollY < 380;
 }
 
 function updateLayout() {

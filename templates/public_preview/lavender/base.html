@@ -52,7 +52,7 @@
     <noscript><style>.quote-form [data-step-panel][hidden]{display:block!important}.quote-form :is([data-step-next],[data-step-prev],.form-stepper){display:none}</style></noscript>
   {% endif %}
 </head>
-<body data-frontend="lavender" data-page="{{ page_key }}" data-hero-fade="{% block hero_fade %}0{% endblock %}">
+<body id="site-top" tabindex="-1" data-frontend="lavender" data-page="{{ page_key }}" data-hero-fade="{% block hero_fade %}0{% endblock %}">
   <a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>
   {% include "public_preview/lavender/components/brand.html" %}
   {% include "public_preview/lavender/components/header.html" %}
@@ -66,6 +66,11 @@
   </div>
   {% include "public_preview/lavender/components/mobile_navigation.html" %}
   {% include "public_preview/components/runtime.html" %}
+  <button class="site-back-top" type="button" aria-label="الرجوع إلى الأعلى" title="الرجوع إلى الأعلى" data-back-to-top hidden>
+    <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5m-6 6 6-6 6 6"/>
+    </svg>
+  </button>
   <script src="{% static 'public_preview/shared/js/analytics.js' %}" defer></script>
   <script type="module" src="{% static 'public_preview/lavender/js/site.js' %}"></script>
   {% block extras %}{% endblock %}
