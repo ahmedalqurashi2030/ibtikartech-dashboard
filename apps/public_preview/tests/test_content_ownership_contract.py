@@ -4,6 +4,7 @@ from django.conf import settings
 
 from apps.public_preview.content_contract import (
     ACTIVE_SHARED_SETTING_MODELS,
+    ARTICLE_CONTENT_OWNER,
     EDITORIAL_PAGE_CANDIDATES,
     PUBLIC_CONTENT_OWNER,
     PUBLIC_TEMPLATE_OWNED_PAGES,
@@ -17,11 +18,15 @@ ROOT = Path(settings.BASE_DIR)
 PAGES_DIR = ROOT / "templates" / "public_preview" / "lavender" / "pages"
 
 
-def test_public_content_has_one_declared_owner_without_wagtail_page_binding():
+def test_public_content_has_one_declared_owner_per_surface():
     assert PUBLIC_CONTENT_OWNER == "django-templates"
     assert SHARED_SETTINGS_OWNER == "wagtail-site-settings"
-    assert WAGTAIL_PAGE_BINDING is False
-    assert tuple(REQUIRED_PAGES) == PUBLIC_TEMPLATE_OWNED_PAGES
+    assert WAGTAIL_PAGE_BINDING is True
+    assert ARTICLE_CONTENT_OWNER == "wagtail-article-page"
+    assert tuple(
+        page for page in REQUIRED_PAGES
+        if page != "knowledge.html" and not page.startswith("article-")
+    ) == PUBLIC_TEMPLATE_OWNED_PAGES
     assert ACTIVE_SHARED_SETTING_MODELS == ("SiteSettings", "TrackingSettings")
     assert len(WAGTAIL_ACTIVATION_GATES) == 6
 

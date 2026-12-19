@@ -449,17 +449,97 @@ class TharaaPage(Page):
     max_count = 1
 
 
-class ArticlePage(Page):
-    excerpt = models.TextField(blank=True)
-    published_at = models.DateTimeField(default=timezone.now)
-    body = RichTextField(blank=True)
+ARTICLE_CATEGORIES = (
+    ("commerce", "التجارة الإلكترونية"),
+    ("web", "المواقع والمنصات"),
+    ("brand", "التصميم والهوية"),
+    ("growth", "التسويق والنمو"),
+    ("systems", "الأنظمة والأتمتة"),
+)
 
-    template = "content/standard_page.html"
+
+class ArticleIndexPage(Page):
+    """Container for the public knowledge library."""
+
+    max_count = 1
+    subpage_types = ["content.ArticlePage"]
+    template = "public_preview/lavender/pages/knowledge.html"
+
+    class Meta:
+        verbose_name = _("المقالات")
+        verbose_name_plural = _("المقالات")
+
+
+class ArticlePage(Page):
+    excerpt = models.TextField(_("ملخص المقال"), blank=True)
+    published_at = models.DateTimeField(_("تاريخ المقال"), default=timezone.now)
+    body = RichTextField(_("المحتوى"), blank=True)
+    category = models.CharField(
+        _("التصنيف"), max_length=20, choices=ARTICLE_CATEGORIES, default="commerce",
+    )
+    heading = models.CharField(_("عنوان الصفحة"), max_length=255, blank=True)
+    deck = models.TextField(_("المقدمة"), blank=True)
+    author_name = models.CharField(_("الكاتب"), max_length=120, default="فريق ابتكار تك")
+    reading = models.CharField(_("مدة القراءة"), max_length=60, blank=True)
+    cover_image = _image_field(
+        _("صورة الغلاف الجديدة؛ تترك فارغة للاحتفاظ بالصورة الأصلية.")
+    )
+    thumbnail_image = _image_field(
+        _("صورة البطاقة الجديدة؛ تترك فارغة للاحتفاظ بالصورة الأصلية.")
+    )
+    legacy_key = models.CharField(max_length=100, blank=True, editable=False)
+    legacy_cover = models.CharField(max_length=255, blank=True, editable=False)
+    legacy_thumb = models.CharField(max_length=255, blank=True, editable=False)
+    legacy_width = models.PositiveIntegerField(default=720, editable=False)
+    legacy_height = models.PositiveIntegerField(default=540, editable=False)
+    legacy_date_label = models.CharField(max_length=100, blank=True, editable=False)
+    legacy_related = models.JSONField(default=list, blank=True, editable=False)
+    legacy_html = models.TextField(
+        _("المحتوى الأصلي المنسق (HTML)"),
+        blank=True,
+        help_text=_("للمقالات المستوردة فقط. يحافظ على الجداول والتنسيق الحالي. "
+                    "يمكن تعديل HTML هنا أو كتابة محتوى جديد في المحرر أعلاه."),
+    )
+    legacy_toc = models.TextField(_("فهرس المحتوى الأصلي (HTML)"), blank=True)
+
+    parent_page_types = ["content.ArticleIndexPage"]
+    subpage_types = []
+    template = "public_preview/lavender/families/article_detail.html"
     content_panels = Page.content_panels + [
+        FieldPanel("heading"),
         FieldPanel("excerpt"),
+        FieldPanel("deck"),
+        FieldPanel("category"),
+        FieldPanel("author_name"),
+        FieldPanel("reading"),
         FieldPanel("published_at"),
+        FieldPanel("cover_image"),
+        FieldPanel("thumbnail_image"),
         FieldPanel("body"),
+        MultiFieldPanel(
+            [FieldPanel("legacy_html"), FieldPanel("legacy_toc")],
+            heading=_("تنسيق المقالات السابقة"),
+        ),
     ]
+
+    class Meta:
+        verbose_name = _("مقال")
+        verbose_name_plural = _("المقالات")
+
+    def clean(self):
+        super().clean()
+        if self.legacy_key and self.slug != self.legacy_key.removeprefix("article-"):
+            raise ValidationError({"slug": _("لا تغيّر رابط المقال السابق للحفاظ على أرشفته.")})
+
+    def serve(self, request, *args, **kwargs):
+        from apps.public_preview.articles import render_article
+
+        return render_article(request, self)
+
+    def serve_preview(self, request, mode_name):
+        from apps.public_preview.articles import render_article
+
+        return render_article(request, self, preview=True)
 
 
 class CaseStudyPage(Page):

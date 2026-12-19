@@ -38,7 +38,9 @@ def verify() -> None:
                 ), family
                 assert family_source.count('id="main-content"') == 1, family
                 assert 'id="main-content"' not in source, path
-                assert "{% block article_content %}" in source, path
+                assert "{{ article_body|richtext }}" in family_source, family
+                assert "{{ article_legacy_html }}" in family_source, family
+                assert source.strip().count("{%") == 1, path
             else:
                 assert source.startswith('{% extends "public_preview/lavender/base.html" %}'), path
                 assert source.count('id="main-content"') == 1, path

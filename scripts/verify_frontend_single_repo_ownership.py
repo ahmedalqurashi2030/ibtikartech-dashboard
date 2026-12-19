@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from apps.public_preview.content_contract import (  # noqa: E402
-    PUBLIC_CONTENT_OWNER, SHARED_SETTINGS_OWNER, WAGTAIL_PAGE_BINDING,
+    ARTICLE_CONTENT_OWNER, PUBLIC_CONTENT_OWNER, SHARED_SETTINGS_OWNER, WAGTAIL_PAGE_BINDING,
 )
 from apps.public_preview.manifest import REQUIRED_PAGES, RETIRED_PLATFORM_PAGES  # noqa: E402
 from verify_django_template_contract import verify  # noqa: E402
@@ -22,6 +22,7 @@ def main():
     assert data["public_content_owner"] == PUBLIC_CONTENT_OWNER
     assert data["shared_settings_owner"] == SHARED_SETTINGS_OWNER
     assert data["wagtail_page_binding"] is WAGTAIL_PAGE_BINDING
+    assert data["article_content_owner"] == ARTICLE_CONTENT_OWNER
     assert data["required_pages"] == list(REQUIRED_PAGES)
     assert data["retired_platform_pages"] == list(RETIRED_PLATFORM_PAGES)
     assert data["presentation_owner"] == "public_preview/lavender"

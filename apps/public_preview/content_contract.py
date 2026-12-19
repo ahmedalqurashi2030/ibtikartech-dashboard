@@ -1,25 +1,27 @@
 """Public content authority and Wagtail activation gates.
 
-The production public routes currently render repository-owned Django templates.
-Wagtail SiteSettings and TrackingSettings are active shared configuration; the
-Wagtail Page subclasses remain editorial candidates until an explicit content
-migration proves parity and assigns one owner per field.
+The public shell and non-editorial content remain Django-template owned.
+The knowledge library uses published Wagtail ArticlePage records only;
+its approved templates are presentation, not a second content source.
 """
 
 from apps.public_preview.manifest import REQUIRED_PAGES
 
 PUBLIC_CONTENT_OWNER = "django-templates"
 SHARED_SETTINGS_OWNER = "wagtail-site-settings"
-WAGTAIL_PAGE_BINDING = False
+WAGTAIL_PAGE_BINDING = True
+ARTICLE_CONTENT_OWNER = "wagtail-article-page"
 
-PUBLIC_TEMPLATE_OWNED_PAGES = tuple(REQUIRED_PAGES)
+PUBLIC_TEMPLATE_OWNED_PAGES = tuple(
+    page for page in REQUIRED_PAGES
+    if page != "knowledge.html" and not page.startswith("article-")
+)
 ACTIVE_SHARED_SETTING_MODELS = ("SiteSettings", "TrackingSettings")
 EDITORIAL_PAGE_CANDIDATES = (
     "HomePage",
     "SolutionPage",
     "PlatformPage",
     "TharaaPage",
-    "ArticlePage",
     "CaseStudyPage",
     "PortfolioPage",
     "AboutPage",

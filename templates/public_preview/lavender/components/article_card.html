@@ -1,10 +1,10 @@
-{% load static %}
+{% load static wagtailimages_tags %}
 <article class="article-card" data-article-card data-category="{{ item.category }}">
-  <a class="article-image" href="{% url item.route %}" tabindex="-1" aria-hidden="true"><img src="{% static item.thumb %}" alt="" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" decoding="async"></a>
+  <a class="article-image" href="{{ item.url }}" tabindex="-1" aria-hidden="true">{% if item.thumbnail_image %}{% image item.thumbnail_image fill-720x549 loading="lazy" decoding="async" %}{% else %}<img src="{% static item.thumb %}" alt="" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" decoding="async">{% endif %}</a>
   <div class="article-card__body">
     <div class="article-meta"><span class="article-topic">{{ item.category_label }}</span><span>{{ item.reading }}</span></div>
-    <h3><a href="{% url item.route %}">{{ item.title }}</a></h3>
+    <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
     <p>{{ item.excerpt }}</p>
-    <a class="article-link" href="{% url item.route %}" tabindex="-1" aria-hidden="true">اقرأ المقال <span aria-hidden="true">←</span></a>
+    <a class="article-link" href="{{ item.url }}" tabindex="-1" aria-hidden="true">اقرأ المقال <span aria-hidden="true">←</span></a>
   </div>
 </article>

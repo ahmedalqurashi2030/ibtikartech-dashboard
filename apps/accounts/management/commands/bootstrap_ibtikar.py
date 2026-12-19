@@ -7,7 +7,7 @@ from django.db import transaction
 from wagtail.models import Page, Site
 
 from apps.accounts.roles import provision_default_roles
-from apps.content.models import HomePage, TharaaPage
+from apps.content.models import ArticleIndexPage, HomePage, TharaaPage
 
 
 class Command(BaseCommand):
@@ -100,6 +100,10 @@ class Command(BaseCommand):
             home.add_child(instance=tharaa)
             tharaa.save_revision().publish()
             self.stdout.write(self.style.SUCCESS("Created Tharaa marketing page."))
+
+        article_index = ArticleIndexPage.objects.first()
+        if article_index and article_index.get_parent().pk != home.pk:
+            article_index.move(home, pos="last-child")
 
         roles = provision_default_roles(home)
         self.stdout.write(self.style.SUCCESS(f"Provisioned {len(roles)} staff roles."))
