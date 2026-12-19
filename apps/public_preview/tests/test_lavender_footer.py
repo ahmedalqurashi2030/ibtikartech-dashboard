@@ -59,6 +59,10 @@ def test_shared_footer_uses_configured_social_links_and_original_credential(clie
     assert contacts["phone_click"]["href"] == "tel:+966511111111"
     assert contacts["email_click"]["href"] == "mailto:hello@example.com"
     assert contacts["whatsapp_click"]["href"].startswith("https://wa.me/966500000000")
+    floating = re.findall(r'<a class="site-whatsapp" href="([^"]+)"', response.content.decode())
+    assert len(floating) == 1
+    assert floating[0] == contacts["whatsapp_click"]["href"]
+    assert 'data-analytics-label="زر واتساب الثابت"' in response.content.decode()
     footer_html = (
         response.content.decode().split('<footer class="footer">', 1)[1].split("</footer>", 1)[0]
     )
